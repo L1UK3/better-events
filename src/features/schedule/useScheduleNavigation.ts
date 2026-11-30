@@ -33,7 +33,8 @@ export function useScheduleNavigation(
 	search: ScheduleSearch,
 	updateSearch: UpdateScheduleSearch,
 ) {
-	const [direction, setDirection] = useState<SwipeDirection>("up");
+	// Null on first load: the page wrapper already plays the initial reveal.
+	const [direction, setDirection] = useState<SwipeDirection>(null);
 	const view: "calendar" | "list" = search.view ?? "calendar";
 
 	return {

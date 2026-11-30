@@ -1,5 +1,6 @@
 import { Calendar } from "lucide-react";
 import type React from "react";
+import { useState } from "react";
 import { Footer } from "#/components/Footer";
 import { EventCard } from "#/features/event-card";
 import { formatDayHeading } from "#/lib/month";
@@ -33,6 +34,15 @@ const SelectedDaySection: React.FC<SelectedDaySectionProps> = ({
 }) => {
 	const isDateSelected = selectedDateKey !== undefined;
 
+	// Only animate when the day changes while mounted. On mount the parent
+	// (page or month grid) is already playing its own reveal.
+	const [shownKey, setShownKey] = useState(selectedDateKey);
+	const [daySwitched, setDaySwitched] = useState(false);
+	if (shownKey !== selectedDateKey) {
+		setShownKey(selectedDateKey);
+		setDaySwitched(true);
+	}
+
 	const title = isDateSelected
 		? formatDayHeading(selectedDateKey)
 		: "Selected Day";
@@ -42,7 +52,8 @@ const SelectedDaySection: React.FC<SelectedDaySectionProps> = ({
 			id="selected-day-section"
 			key={selectedDateKey ?? "empty"}
 			className={cn(
-				"block! animate-swipe-up overflow-hidden @6xl:absolute @6xl:inset-0",
+				"block! overflow-hidden @6xl:absolute @6xl:inset-0",
+				daySwitched && "animate-swipe-up",
 				"@6xl:flex! @6xl:flex-col",
 			)}
 		>
