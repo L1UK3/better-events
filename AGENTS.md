@@ -22,7 +22,7 @@ Type-prefixed names for standalone branches; `<feature>/main` and `<feature>/<pa
 
 ### Triage labels
 
-Vocabulary: `needs-triage`, `question` (needs info), `bug` (needs reproduction), `ready`, `in-progress`, `on-hold`, `wontfix`. See `docs/agents/triage-labels.md`.
+Default five roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
