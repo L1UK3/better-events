@@ -23,6 +23,15 @@ export type UpdateScheduleSearch = (
 	options?: { viewTransition?: boolean },
 ) => void;
 
+type View = "calendar" | "list";
+
+/** A swipe, tied to the month and view it is heading to. */
+interface PendingSwipe {
+	direction: NonNullable<SwipeDirection>;
+	month: string;
+	view: View;
+}
+
 /**
  * The schedule page's user intents (month paging, today, view toggle, day
  * selection, filters) expressed as search patches, plus the swipe animation
@@ -34,23 +43,38 @@ export function useScheduleNavigation(
 	updateSearch: UpdateScheduleSearch,
 ) {
 	// Null on first load: the page wrapper already plays the initial reveal.
-	const [direction, setDirection] = useState<SwipeDirection>(null);
-	const view: "calendar" | "list" = search.view ?? "calendar";
+	const [swipe, setSwipe] = useState<PendingSwipe | null>(null);
+	const view: View = search.view ?? "calendar";
+	const otherView: View = view === "calendar" ? "list" : "calendar";
+
+	// The month loads asynchronously, so the swipe only applies once the page
+	// has reached its target. Applying it earlier would replay the animation on
+	// the month that is about to be replaced.
+	const arrived = swipe?.month === month && swipe.view === view;
 
 	return {
 		view,
-		swipeClass: direction ? SWIPE_CLASS[direction] : "",
+		swipeClass: swipe && arrived ? SWIPE_CLASS[swipe.direction] : "",
 		goToMonth: (delta: number) => {
-			setDirection(delta < 0 ? "right" : "left");
-			updateSearch({ month: shiftMonth(month, delta), day: undefined });
+			const target = shiftMonth(month, delta);
+			setSwipe({
+				direction: delta < 0 ? "right" : "left",
+				month: target,
+				view,
+			});
+			updateSearch({ month: target, day: undefined });
 		},
 		goToToday: () => {
 			const today = currentMonthKey();
-			setDirection(today < month ? "right" : today > month ? "left" : null);
+			setSwipe(
+				today === month
+					? null
+					: { direction: today < month ? "right" : "left", month: today, view },
+			);
 			updateSearch({ month: undefined, day: todayDateKey() });
 		},
 		toggleView: () => {
-			setDirection("down");
+			setSwipe({ direction: "down", month, view: otherView });
 			updateSearch(
 				{ view: view === "calendar" ? "list" : undefined },
 				{ viewTransition: true },
