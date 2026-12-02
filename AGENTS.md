@@ -27,12 +27,3 @@ Default five roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
-
-## Repository layout
-
-The TanStack Start app and the legacy stack it replaces live side by side while the migration runs. Each folder has its own tooling; use the one listed for the folder you are changing.
-
-| Folder | What it is | Tooling |
-| --- | --- | --- |
-| `app/` | TanStack Start app on Cloudflare Workers and D1. npm workspace `@playsouthwales/app` | Run npm scripts from the root (`npm run dev`, `npm test`, `npm run typecheck`). Biome |
-| `.devcontainer/app/` | Dev containers for `app/` | |
