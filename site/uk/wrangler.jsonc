@@ -34,5 +34,11 @@
       "migrations_pattern": "migrations/*/migration.sql",
     }
   ],
-  "workers_dev": false
+  "workers_dev": false,
+  "vars": {
+	  "UK_STANDINGS": true,
+    "LOCATION_BASED_LOCATOR": true,
+    "DEFAULT_LOCATION": "lat: 54.8, lng: -4.2",
+    "DEFAULT_ZOOM": 5.5
+  }
 }
