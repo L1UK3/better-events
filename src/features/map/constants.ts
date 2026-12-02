@@ -1,16 +1,15 @@
+import { env } from "cloudflare:workers";
+
 /**
  * The default center of the map, based on an approximate geographical
  * center of South Wales
  */
-export const DEFAULT_CENTER = {
-	lat: 51.58,
-	lng: -3.58,
-};
+export const DEFAULT_CENTER = env.DEFAULT_CENTER;
 
 /**
  * The default zoom level for the map.
  */
-export const DEFAULT_ZOOM = 9;
+export const DEFAULT_ZOOM = env.DEFAULT_ZOOM;
 
 /**
  * How many upcoming events the league sheet lists.
