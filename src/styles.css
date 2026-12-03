@@ -227,16 +227,16 @@ body {
 	}
 
 	.btn-primary {
-		background-color: var(--color-primary) !important;
-		color: white !important;
+		background-color: var(--color-primary);
+		color: white;
 		font-weight: 700;
-		border: none !important;
+		border: none;
 		padding: 8px 16px;
 		border-radius: var(--radius-md);
 	}
 
 	.btn-primary:hover {
-		background-color: var(--color-primary-hover) !important;
+		background-color: var(--color-primary-hover);
 		transform: translateY(-1px);
 		box-shadow: 0 4px 8px
 			color-mix(in oklch, var(--color-primary) 15%, transparent);
@@ -330,21 +330,21 @@ body {
 
 @utility calendar-card {
 	--card-color: var(--store-color, var(--color-primary));
-	background-color: var(--color-bg-card) !important;
-	border: 1.5px solid var(--card-color) !important;
+	background-color: var(--color-bg-card);
+	border: 1.5px solid var(--card-color);
 
-	color: var(--color-text-main) !important;
-	border-radius: var(--radius-sm) !important;
+	color: var(--color-text-main);
+	border-radius: var(--radius-sm);
 	transition:
 		background-color var(--dur-short) var(--ease-out),
 		border-color var(--dur-short) var(--ease-out),
 		transform var(--dur-short) var(--ease-out),
-		box-shadow var(--dur-short) var(--ease-out) !important;
+		box-shadow var(--dur-short) var(--ease-out);
 
 	&:hover {
-		background-color: var(--color-bg-card-hover) !important;
-		transform: translateY(-0.5px) !important;
-		box-shadow: 0 0 10px color-mix(in oklch, var(--card-color) 25%, transparent) !important;
+		background-color: var(--color-bg-card-hover);
+		transform: translateY(-0.5px);
+		box-shadow: 0 0 10px color-mix(in oklch, var(--card-color) 25%, transparent);
 	}
 }
 
@@ -393,5 +393,5 @@ html.dark {
 
 html.dark body {
 	background-color: var(--color-bg-main);
-	background-image: none !important;
+	background-image: none;
 }
