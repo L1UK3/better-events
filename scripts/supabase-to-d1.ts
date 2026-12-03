@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+/** biome-ignore-all lint/suspicious/noExplicitAny: intentional use of any */
 // Export production data from Supabase and convert it into a SQLite script for
 // the D1 schema in src/db/schema.ts.
 //
