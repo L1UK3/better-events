@@ -50,7 +50,10 @@ export function insert(table: string, row: Row): string {
  * Returns the script and its individual statements, so callers can check
  * statement sizes against D1 limits.
  */
-export function replaceAllSql(header: string[], rows: Record<string, Row[]>): { sql: string; statements: string[]; } {
+export function replaceAllSql(
+	header: string[],
+	rows: Record<string, Row[]>,
+): { sql: string; statements: string[] } {
 	const statements = [
 		...TABLES_CHILD_FIRST.map((table) => `DELETE FROM \`${table}\`;`),
 		`DELETE FROM \`sqlite_sequence\` WHERE \`name\` IN (${TABLES_CHILD_FIRST.map(sqlValue).join(", ")});`,

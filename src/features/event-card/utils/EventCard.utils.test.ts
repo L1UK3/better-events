@@ -83,7 +83,9 @@ describe("describeEventCard", () => {
 	it("describes date markers without a league", () => {
 		const view = describeEventCard(
 			makeEvent({ eventType: "RELEASE", leagueId: -1, leagueName: "Sets" }),
-			{ 1: makeLeague() },
+			{
+				1: makeLeague(),
+			},
 		);
 		assert.equal(view.league, null);
 		assert.equal(view.leagueName, "Sets");

@@ -17,7 +17,11 @@ describe("parseEventsQuery", () => {
 	it("reads every parameter", () => {
 		assert.deepEqual(
 			parse("leagueId=3&day=2026-11-21&month=2026-11&year=2026&groupBy=day"),
-			{ leagueId: 3, period: "2026-11-21", groupBy: "day" },
+			{
+				leagueId: 3,
+				period: "2026-11-21",
+				groupBy: "day",
+			},
 		);
 	});
 

@@ -18,7 +18,6 @@ What still needs doing before the new app replaces the old stack.
 
 - Analytics and the API index endpoint. Add TanStack Start server routes under `src/routes/api/`.
 
-
 ## Bugs
 
 - `sortEventsForSchedule` in `src/lib/event-types.ts` now
