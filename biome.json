@@ -1,28 +1,20 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
 	"vcs": {
-		"enabled": false,
+		"enabled": true,
 		"clientKind": "git",
-		"useIgnoreFile": false
+		"useIgnoreFile": true
 	},
 	"files": {
-		"ignoreUnknown": false,
-		"includes": [
-			"**/src/**/*",
-			"**/tests/**/*",
-			"**/.vscode/**/*",
-			"**/vite.config.ts",
-			"!deprecated",
-			"!**/src/routeTree.gen.ts",
-			"!**/src/styles.css"
-		]
+		"ignoreUnknown": false
 	},
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab",
-		"lineWidth": 80
+		"lineWidth": 120,
+		"lineEnding": "lf",
+		"bracketSpacing": true
 	},
-	"assist": { "actions": { "source": { "organizeImports": "on" } } },
 	"linter": {
 		"enabled": true,
 		"rules": {
@@ -32,6 +24,14 @@
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "double"
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
 		}
 	},
 	"css": {
