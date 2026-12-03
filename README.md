@@ -1,10 +1,4 @@
-<p align="center">
-  <a href="https://playsouthwales.uk/">
-    <img src="public/favicon.jpg" alt="Play! South Wales Logo" width="96" height="96" style="border-radius: 12px;" />
-  </a>
-</p>
-
-# Play! South Wales
+# Better Events
 
 [![Tanstack Start](https://img.shields.io/badge/Tanstack_Start-000000?logo=tanstack&logoColor=white)](https://tanstack.com/start)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/)
@@ -12,9 +6,7 @@
 [![Clerk](https://img.shields.io/badge/Clerk-000000?logo=clerk&logoColor=white)](https://clerk.com/docs/tanstack-react-start/getting-started/quickstart)
 [![Biome](https://img.shields.io/badge/Biome-000000?logo=biome&logoColor=white)](https://biomejs.dev/)
 
-<p align="center"><a href="https://playsouthwales.uk/" >https://playsouthwales.uk/</a></p>
-
-Play! South Wales manages league schedules, player standings, and venue directories across South Wales. The platform provides event calendars, Championship Point leaderboards, and administrative tools for tournament organizers.
+better-events manages league schedules, player standings, and venue directories across the UK. The platform provides event calendars, Championship Point leaderboards, and administrative tools for tournament organizers.
 ## Stack
 
 - [TanStack Start](https://tanstack.com/start) (React 19, file-based routing, server functions)
