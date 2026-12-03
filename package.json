@@ -42,7 +42,7 @@
 		"cf-typegen": "wrangler types"
 	},
 	"dependencies": {
-		"@clerk/tanstack-react-start": "1.7.22",
+		"@clerk/tanstack-react-start": "1.7.23",
 		"@tailwindcss/vite": "^4.1.18",
 		"@tanstack/react-router": "1.170.46",
 		"@tanstack/react-start": "1.170.0",
