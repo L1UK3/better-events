@@ -1,26 +1,10 @@
 @import "tailwindcss";
 
-* {
-	box-sizing: border-box;
-}
-
-html,
-body,
-#app {
-	min-height: 100%;
-}
-
-body {
-	margin: 0;
-}
-
 @theme {
 	/* Colors */
 	--color-primary: oklch(0.55 0.22 25);
 	--color-primary-hover: oklch(0.48 0.2 25);
 	--color-secondary: oklch(0.48 0.15 250);
-	--color-secondary-hover: oklch(0.4 0.13 250);
-	--color-accent: oklch(0.82 0.18 85);
 
 	/* Backgrounds */
 	--color-bg-main: oklch(0.975 0.006 75);
@@ -50,20 +34,14 @@ body {
 	--font-sans:
 		"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-	/* Event Colors */
-	--color-event-bg: rgba(227, 53, 13, 0.15);
-	--color-event-text: var(--color-primary);
+	/* Calendar */
 	--color-event-more-bg: rgba(0, 0, 0, 0.05);
 	--color-event-more-text: var(--color-secondary);
 	--color-today-border: var(--color-secondary);
 	--color-selected-border: var(--color-primary);
-	--color-special-day: var(--color-accent);
 	--color-special-day-border: oklch(0.75 0.18 80);
-	--color-type-bg: rgba(49, 104, 177, 0.15);
-	--color-type-text: var(--color-text-main);
-	--color-type-border: var(--color-secondary-hover);
 
-	/* Motion & Animations */
+	/* Motion */
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 	--dur-short: 150ms;
 	--animate-swipe-up: swipeUp 0.5s ease forwards;
@@ -131,6 +109,27 @@ body {
 	}
 }
 
+/* Dark theme overrides */
+html.dark {
+	--color-bg-main: oklch(0.18 0.01 240);
+	--color-bg-card: oklch(0.24 0.01 240);
+	--color-bg-card-hover: oklch(0.28 0.01 240);
+	--color-bg-cell-empty: rgba(255, 255, 255, 0.02);
+	--color-bg-day-header: rgba(39, 39, 42, 0.9);
+
+	--color-text-main: oklch(0.88 0.005 240);
+	--color-text-muted: oklch(0.65 0.005 240);
+	--color-text-darker: oklch(0.95 0.005 240);
+
+	--color-border-color: oklch(0.3 0.01 240);
+	--color-primary: oklch(0.62 0.2 25);
+	--color-primary-hover: oklch(0.55 0.2 25);
+	--color-secondary: oklch(0.55 0.15 250);
+
+	--color-event-more-bg: rgba(255, 255, 255, 0.1);
+	--color-special-day-border: oklch(0.78 0.18 80);
+}
+
 @layer base {
 	html {
 		scrollbar-gutter: stable both-edges;
@@ -171,18 +170,9 @@ body {
 	body {
 		background-color: var(--color-bg-main);
 		color: var(--color-text-main);
-		min-height: 100vh;
 		font-family: var(--font-sans);
 		font-size: 0.9375rem;
-		line-height: 1.5;
 		-webkit-font-smoothing: antialiased;
-	}
-
-	button,
-	input,
-	select,
-	textarea {
-		font: inherit;
 	}
 }
 
@@ -199,7 +189,6 @@ body {
 	.appContainer {
 		padding: 16px;
 		width: 100%;
-		max-width: 100%;
 		flex: 1;
 		display: flex;
 		flex-direction: column;
@@ -207,32 +196,27 @@ body {
 	}
 
 	.btn {
-		padding: 6px 12px;
-		border-radius: var(--radius-full);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 8px 16px;
+		border-radius: var(--radius-md);
 		font-size: 13px;
 		font-weight: 700;
+		line-height: 1.2;
+		text-decoration: none;
 		cursor: pointer;
+		box-shadow: 0 1px 2px rgba(41, 37, 36, 0.04);
 		transition:
 			background-color var(--dur-short) var(--ease-out),
 			border-color var(--dur-short) var(--ease-out),
 			color var(--dur-short) var(--ease-out),
 			transform var(--dur-short) var(--ease-out);
-		border: 1px solid transparent;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		text-decoration: none;
-		line-height: 1.2;
-		box-shadow: 0 1px 2px rgba(41, 37, 36, 0.04);
 	}
 
 	.btn-primary {
 		background-color: var(--color-primary);
 		color: white;
-		font-weight: 700;
-		border: none;
-		padding: 8px 16px;
-		border-radius: var(--radius-md);
 	}
 
 	.btn-primary:hover {
@@ -243,22 +227,39 @@ body {
 	}
 
 	.btn-secondary {
-		padding: 8px 16px;
 		border: 1px solid var(--color-border-color);
-		border-radius: var(--radius-md);
-		background: var(--color-bg-card);
+		background-color: var(--color-bg-card);
 		color: var(--color-text-main);
-		font-size: 13px;
-		font-weight: 700;
 	}
 
 	.btn-secondary:hover {
-		background: var(--color-bg-card-hover);
+		background-color: var(--color-bg-card-hover);
 		border-color: var(--color-text-muted);
 	}
 }
 
-/* Event Type Color Schemes */
+/* Calendar event card, tinted by the store colour */
+@utility calendar-card {
+	--card-color: var(--store-color, var(--color-primary));
+
+	background-color: var(--color-bg-card);
+	border: 1.5px solid var(--card-color);
+	color: var(--color-text-main);
+	border-radius: var(--radius-sm);
+	transition:
+		background-color var(--dur-short) var(--ease-out),
+		border-color var(--dur-short) var(--ease-out),
+		transform var(--dur-short) var(--ease-out),
+		box-shadow var(--dur-short) var(--ease-out);
+
+	&:hover {
+		background-color: var(--color-bg-card-hover);
+		transform: translateY(-0.5px);
+		box-shadow: 0 0 10px color-mix(in oklch, var(--card-color) 25%, transparent);
+	}
+}
+
+/* Event type colour schemes, applied as `type-${eventType}` */
 .type-CASUAL {
 	--type-bg: oklch(0.78 0.25 150 / 0.15);
 	--type-border: oklch(0.78 0.25 150);
@@ -304,94 +305,18 @@ body {
 	--type-border: oklch(0.88 0.25 95);
 }
 
-.type-LEGALITY {
-	--type-bg: oklch(0.2 0.01 28 / 0.08);
-	--type-border: oklch(0.2 0.01 28);
-}
-
-.type-RELEASE {
-	--type-bg: oklch(0.2 0.01 28 / 0.08);
-	--type-border: oklch(0.2 0.01 28);
-}
-
+.type-LEGALITY,
+.type-RELEASE,
 .type-REGULATION {
 	--type-bg: oklch(0.2 0.01 28 / 0.08);
 	--type-border: oklch(0.2 0.01 28);
 }
 
-:root {
-	--card-bg-mix: 6%;
-	--card-border-mix: 100%;
-	--card-shadow-mix: 18%;
-	--card-hover-shadow-mix: 30%;
-	--cal-card-bg-mix: 8%;
-	--cal-card-hover-mix: 18%;
-}
-
-@utility calendar-card {
-	--card-color: var(--store-color, var(--color-primary));
-	background-color: var(--color-bg-card);
-	border: 1.5px solid var(--card-color);
-
-	color: var(--color-text-main);
-	border-radius: var(--radius-sm);
-	transition:
-		background-color var(--dur-short) var(--ease-out),
-		border-color var(--dur-short) var(--ease-out),
-		transform var(--dur-short) var(--ease-out),
-		box-shadow var(--dur-short) var(--ease-out);
-
-	&:hover {
-		background-color: var(--color-bg-card-hover);
-		transform: translateY(-0.5px);
-		box-shadow: 0 0 10px color-mix(in oklch, var(--card-color) 25%, transparent);
-	}
-}
-
-/* --- Dark Mode Variables --- */
 html.dark {
-	--card-bg-mix: 25%;
-	--card-border-mix: 65%;
-	--card-shadow-mix: 25%;
-	--card-hover-shadow-mix: 45%;
-	--cal-card-bg-mix: 20%;
-	--cal-card-hover-mix: 35%;
-
-	--color-bg-main: oklch(0.18 0.01 240);
-	--color-bg-card: oklch(0.24 0.01 240);
-	--color-bg-card-hover: oklch(0.28 0.01 240);
-	--color-bg-cell-empty: rgba(255, 255, 255, 0.02);
-	--color-bg-day-header: rgba(39, 39, 42, 0.9);
-
-	--color-text-main: oklch(0.88 0.005 240);
-	--color-text-muted: oklch(0.65 0.005 240);
-	--color-text-darker: oklch(0.95 0.005 240);
-
-	--color-border-color: oklch(0.3 0.01 240);
-	--color-primary: oklch(0.62 0.2 25);
-	--color-primary-hover: oklch(0.55 0.2 25);
-	--color-secondary: oklch(0.55 0.15 250);
-	--color-secondary-hover: oklch(0.48 0.13 250);
-
-	--color-event-bg: rgba(255, 77, 77, 0.2);
-	--color-event-more-bg: rgba(255, 255, 255, 0.1);
-	--color-special-day-border: oklch(0.78 0.18 80);
-
-	.type-LEGALITY {
-		--type-bg: oklch(0.88 0.005 28 / 0.12);
-		--type-border: oklch(0.88 0.005 28);
-	}
-	.type-RELEASE {
-		--type-bg: oklch(0.88 0.005 28 / 0.12);
-		--type-border: oklch(0.88 0.005 28);
-	}
+	.type-LEGALITY,
+	.type-RELEASE,
 	.type-REGULATION {
 		--type-bg: oklch(0.88 0.005 28 / 0.12);
 		--type-border: oklch(0.88 0.005 28);
 	}
-}
-
-html.dark body {
-	background-color: var(--color-bg-main);
-	background-image: none;
 }
