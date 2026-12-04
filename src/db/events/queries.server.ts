@@ -31,7 +31,6 @@ async function queryMonthsEvents(
 			.from(events)
 			.where(
 				and(
-					eq(events.isRecurring, false),
 					gte(events.date, from),
 					lt(events.date, to),
 					league,
@@ -40,7 +39,7 @@ async function queryMonthsEvents(
 		db
 			.select()
 			.from(events)
-			.where(and(eq(events.isRecurring, true), lt(events.date, to), league)),
+			.where(and(lt(events.date, to), league)),
 	]);
 
 	const series = weekly.map(withoutNulls);
@@ -168,12 +167,11 @@ export async function updateEvent(
 export async function findEvent(
 	id: number,
 ): Promise<
-	{ id: number; isRecurring: boolean; excludedDates: string[] } | undefined
+	{ id: number; excludedDates: string[] } | undefined
 > {
 	const [row] = await getDb()
 		.select({
 			id: events.id,
-			isRecurring: events.isRecurring,
 			excludedDates: events.excludedDates,
 		})
 		.from(events)
