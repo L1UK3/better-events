@@ -61,7 +61,7 @@ export function FormDialog({
 				role="dialog"
 				aria-modal="true"
 				className={cn(
-					"relative bg-bg-card border border-border-color rounded-lg w-full",
+					"relative bg-bg-card border border-border-color w-full",
 					maxWidth,
 					"max-h-[90vh]",
 					"shadow-[0_20px_25px_-5px_rgba(0,0,0,0.15),0_10px_10px_-5px_rgba(0,0,0,0.04)]",
