@@ -15,7 +15,7 @@ import { MobileNavBar } from "#/components/MobileNavBar";
 import { SuspenseLoader } from "#/components/SuspenseLoader";
 import { SettingsProvider } from "#/context/SettingsContext";
 import { SITE_NAME, websiteJsonLd } from "#/lib/seo";
-import { htmlClassName } from "#/lib/theme";
+import { htmlClassName, isDarkModeCookie } from "#/lib/theme";
 import appCss from "#/styles.css?url";
 
 // Server: read the Cookie header of the current request so the first HTML has the saved theme.
@@ -82,7 +82,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function RootLayout() {
 	return (
-		<SettingsProvider>
+		<SettingsProvider initialDarkMode={isDarkModeCookie(readCookieHeader())}>
 			<div className="appRoot">
 				<Header />
 
