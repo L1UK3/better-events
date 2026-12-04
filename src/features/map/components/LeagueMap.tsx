@@ -79,7 +79,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 			<div
 				className={cn(
 					"flex flex-col items-center justify-center w-full h-full p-6",
-					"text-center border-2 border-dashed border-border-color rounded-lg",
+					"text-center border-2 border-dashed border-border-color",
 					"bg-bg-card text-text-muted min-h-75",
 				)}
 			>
