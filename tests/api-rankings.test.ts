@@ -36,7 +36,11 @@ describe("parseRankingsQuery", () => {
 	it("reads every parameter", () => {
 		assert.deepEqual(
 			parseRankingsQuery(params("season=2026&playerId=42&playerName=Meg")),
-			{ season: "2026", playerId: 42, playerName: "Meg" },
+			{
+				season: "2026",
+				playerId: 42,
+				playerName: "Meg",
+			},
 		);
 	});
 

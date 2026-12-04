@@ -7,17 +7,17 @@ queries in `src/db/queries.server.ts`, and the wiring in
 
 Findings are ordered most severe first.
 
-| # | Severity | File:line | Category | Finding |
-| --- | --- | --- | --- | --- |
-| 1 | Critical | `src/db/queries.server.ts:27` | correctness | `queryLeagues` reads `leaderboards`, which the schema no longer defines. Every `querySchedule` call throws, so the admin page cannot load. |
-| 2 | High | `src/routes/_authed/admin.tsx:79` | correctness | `commit()` has no error handling. Failed league and event saves reject silently and leave the modal open with no message. |
-| 3 | High | `src/db/queries.server.ts:172` | correctness | Duplicate player names in one rankings submit insert the same name twice and violate `UNIQUE(name)`, so the whole batch fails. |
-| 4 | High | `src/features/admin/admin.functions.ts:142` | correctness | Editing one occurrence writes the form's `date` and fields onto the series template, shifting or dropping earlier occurrences. |
-| 5 | Medium | `src/features/admin/admin.functions.ts:137` | correctness | Editing an event ignores a changed `isRecurring` flag without any error. |
-| 6 | Medium | `src/features/admin/admin.functions.ts:74` | correctness | Validators check only `name`. Invalid dates, `leagueId` 0 and `NaN` coordinates are stored. |
-| 7 | Medium | `src/features/admin/admin.functions.ts:156` | correctness | Deleting an occurrence deletes the whole series with no warning. Matches the legacy API. |
-| 8 | Medium | `src/db/queries.server.ts:41` | correctness | Exclude and unexclude are read-modify-write. Concurrent exclusions can overwrite each other. |
-| 9 | Low | `src/features/admin/admin.functions.ts:209` | simplification | Redundant `?? 0` in the rankings normaliser. The `playerId` and `cp` coercions could share one helper. |
+| #   | Severity | File:line                                   | Category       | Finding                                                                                                                                    |
+| --- | -------- | ------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Critical | `src/db/queries.server.ts:27`               | correctness    | `queryLeagues` reads `leaderboards`, which the schema no longer defines. Every `querySchedule` call throws, so the admin page cannot load. |
+| 2   | High     | `src/routes/_authed/admin.tsx:79`           | correctness    | `commit()` has no error handling. Failed league and event saves reject silently and leave the modal open with no message.                  |
+| 3   | High     | `src/db/queries.server.ts:172`              | correctness    | Duplicate player names in one rankings submit insert the same name twice and violate `UNIQUE(name)`, so the whole batch fails.             |
+| 4   | High     | `src/features/admin/admin.functions.ts:142` | correctness    | Editing one occurrence writes the form's `date` and fields onto the series template, shifting or dropping earlier occurrences.             |
+| 5   | Medium   | `src/features/admin/admin.functions.ts:137` | correctness    | Editing an event ignores a changed `isRecurring` flag without any error.                                                                   |
+| 6   | Medium   | `src/features/admin/admin.functions.ts:74`  | correctness    | Validators check only `name`. Invalid dates, `leagueId` 0 and `NaN` coordinates are stored.                                                |
+| 7   | Medium   | `src/features/admin/admin.functions.ts:156` | correctness    | Deleting an occurrence deletes the whole series with no warning. Matches the legacy API.                                                   |
+| 8   | Medium   | `src/db/queries.server.ts:41`               | correctness    | Exclude and unexclude are read-modify-write. Concurrent exclusions can overwrite each other.                                               |
+| 9   | Low      | `src/features/admin/admin.functions.ts:209` | simplification | Redundant `?? 0` in the rankings normaliser. The `playerId` and `cp` coercions could share one helper.                                     |
 
 ## Details
 

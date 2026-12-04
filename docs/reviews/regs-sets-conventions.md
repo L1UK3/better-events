@@ -16,19 +16,19 @@ branch.
 
 ## Summary
 
-| # | Branch | File | Change |
-| --- | --- | --- | --- |
-| 1 | regs | `src/db/regs/markers.ts` | Marker id prefix `reg-` → `regulation-`, to match `release-` / `legality-` |
-| 2 | sets | `src/db/sets/markers.ts` | Month test `startsWith(month)` → `startsWith(\`${month}-\`)` |
-| 3 | sets | `src/db/sets/markers.ts` | Replace the `for` / `push` loop with `flatMap`, the same shape as `toRegMarkers` |
-| 4 | both | `src/db/*/markers.ts` | Drop `startTime: ""` and `entryFee: ""` |
-| 5 | both | `src/db/*/markers.ts` | Drop the hard-coded `description` and rely on `getEventDescription` defaults |
-| 6 | both | `src/db/*/queries.server.ts` | Give every exported function a one-line JSDoc in the same voice |
-| 7 | both | `src/db/*/queries.server.ts` | Remove the unused no-month branch and `insertReg` / `insertSet` |
-| 8 | both | `scripts/seed-d1.ts` | Number the seed sections 4 (sets) and 5 (regs), and update the header comment |
-| 9 | both | `tests/*-markers.test.ts` | One test layout: `make<Row>` factory, full-shape `deepEqual`, same `describe` names |
-| 10 | merge | `src/db/events/queries.server.ts` and others | How to resolve the three known conflicts when the branches meet |
-| 11 | merge | `migrations/` | Generate the merge migration after both branches land |
+| #   | Branch | File                                         | Change                                                                              |
+| --- | ------ | -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 1   | regs   | `src/db/regs/markers.ts`                     | Marker id prefix `reg-` → `regulation-`, to match `release-` / `legality-`          |
+| 2   | sets   | `src/db/sets/markers.ts`                     | Month test `startsWith(month)` → `startsWith(\`${month}-\`)`                        |
+| 3   | sets   | `src/db/sets/markers.ts`                     | Replace the `for` / `push` loop with `flatMap`, the same shape as `toRegMarkers`    |
+| 4   | both   | `src/db/*/markers.ts`                        | Drop `startTime: ""` and `entryFee: ""`                                             |
+| 5   | both   | `src/db/*/markers.ts`                        | Drop the hard-coded `description` and rely on `getEventDescription` defaults        |
+| 6   | both   | `src/db/*/queries.server.ts`                 | Give every exported function a one-line JSDoc in the same voice                     |
+| 7   | both   | `src/db/*/queries.server.ts`                 | Remove the unused no-month branch and `insertReg` / `insertSet`                     |
+| 8   | both   | `scripts/seed-d1.ts`                         | Number the seed sections 4 (sets) and 5 (regs), and update the header comment       |
+| 9   | both   | `tests/*-markers.test.ts`                    | One test layout: `make<Row>` factory, full-shape `deepEqual`, same `describe` names |
+| 10  | merge  | `src/db/events/queries.server.ts` and others | How to resolve the three known conflicts when the branches meet                     |
+| 11  | merge  | `migrations/`                                | Generate the merge migration after both branches land                               |
 
 ## Details
 
@@ -49,9 +49,8 @@ Nothing outside these files reads the ids.
 
 ### 2. Month test (sets)
 
-`toRegMarkers` checks `date.startsWith(\`${month}-\`)`. `toSetMarkers` checks
-`startsWith(month)`, which would also match a malformed month such as
-`"2026-1"` against `"2026-11-06"`. Use the stricter regs form in both.
+`toRegMarkers` checks `date.startsWith(\`${month}-\`)`. `toSetMarkers`checks`startsWith(month)`, which would also match a malformed month such as
+`"2026-1"`against`"2026-11-06"`. Use the stricter regs form in both.
 
 ### 3. Marker builder shape (sets)
 
@@ -112,12 +111,12 @@ Update the full-shape assertions in `tests/set-markers.test.ts`.
 
 ### 6. JSDoc (both)
 
-| Function | regs | sets |
-| --- | --- | --- |
-| `toXMarkers` | "Turns regulation rows into VGC date markers for the given month." | "The calendar date markers for `month`: …" |
-| `queryX` | yes | yes |
-| `queryXMarkers` | none | yes |
-| `insertX` | none | none |
+| Function        | regs                                                               | sets                                       |
+| --------------- | ------------------------------------------------------------------ | ------------------------------------------ |
+| `toXMarkers`    | "Turns regulation rows into VGC date markers for the given month." | "The calendar date markers for `month`: …" |
+| `queryX`        | yes                                                                | yes                                        |
+| `queryXMarkers` | none                                                               | yes                                        |
+| `insertX`       | none                                                               | none                                       |
 
 Target: every exported function gets one line in the noun-phrase voice used in
 `src/db/utils.ts` and `scripts/lib/d1-sql.ts`, naming the month as
@@ -161,13 +160,13 @@ non-Standard row an obvious one-word edit.
 
 ### 9. Test layout (both)
 
-| Aspect | regs | sets | Target |
-| --- | --- | --- | --- |
-| Fixtures | shared `rows` const | `makeSet(overrides)` factory | factory: add `makeReg(overrides)` |
-| Shape check | per-field `marker?.x` asserts | one full `deepEqual` | full `deepEqual` |
-| Schedule test events | hand-written literal | built with `toSetMarkers` | build with the builder |
-| Second `describe` | "Regulation markers in the schedule" | "set date markers in the schedule" | "regulation date markers in the schedule" / "set date markers in the schedule" |
-| Rank test | `rankOf("REGULATION") === 0` | also asserts `< rankOf("WORLDS")` | add the `WORLDS` comparison to regs |
+| Aspect               | regs                                 | sets                               | Target                                                                         |
+| -------------------- | ------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------ |
+| Fixtures             | shared `rows` const                  | `makeSet(overrides)` factory       | factory: add `makeReg(overrides)`                                              |
+| Shape check          | per-field `marker?.x` asserts        | one full `deepEqual`               | full `deepEqual`                                                               |
+| Schedule test events | hand-written literal                 | built with `toSetMarkers`          | build with the builder                                                         |
+| Second `describe`    | "Regulation markers in the schedule" | "set date markers in the schedule" | "regulation date markers in the schedule" / "set date markers in the schedule" |
+| Rank test            | `rankOf("REGULATION") === 0`         | also asserts `< rankOf("WORLDS")`  | add the `WORLDS` comparison to regs                                            |
 
 Keep both files separate (`tests/reg-markers.test.ts`,
 `tests/set-markers.test.ts`). Do not recreate the PR's

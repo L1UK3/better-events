@@ -35,21 +35,21 @@ flowchart TD
 
 Ordered most important first.
 
-| # | Area | Finding |
-| --- | --- | --- |
-| 1 | All routes | Clerk middleware runs on every API request. It needs Clerk keys and adds `x-clerk-auth-*` headers |
-| 2 | All routes | Uncaught errors will return TanStack's default 500 body, not the documented error format |
-| 3 | All routes | Unsupported methods such as `POST` return the HTML app with `200` |
-| 4 | All routes | Vite's dev and preview servers answer `OPTIONS` themselves, so CORS preflight handlers only run in the built Worker |
-| 5 | Rankings | `position` has to be the overall rank, not renumbered after filtering |
-| 6 | Events | Weekly events can't be expanded without a month range, and `year` means 12 months |
-| 7 | Events | Event rows include internal fields that `api.md` doesn't list |
-| 8 | Rankings | Only the current season is stored |
-| 9 | Rankings | `playerId` is the optional official ID: not unique, and the admin form saves `0` when it's missing |
-| 10 | Events | What to do with conflicting date filters isn't defined |
-| 11 | Events | `groupBy=league` keys are numeric strings, which JSON objects always sort numerically |
-| 12 | Rankings | How `playerName` matches isn't defined |
-| 13 | Design | Where `api.md` differs from the api-designer guidance |
+| #   | Area       | Finding                                                                                                             |
+| --- | ---------- | ------------------------------------------------------------------------------------------------------------------- |
+| 1   | All routes | Clerk middleware runs on every API request. It needs Clerk keys and adds `x-clerk-auth-*` headers                   |
+| 2   | All routes | Uncaught errors will return TanStack's default 500 body, not the documented error format                            |
+| 3   | All routes | Unsupported methods such as `POST` return the HTML app with `200`                                                   |
+| 4   | All routes | Vite's dev and preview servers answer `OPTIONS` themselves, so CORS preflight handlers only run in the built Worker |
+| 5   | Rankings   | `position` has to be the overall rank, not renumbered after filtering                                               |
+| 6   | Events     | Weekly events can't be expanded without a month range, and `year` means 12 months                                   |
+| 7   | Events     | Event rows include internal fields that `api.md` doesn't list                                                       |
+| 8   | Rankings   | Only the current season is stored                                                                                   |
+| 9   | Rankings   | `playerId` is the optional official ID: not unique, and the admin form saves `0` when it's missing                  |
+| 10  | Events     | What to do with conflicting date filters isn't defined                                                              |
+| 11  | Events     | `groupBy=league` keys are numeric strings, which JSON objects always sort numerically                               |
+| 12  | Rankings   | How `playerName` matches isn't defined                                                                              |
+| 13  | Design     | Where `api.md` differs from the api-designer guidance                                                               |
 
 ## Details
 
@@ -67,7 +67,7 @@ The CSRF middleware is already limited to server functions; Clerk is not. Skip C
 When the routes start calling queries, anything that throws, such as a D1 error, comes back as:
 
 ```json
-{"status":500,"statusText":"","unhandled":true,"message":"HTTPError"}
+{ "status": 500, "statusText": "", "unhandled": true, "message": "HTTPError" }
 ```
 
 This is not the `internal_error` envelope `api.md` documents. Once CORS headers are added, this response won't carry them either, so a browser on another origin would see a CORS error instead of a 500. To return the documented error, catch around the query calls in each route.
@@ -101,12 +101,12 @@ Work out each position over the whole season, for example with `ROW_NUMBER() OVE
 
 `expandRecurring` in `src/lib/recurrence.ts` works one month at a time, so the events query has to turn the filters into months:
 
-| Filters | Months to expand |
-| --- | --- |
-| `day` | The month the day is in, then keep only that date |
-| `month` | That month |
-| `year` | All 12 months |
-| None | No end date, so weekly events can't be expanded |
+| Filters | Months to expand                                  |
+| ------- | ------------------------------------------------- |
+| `day`   | The month the day is in, then keep only that date |
+| `month` | That month                                        |
+| `year`  | All 12 months                                     |
+| None    | No end date, so weekly events can't be expanded   |
 
 With no date filter you have to choose: return a `400` that asks for a date filter, use a default range, or return weekly events without expanding them. `api.md` currently says "lists events" with no limit.
 

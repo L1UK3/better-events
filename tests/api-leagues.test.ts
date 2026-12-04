@@ -29,7 +29,10 @@ describe("GET /api/leagues", () => {
 	it("omits null optionals", () => {
 		assert.deepEqual(
 			withoutNulls({ id: 1, name: "Swansea League", location: null }),
-			{ id: 1, name: "Swansea League" },
+			{
+				id: 1,
+				name: "Swansea League",
+			},
 		);
 	});
 });

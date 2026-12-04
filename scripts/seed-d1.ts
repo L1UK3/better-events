@@ -61,8 +61,10 @@ async function main() {
 			eventLink: "https://events.firestormgames.co.uk",
 			brandColor: "#E53E3E",
 			location: "Sloper Road, Cardiff, CF11 8AB",
-			directions: "5 minutes walk from Grangetown station. Ample free parking on site.",
-			accessibility: "Ground floor venue, fully wheelchair accessible with wide aisles.",
+			directions:
+				"5 minutes walk from Grangetown station. Ample free parking on site.",
+			accessibility:
+				"Ground floor venue, fully wheelchair accessible with wide aisles.",
 			latitude: 51.4682,
 			longitude: -3.1954,
 			isChampionshipSeries: 0,
@@ -92,7 +94,8 @@ async function main() {
 			brandColor: "#D69E2E",
 			location: "Cardiff City Stadium, Leckwith Road, Cardiff, CF11 8AZ",
 			directions: "Direct buses from Cardiff Central, on-site event parking.",
-			accessibility: "Premier venue with lifts, level flooring and disabled parking.",
+			accessibility:
+				"Premier venue with lifts, level flooring and disabled parking.",
 			latitude: 51.4728,
 			longitude: -3.2031,
 			isChampionshipSeries: 1,
@@ -142,7 +145,8 @@ async function main() {
 			eventType: "CHALLENGE",
 			game: "VGC",
 			ticketLink: "https://firestormgames.co.uk/tickets/vgc-local",
-			description: "Standard Regulation format Pokémon VGC tournament on Nintendo Switch.",
+			description:
+				"Standard Regulation format Pokémon VGC tournament on Nintendo Switch.",
 			prizes: "Championship Points and Store Credit.",
 			entryFee: "£4.00",
 			isRecurring: 1,
@@ -234,7 +238,8 @@ async function main() {
 			eventType: "PRERELEASE",
 			game: "TCG",
 			ticketLink: "https://firestormgames.co.uk/events/prerelease",
-			description: "Get early access cards with a Build & Battle box and 30-minute deck building.",
+			description:
+				"Get early access cards with a Build & Battle box and 30-minute deck building.",
 			prizes: "3 booster packs on completion.",
 			entryFee: "£26.00",
 			isRecurring: 0,
@@ -283,24 +288,34 @@ async function main() {
 
 	console.log(`Generated development seed at ${args.out}:`);
 	console.log(`  - ${sampleLeagues.length} leagues`);
-	console.log(`  - ${sampleEvents.length} events (${sampleEvents.filter((e) => e.isRecurring).length} recurring, ${sampleEvents.filter((e) => !e.isRecurring).length} one-off)`);
+	console.log(
+		`  - ${sampleEvents.length} events (${sampleEvents.filter((e) => e.isRecurring).length} recurring, ${sampleEvents.filter((e) => !e.isRecurring).length} one-off)`,
+	);
 	console.log(`  - ${samplePlayers.length} players (season ${season})`);
 
 	if (args.local) {
 		console.log("\nApplying seed to local D1 via wrangler...");
-		execSync(`npx wrangler d1 execute playsouthwales --local -c "${wranglerConfig}" --file="${args.out}"`, {
-			stdio: "inherit",
-		});
+		execSync(
+			`npx wrangler d1 execute playsouthwales --local -c "${wranglerConfig}" --file="${args.out}"`,
+			{
+				stdio: "inherit",
+			},
+		);
 		console.log("Successfully seeded local D1 database.");
 	} else if (args.remote) {
 		console.log("\nApplying seed to remote D1 via wrangler...");
-		execSync(`npx wrangler d1 execute playsouthwales --remote -c "${wranglerConfig}" --file="${args.out}"`, {
-			stdio: "inherit",
-		});
+		execSync(
+			`npx wrangler d1 execute playsouthwales --remote -c "${wranglerConfig}" --file="${args.out}"`,
+			{
+				stdio: "inherit",
+			},
+		);
 		console.log("Successfully seeded remote D1 database.");
 	} else {
 		console.log("\nTo apply this seed to your local D1:");
-		console.log(`  npx wrangler d1 execute playsouthwales --local -c "${wranglerConfig}" --file="${args.out}"`);
+		console.log(
+			`  npx wrangler d1 execute playsouthwales --local -c "${wranglerConfig}" --file="${args.out}"`,
+		);
 		console.log("Or run:");
 		console.log("  npm run db:seed:local");
 	}

@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+/** biome-ignore-all lint/suspicious/noExplicitAny: intentional use of any */
 // Export production data from Supabase and convert it into a SQLite script for
 // the D1 schema in src/db/schema.ts.
 //
@@ -84,9 +85,7 @@ async function fetchTable(
 			headers: authHeaders(key),
 		});
 		if (!res.ok) {
-			throw new Error(
-				`GET ${table} failed: ${res.status} ${await res.text()}`,
-			);
+			throw new Error(`GET ${table} failed: ${res.status} ${await res.text()}`);
 		}
 		const page = (await res.json()) as SourceRow[];
 		rows.push(...page);
@@ -118,7 +117,9 @@ async function exportFromSupabase(outDir: string): Promise<Export> {
 async function readExport(dir: string): Promise<Export> {
 	const data = {} as Export;
 	for (const table of SOURCE_TABLES) {
-		data[table] = JSON.parse(await readFile(join(dir, `${table}.json`), "utf8"));
+		data[table] = JSON.parse(
+			await readFile(join(dir, `${table}.json`), "utf8"),
+		);
 	}
 	return data;
 }
@@ -128,7 +129,10 @@ async function readExport(dir: string): Promise<Export> {
 // Postgres text[] arrives from PostgREST as a JSON array; the plain-text
 // events.excludedDates column may hold JSON, a Postgres array literal, or a
 // comma-separated list.
-function toDateList(value: string | any[] | null | undefined, context: string): string {
+function toDateList(
+	value: string | any[] | null | undefined,
+	context: string,
+): string {
 	if (value === null || value === undefined || value === "") return "[]";
 	if (Array.isArray(value)) return JSON.stringify(value.map(String));
 	const text = String(value).trim();
@@ -138,7 +142,8 @@ function toDateList(value: string | any[] | null | undefined, context: string): 
 			if (Array.isArray(parsed)) return JSON.stringify(parsed.map(String));
 		} catch {}
 	}
-	const inner = text.startsWith("{") && text.endsWith("}") ? text.slice(1, -1) : text;
+	const inner =
+		text.startsWith("{") && text.endsWith("}") ? text.slice(1, -1) : text;
 	const list = inner
 		.split(",")
 		.map((s) => s.trim().replace(/^"(.*)"$/, "$1"))
@@ -149,13 +154,20 @@ function toDateList(value: string | any[] | null | undefined, context: string): 
 	return JSON.stringify(list);
 }
 
-function requiredText(value: string, fallback: string, context: string): string {
+function requiredText(
+	value: string,
+	fallback: string,
+	context: string,
+): string {
 	if (typeof value === "string" && value.trim() !== "") return value;
 	warn(`${context}: missing value, using "${fallback}"`);
 	return fallback;
 }
 
-function convert(data: Export): { sql: string; counts: Record<string, number> } {
+function convert(data: Export): {
+	sql: string;
+	counts: Record<string, number>;
+} {
 	const rows: { leagues: Row[]; events: Row[]; players: Row[] } = {
 		leagues: [],
 		events: [],
@@ -180,7 +192,10 @@ function convert(data: Export): { sql: string; counts: Record<string, number> } 
 			longitude: l.longitude,
 			isChampionshipSeries: Boolean(l.isChampionshipSeries),
 		});
-		if (typeof l.logo === "string" && l.logo.includes(".supabase.co/storage/")) {
+		if (
+			typeof l.logo === "string" &&
+			l.logo.includes(".supabase.co/storage/")
+		) {
 			warn(`leagues ${l.id}: logo is hosted in Supabase Storage (${l.logo})`);
 		}
 	}
@@ -201,7 +216,11 @@ function convert(data: Export): { sql: string; counts: Record<string, number> } 
 				name: e.name,
 				date: e.date,
 				startTime: e.startTime,
-				eventType: requiredText(e.eventType, DEFAULT_EVENT_TYPE, `${context} eventType`),
+				eventType: requiredText(
+					e.eventType,
+					DEFAULT_EVENT_TYPE,
+					`${context} eventType`,
+				),
 				game: requiredText(e.game, DEFAULT_GAME, `${context} game`),
 				ticketLink: e.ticketLink,
 				description: e.description,
@@ -240,7 +259,9 @@ function convert(data: Export): { sql: string; counts: Record<string, number> } 
 	for (const s of statements) {
 		const bytes = Buffer.byteLength(s);
 		if (bytes > D1_MAX_STATEMENT_BYTES) {
-			warn(`statement over D1's 100KB limit (${bytes} bytes): ${s.slice(0, 80)}…`);
+			warn(
+				`statement over D1's 100KB limit (${bytes} bytes): ${s.slice(0, 80)}…`,
+			);
 		}
 	}
 
@@ -254,7 +275,9 @@ function convert(data: Export): { sql: string; counts: Record<string, number> } 
 
 const dir = args.from ?? args.out;
 await mkdir(args.out, { recursive: true });
-const data = args.from ? await readExport(args.from) : await exportFromSupabase(dir);
+const data = args.from
+	? await readExport(args.from)
+	: await exportFromSupabase(dir);
 const { sql, counts } = convert(data);
 const outFile = join(args.out, "import.sql");
 await writeFile(outFile, sql);
@@ -264,7 +287,9 @@ const source: Record<string, number> = {
 	events: data.events.length + data.weekly_events.length,
 	players: data.welsh_players.length,
 };
-console.log(`\nwrote ${outFile}\n  table         rows written / rows in Supabase`);
+console.log(
+	`\nwrote ${outFile}\n  table         rows written / rows in Supabase`,
+);
 for (const [table, n] of Object.entries(counts)) {
 	console.log(`  ${table.padEnd(13)} ${n} / ${source[table]}`);
 }
