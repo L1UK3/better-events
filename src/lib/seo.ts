@@ -1,5 +1,5 @@
-export const SITE_NAME = "Play! South Wales";
-export const SITE_URL = "https://playsouthwales.uk";
+export const SITE_NAME = "better-events";
+export const SITE_URL = "https://better-events.playsouthwales.uk";
 
 interface PageMetaOptions {
 	description?: string;

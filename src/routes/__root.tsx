@@ -56,6 +56,10 @@ function RootDocument({ children }: { children: ReactNode }) {
 		<html lang="en" className={htmlClassName(readCookieHeader())}>
 			<head>
 				<HeadContent />
+				<link
+					href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono&display=swap"
+					rel="stylesheet"
+				/>
 			</head>
 			<body>
 				<ClerkProvider>
