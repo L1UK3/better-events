@@ -55,7 +55,7 @@ const ListEventGroup: React.FC<ListEventGroupProps> = ({
 	return (
 		<div
 			className={cn(
-				"bg-bg-card rounded-2xl shadow-main overflow-hidden mb-6 border-3",
+				"bg-bg-card shadow-main overflow-hidden mb-6 border-3",
 				"border-border-color last:mb-0",
 			)}
 			id={`date-${dateKey}`}
