@@ -142,7 +142,7 @@ export const handleEventSubmit = createServerFn({ method: "POST" })
 		};
 
 		if (data.id === undefined) {
-			await insertEvent({ ...values});
+			await insertEvent({ ...values });
 			return;
 		}
 		// Editing an occurrence edits the series it belongs to. The occurrence's
@@ -152,7 +152,8 @@ export const handleEventSubmit = createServerFn({ method: "POST" })
 		if (data.isRecurring !== undefined) {
 			const stored = await findEvent(rowId);
 			if (!stored) throw new Error("Event not found");
-			if (stored.excludedDates?.includes(occurrenceDate!)) { // not sure why occurrenceDate is optional here, but it is in the type
+			// biome-ignore lint/style/noNonNullAssertion: not sure why occurrenceDate is optional here, but it is in the type
+			if (stored.excludedDates?.includes(occurrenceDate!)) {
 				throw new Error("Cannot change recurrence of an excluded occurrence");
 			}
 		}
