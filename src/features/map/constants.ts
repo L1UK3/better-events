@@ -10,7 +10,7 @@ export const DEFAULT_CENTER = {
 /**
  * The default zoom level for the map.
  */
-export const DEFAULT_ZOOM = 5.4;
+export const DEFAULT_ZOOM = 6.4;
 
 /**
  * The geographical bounds of mainland UK and Northern Ireland, used to
