@@ -311,15 +311,6 @@ body {
 	--type-border: oklch(0.2 0.01 28);
 }
 
-:root {
-	--card-bg-mix: 6%;
-	--card-border-mix: 100%;
-	--card-shadow-mix: 18%;
-	--card-hover-shadow-mix: 30%;
-	--cal-card-bg-mix: 8%;
-	--cal-card-hover-mix: 18%;
-}
-
 @utility calendar-card {
 	--card-color: var(--store-color, var(--color-primary));
 	background-color: var(--color-bg-card);
@@ -342,13 +333,6 @@ body {
 
 /* --- Dark Mode Variables --- */
 html.dark {
-	--card-bg-mix: 25%;
-	--card-border-mix: 65%;
-	--card-shadow-mix: 25%;
-	--card-hover-shadow-mix: 45%;
-	--cal-card-bg-mix: 20%;
-	--cal-card-hover-mix: 35%;
-
 	--color-bg-main: oklch(0.18 0.01 240);
 	--color-bg-card: oklch(0.24 0.01 240);
 	--color-bg-card-hover: oklch(0.28 0.01 240);
