@@ -34,14 +34,14 @@
 	--font-sans:
 		"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-	/* Event Colors */
+	/* Calendar */
 	--color-event-more-bg: rgba(0, 0, 0, 0.05);
 	--color-event-more-text: var(--color-secondary);
 	--color-today-border: var(--color-secondary);
 	--color-selected-border: var(--color-primary);
 	--color-special-day-border: oklch(0.75 0.18 80);
 
-	/* Motion & Animations */
+	/* Motion */
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 	--dur-short: 150ms;
 	--animate-swipe-up: swipeUp 0.5s ease forwards;
@@ -107,6 +107,27 @@
 			transform: translateY(0);
 		}
 	}
+}
+
+/* Dark theme overrides */
+html.dark {
+	--color-bg-main: oklch(0.18 0.01 240);
+	--color-bg-card: oklch(0.24 0.01 240);
+	--color-bg-card-hover: oklch(0.28 0.01 240);
+	--color-bg-cell-empty: rgba(255, 255, 255, 0.02);
+	--color-bg-day-header: rgba(39, 39, 42, 0.9);
+
+	--color-text-main: oklch(0.88 0.005 240);
+	--color-text-muted: oklch(0.65 0.005 240);
+	--color-text-darker: oklch(0.95 0.005 240);
+
+	--color-border-color: oklch(0.3 0.01 240);
+	--color-primary: oklch(0.62 0.2 25);
+	--color-primary-hover: oklch(0.55 0.2 25);
+	--color-secondary: oklch(0.55 0.15 250);
+
+	--color-event-more-bg: rgba(255, 255, 255, 0.1);
+	--color-special-day-border: oklch(0.78 0.18 80);
 }
 
 @layer base {
@@ -217,7 +238,28 @@
 	}
 }
 
-/* Event Type Color Schemes */
+/* Calendar event card, tinted by the store colour */
+@utility calendar-card {
+	--card-color: var(--store-color, var(--color-primary));
+
+	background-color: var(--color-bg-card);
+	border: 1.5px solid var(--card-color);
+	color: var(--color-text-main);
+	border-radius: var(--radius-sm);
+	transition:
+		background-color var(--dur-short) var(--ease-out),
+		border-color var(--dur-short) var(--ease-out),
+		transform var(--dur-short) var(--ease-out),
+		box-shadow var(--dur-short) var(--ease-out);
+
+	&:hover {
+		background-color: var(--color-bg-card-hover);
+		transform: translateY(-0.5px);
+		box-shadow: 0 0 10px color-mix(in oklch, var(--card-color) 25%, transparent);
+	}
+}
+
+/* Event type colour schemes, applied as `type-${eventType}` */
 .type-CASUAL {
 	--type-bg: oklch(0.78 0.25 150 / 0.15);
 	--type-border: oklch(0.78 0.25 150);
@@ -277,45 +319,4 @@ html.dark {
 		--type-bg: oklch(0.88 0.005 28 / 0.12);
 		--type-border: oklch(0.88 0.005 28);
 	}
-}
-
-@utility calendar-card {
-	--card-color: var(--store-color, var(--color-primary));
-	background-color: var(--color-bg-card);
-	border: 1.5px solid var(--card-color);
-
-	color: var(--color-text-main);
-	border-radius: var(--radius-sm);
-	transition:
-		background-color var(--dur-short) var(--ease-out),
-		border-color var(--dur-short) var(--ease-out),
-		transform var(--dur-short) var(--ease-out),
-		box-shadow var(--dur-short) var(--ease-out);
-
-	&:hover {
-		background-color: var(--color-bg-card-hover);
-		transform: translateY(-0.5px);
-		box-shadow: 0 0 10px color-mix(in oklch, var(--card-color) 25%, transparent);
-	}
-}
-
-/* --- Dark Mode Variables --- */
-html.dark {
-	--color-bg-main: oklch(0.18 0.01 240);
-	--color-bg-card: oklch(0.24 0.01 240);
-	--color-bg-card-hover: oklch(0.28 0.01 240);
-	--color-bg-cell-empty: rgba(255, 255, 255, 0.02);
-	--color-bg-day-header: rgba(39, 39, 42, 0.9);
-
-	--color-text-main: oklch(0.88 0.005 240);
-	--color-text-muted: oklch(0.65 0.005 240);
-	--color-text-darker: oklch(0.95 0.005 240);
-
-	--color-border-color: oklch(0.3 0.01 240);
-	--color-primary: oklch(0.62 0.2 25);
-	--color-primary-hover: oklch(0.55 0.2 25);
-	--color-secondary: oklch(0.55 0.15 250);
-
-	--color-event-more-bg: rgba(255, 255, 255, 0.1);
-	--color-special-day-border: oklch(0.78 0.18 80);
 }
