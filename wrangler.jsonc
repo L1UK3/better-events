@@ -28,8 +28,8 @@
 	},
 	"d1_databases": [
 		{
-			"binding": "better-events",
-			"database_name": "better-events",
+			"binding": "better_events",
+			"database_name": "better_events",
 			"migrations_dir": "migrations",
 			"migrations_pattern": "migrations/*/migration.sql"
 		}

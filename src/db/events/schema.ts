@@ -19,7 +19,6 @@ export const events = sqliteTable(
 		description: text(),
 		prizes: text(),
 		entryFee: text(),
-		isRecurring: integer({ mode: "boolean" }).notNull().default(false),
 		excludedDates: text({ mode: "json" })
 			.$type<string[]>()
 			.notNull()
