@@ -52,7 +52,7 @@ const CalendarView: React.FC<CalendarViewProps> = ({
 	return (
 		<div
 			className={cn(
-				"relative bg-bg-card rounded-lg shadow-main overflow-hidden lg:flex",
+				"relative bg-bg-card shadow-main overflow-hidden lg:flex",
 				"lg:flex-col",
 			)}
 			ref={wrapperRef}
@@ -60,7 +60,7 @@ const CalendarView: React.FC<CalendarViewProps> = ({
 			<div
 				className={cn(
 					"grid grid-cols-7 bg-bg-day-header border-b border-border-color",
-					"text-center text-text-muted font-bold border-2 rounded-t-lg",
+					"text-center text-text-muted font-bold border-2",
 					"shrink-0",
 				)}
 			>
@@ -76,7 +76,7 @@ const CalendarView: React.FC<CalendarViewProps> = ({
 					"grid-rows-[repeat(auto-fill,minmax(0,1fr))]",
 					"@6xl:grid-rows-[repeat(var(--num-rows,5),minmax(0,1fr))]! gap-px",
 					"bg-border-color border-2 border-border-color border-t-0",
-					"rounded-b-lg overflow-hidden @6xl:flex-1",
+					"overflow-hidden @6xl:flex-1",
 				)}
 				style={{ "--num-rows": cells.length / 7 } as React.CSSProperties}
 			>
