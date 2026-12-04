@@ -1,20 +1,32 @@
-import { env } from "cloudflare:workers";
-
 /**
  * The default center of the map, based on an approximate geographical
- * center of South Wales
+ * center of the UK
  */
-export const DEFAULT_CENTER = env.DEFAULT_CENTER;
+export const DEFAULT_CENTER = {
+	lat: 54.6,
+	lng: -3.4,
+};
 
 /**
  * The default zoom level for the map.
  */
-export const DEFAULT_ZOOM = env.DEFAULT_ZOOM;
+export const DEFAULT_ZOOM = 5.4;
+
+/**
+ * The geographical bounds of mainland UK and Northern Ireland, used to
+ * restrict the map's panning and zooming.
+ */
+export const mainlandUkNiBounds = {
+	north: 58.67, // Duncansby Head / John o' Groats
+	south: 49.95, // Lizard Point, Cornwall
+	west: -8.18, // Belleek, County Fermanagh (NI)
+	east: 1.77, // Ness Point, Lowestoft
+};
 
 /**
  * How many upcoming events the league sheet lists.
  */
-export const LEAGUE_SHEET_EVENT_LIMIT = 3;
+export const LEAGUE_SHEET_EVENT_LIMIT = 5;
 
 /**
  * Below this width the leagues page shows a full-screen map with bottom
