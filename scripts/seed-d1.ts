@@ -1,6 +1,6 @@
 #!/usr/bin/env -S npx tsx
 // Development seed for local D1 database.
-// Generates leagues, weekly recurring events, one-off events, and players with
+// Generates leagues, events, and players with
 // dates relative to today, so contributors can see the calendar populated without
 // production data.
 //
@@ -117,10 +117,10 @@ async function main() {
 		},
 	];
 
-	// 2. Sample Events (both weekly recurring and one-off)
-	// Recurring events start 2-4 weeks ago so the current month calendar is populated
+	// 2. Sample Events
+	// Dates are relative to today: past, current and upcoming
 	const sampleEvents = [
-		// Weekly recurring events
+		// Earlier events
 		{
 			leagueId: 1,
 			pokedataGuid: null,
@@ -133,7 +133,6 @@ async function main() {
 			description: "Casual Swiss rounds for players of all experience levels.",
 			prizes: "1 Play! Pokémon Prize Pack for all participants.",
 			entryFee: "£5.00",
-			isRecurring: 1,
 			excludedDates: "[]",
 		},
 		{
@@ -149,7 +148,6 @@ async function main() {
 				"Standard Regulation format Pokémon VGC tournament on Nintendo Switch.",
 			prizes: "Championship Points and Store Credit.",
 			entryFee: "£4.00",
-			isRecurring: 1,
 			excludedDates: "[]",
 		},
 		{
@@ -164,7 +162,6 @@ async function main() {
 			description: "Great League battles, raid hours, and trade sessions.",
 			prizes: "Promo item codes and stickers.",
 			entryFee: "Free",
-			isRecurring: 1,
 			excludedDates: "[]",
 		},
 		{
@@ -179,11 +176,10 @@ async function main() {
 			description: "Open play, deck testing, and beginner coaching.",
 			prizes: "Prize Packs for match wins.",
 			entryFee: "£3.50",
-			isRecurring: 1,
 			excludedDates: "[]",
 		},
 
-		// One-off events (past, current, and upcoming this month and next)
+		// Recent and upcoming events
 		{
 			leagueId: 1,
 			pokedataGuid: "seed-guid-league-challenge-recent",
@@ -196,7 +192,6 @@ async function main() {
 			description: "Official League Challenge offering Championship Points.",
 			prizes: "CP to top 8 and booster pack payout.",
 			entryFee: "£10.00",
-			isRecurring: 0,
 			excludedDates: "[]",
 		},
 		{
@@ -211,7 +206,6 @@ async function main() {
 			description: "Competitive League Cup. Deck lists required upon check-in.",
 			prizes: "Exclusive Champion Playmat and high-tier Championship Points.",
 			entryFee: "£15.00",
-			isRecurring: 0,
 			excludedDates: "[]",
 		},
 		{
@@ -226,7 +220,6 @@ async function main() {
 			description: "Swiss rounds + top cut VGC competition.",
 			prizes: "Store credit and Pokémon plushies.",
 			entryFee: "£8.00",
-			isRecurring: 0,
 			excludedDates: "[]",
 		},
 		{
@@ -242,7 +235,6 @@ async function main() {
 				"Get early access cards with a Build & Battle box and 30-minute deck building.",
 			prizes: "3 booster packs on completion.",
 			entryFee: "£26.00",
-			isRecurring: 0,
 			excludedDates: "[]",
 		},
 		{
@@ -257,7 +249,6 @@ async function main() {
 			description: "Singleton format: one type, no Rule Box cards allowed.",
 			prizes: "Vintage booster packs and promo cards.",
 			entryFee: "£5.00",
-			isRecurring: 0,
 			excludedDates: "[]",
 		},
 	];
@@ -288,15 +279,13 @@ async function main() {
 
 	console.log(`Generated development seed at ${args.out}:`);
 	console.log(`  - ${sampleLeagues.length} leagues`);
-	console.log(
-		`  - ${sampleEvents.length} events (${sampleEvents.filter((e) => e.isRecurring).length} recurring, ${sampleEvents.filter((e) => !e.isRecurring).length} one-off)`,
-	);
+	console.log(`  - ${sampleEvents.length} events`);
 	console.log(`  - ${samplePlayers.length} players (season ${season})`);
 
 	if (args.local) {
 		console.log("\nApplying seed to local D1 via wrangler...");
 		execSync(
-			`npx wrangler d1 execute playsouthwales --local -c "${wranglerConfig}" --file="${args.out}"`,
+			`npx wrangler d1 execute better_events --local -c "${wranglerConfig}" --file="${args.out}"`,
 			{
 				stdio: "inherit",
 			},
@@ -305,7 +294,7 @@ async function main() {
 	} else if (args.remote) {
 		console.log("\nApplying seed to remote D1 via wrangler...");
 		execSync(
-			`npx wrangler d1 execute playsouthwales --remote -c "${wranglerConfig}" --file="${args.out}"`,
+			`npx wrangler d1 execute better_events --remote -c "${wranglerConfig}" --file="${args.out}"`,
 			{
 				stdio: "inherit",
 			},
@@ -314,7 +303,7 @@ async function main() {
 	} else {
 		console.log("\nTo apply this seed to your local D1:");
 		console.log(
-			`  npx wrangler d1 execute playsouthwales --local -c "${wranglerConfig}" --file="${args.out}"`,
+			`  npx wrangler d1 execute better_events --local -c "${wranglerConfig}" --file="${args.out}"`,
 		);
 		console.log("Or run:");
 		console.log("  npm run db:seed:local");
