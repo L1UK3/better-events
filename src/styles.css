@@ -1,19 +1,5 @@
 @import "tailwindcss";
 
-* {
-	box-sizing: border-box;
-}
-
-html,
-body,
-#app {
-	min-height: 100%;
-}
-
-body {
-	margin: 0;
-}
-
 @theme {
 	/* Colors */
 	--color-primary: oklch(0.55 0.22 25);
@@ -163,18 +149,9 @@ body {
 	body {
 		background-color: var(--color-bg-main);
 		color: var(--color-text-main);
-		min-height: 100vh;
 		font-family: var(--font-sans);
 		font-size: 0.9375rem;
-		line-height: 1.5;
 		-webkit-font-smoothing: antialiased;
-	}
-
-	button,
-	input,
-	select,
-	textarea {
-		font: inherit;
 	}
 }
 
@@ -191,7 +168,6 @@ body {
 	.appContainer {
 		padding: 16px;
 		width: 100%;
-		max-width: 100%;
 		flex: 1;
 		display: flex;
 		flex-direction: column;
@@ -363,9 +339,4 @@ html.dark {
 		--type-bg: oklch(0.88 0.005 28 / 0.12);
 		--type-border: oklch(0.88 0.005 28);
 	}
-}
-
-html.dark body {
-	background-color: var(--color-bg-main);
-	background-image: none;
 }
