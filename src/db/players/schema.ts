@@ -6,4 +6,5 @@ export const players = sqliteTable("players", {
 	playerId: integer(),
 	cp: integer().notNull().default(0),
 	season: integer().notNull(),
+	isWelsh: integer().notNull().default(0),
 });
