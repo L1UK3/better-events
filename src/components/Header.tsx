@@ -51,7 +51,7 @@ export function Header() {
 						"tracking-[-0.02em] flex-1",
 					)}
 				>
-					Play! South Wales <span className="hidden sm:inline">|</span>{" "}
+					better-events.uk <span className="hidden sm:inline">|</span>{" "}
 					<span
 						key={title}
 						className="inline-block animate-swipe-left text-primary"
