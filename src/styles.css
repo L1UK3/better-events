@@ -263,19 +263,20 @@
 	--type-border: oklch(0.88 0.25 95);
 }
 
-.type-LEGALITY {
-	--type-bg: oklch(0.2 0.01 28 / 0.08);
-	--type-border: oklch(0.2 0.01 28);
-}
-
-.type-RELEASE {
-	--type-bg: oklch(0.2 0.01 28 / 0.08);
-	--type-border: oklch(0.2 0.01 28);
-}
-
+.type-LEGALITY,
+.type-RELEASE,
 .type-REGULATION {
 	--type-bg: oklch(0.2 0.01 28 / 0.08);
 	--type-border: oklch(0.2 0.01 28);
+}
+
+html.dark {
+	.type-LEGALITY,
+	.type-RELEASE,
+	.type-REGULATION {
+		--type-bg: oklch(0.88 0.005 28 / 0.12);
+		--type-border: oklch(0.88 0.005 28);
+	}
 }
 
 @utility calendar-card {
@@ -317,17 +318,4 @@ html.dark {
 
 	--color-event-more-bg: rgba(255, 255, 255, 0.1);
 	--color-special-day-border: oklch(0.78 0.18 80);
-
-	.type-LEGALITY {
-		--type-bg: oklch(0.88 0.005 28 / 0.12);
-		--type-border: oklch(0.88 0.005 28);
-	}
-	.type-RELEASE {
-		--type-bg: oklch(0.88 0.005 28 / 0.12);
-		--type-border: oklch(0.88 0.005 28);
-	}
-	.type-REGULATION {
-		--type-bg: oklch(0.88 0.005 28 / 0.12);
-		--type-border: oklch(0.88 0.005 28);
-	}
 }
