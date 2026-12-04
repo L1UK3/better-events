@@ -57,9 +57,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
 				className={cn(
 					"min-h-0 min-w-0 overflow-auto border-border-color bg-bg-card",
 					"shadow-xs",
-					showPodium
-						? "rounded-b-lg border-t min-[993px]:rounded-bl-none"
-						: "rounded-b-lg",
+					showPodium && "border-t",
 				)}
 			>
 				<table className="w-full border-collapse text-left">
