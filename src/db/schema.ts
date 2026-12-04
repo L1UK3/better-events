@@ -3,4 +3,3 @@ export * from "./leagues/schema";
 export * from "./players/schema";
 export * from "./regs/schema";
 export * from "./sets/schema";
-export * from "./welsh_players/schema";
