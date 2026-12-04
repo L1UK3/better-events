@@ -8,281 +8,280 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as AuthedRouteImport } from "./routes/_authed";
-import { Route as AuthedAdminRouteImport } from "./routes/_authed/admin";
-import { Route as ApiEventsRouteImport } from "./routes/api/events";
-import { Route as ApiHealthRouteImport } from "./routes/api/health";
-import { Route as ApiLeaguesRouteImport } from "./routes/api/leagues";
-import { Route as ApiRankingsRouteImport } from "./routes/api/rankings";
-import { Route as EventsRouteImport } from "./routes/events";
-import { Route as IndexRouteImport } from "./routes/index";
-import { Route as LeaguesRouteImport } from "./routes/leagues";
-import { Route as RankingsRouteImport } from "./routes/rankings";
-import { Route as ScheduleRouteImport } from "./routes/schedule";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthedRouteImport } from './routes/_authed'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as LeaguesRouteImport } from './routes/leagues'
+import { Route as RankingsRouteImport } from './routes/rankings'
+import { Route as ScheduleRouteImport } from './routes/schedule'
+import { Route as AuthedAdminRouteImport } from './routes/_authed/admin'
+import { Route as ApiEventsRouteImport } from './routes/api/events'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiLeaguesRouteImport } from './routes/api/leagues'
+import { Route as ApiRankingsRouteImport } from './routes/api/rankings'
 
 const IndexRoute = IndexRouteImport.update({
-	id: "/",
-	path: "/",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedRoute = AuthedRouteImport.update({
-	id: "/_authed",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/_authed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsRoute = EventsRouteImport.update({
-	id: "/events",
-	path: "/events",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeaguesRoute = LeaguesRouteImport.update({
-	id: "/leagues",
-	path: "/leagues",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/leagues',
+  path: '/leagues',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RankingsRoute = RankingsRouteImport.update({
-	id: "/rankings",
-	path: "/rankings",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/rankings',
+  path: '/rankings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScheduleRoute = ScheduleRouteImport.update({
-	id: "/schedule",
-	path: "/schedule",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedAdminRoute = AuthedAdminRouteImport.update({
-	id: "/admin",
-	path: "/admin",
-	getParentRoute: () => AuthedRoute,
-} as any);
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthedRoute,
+} as any)
 const ApiEventsRoute = ApiEventsRouteImport.update({
-	id: "/api/events",
-	path: "/api/events",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/api/events',
+  path: '/api/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
-	id: "/api/health",
-	path: "/api/health",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiLeaguesRoute = ApiLeaguesRouteImport.update({
-	id: "/api/leagues",
-	path: "/api/leagues",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/api/leagues',
+  path: '/api/leagues',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiRankingsRoute = ApiRankingsRouteImport.update({
-	id: "/api/rankings",
-	path: "/api/rankings",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/api/rankings',
+  path: '/api/rankings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-	"/": typeof IndexRoute;
-	"/events": typeof EventsRoute;
-	"/leagues": typeof LeaguesRoute;
-	"/rankings": typeof RankingsRoute;
-	"/schedule": typeof ScheduleRoute;
-	"/admin": typeof AuthedAdminRoute;
-	"/api/events": typeof ApiEventsRoute;
-	"/api/health": typeof ApiHealthRoute;
-	"/api/leagues": typeof ApiLeaguesRoute;
-	"/api/rankings": typeof ApiRankingsRoute;
+  '/': typeof IndexRoute
+  '/events': typeof EventsRoute
+  '/leagues': typeof LeaguesRoute
+  '/rankings': typeof RankingsRoute
+  '/schedule': typeof ScheduleRoute
+  '/admin': typeof AuthedAdminRoute
+  '/api/events': typeof ApiEventsRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/leagues': typeof ApiLeaguesRoute
+  '/api/rankings': typeof ApiRankingsRoute
 }
 export interface FileRoutesByTo {
-	"/": typeof IndexRoute;
-	"/events": typeof EventsRoute;
-	"/leagues": typeof LeaguesRoute;
-	"/rankings": typeof RankingsRoute;
-	"/schedule": typeof ScheduleRoute;
-	"/admin": typeof AuthedAdminRoute;
-	"/api/events": typeof ApiEventsRoute;
-	"/api/health": typeof ApiHealthRoute;
-	"/api/leagues": typeof ApiLeaguesRoute;
-	"/api/rankings": typeof ApiRankingsRoute;
+  '/': typeof IndexRoute
+  '/events': typeof EventsRoute
+  '/leagues': typeof LeaguesRoute
+  '/rankings': typeof RankingsRoute
+  '/schedule': typeof ScheduleRoute
+  '/admin': typeof AuthedAdminRoute
+  '/api/events': typeof ApiEventsRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/leagues': typeof ApiLeaguesRoute
+  '/api/rankings': typeof ApiRankingsRoute
 }
 export interface FileRoutesById {
-	__root__: typeof rootRouteImport;
-	"/": typeof IndexRoute;
-	"/_authed": typeof AuthedRouteWithChildren;
-	"/events": typeof EventsRoute;
-	"/leagues": typeof LeaguesRoute;
-	"/rankings": typeof RankingsRoute;
-	"/schedule": typeof ScheduleRoute;
-	"/_authed/admin": typeof AuthedAdminRoute;
-	"/api/events": typeof ApiEventsRoute;
-	"/api/health": typeof ApiHealthRoute;
-	"/api/leagues": typeof ApiLeaguesRoute;
-	"/api/rankings": typeof ApiRankingsRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/_authed': typeof AuthedRouteWithChildren
+  '/events': typeof EventsRoute
+  '/leagues': typeof LeaguesRoute
+  '/rankings': typeof RankingsRoute
+  '/schedule': typeof ScheduleRoute
+  '/_authed/admin': typeof AuthedAdminRoute
+  '/api/events': typeof ApiEventsRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/leagues': typeof ApiLeaguesRoute
+  '/api/rankings': typeof ApiRankingsRoute
 }
 export interface FileRouteTypes {
-	fileRoutesByFullPath: FileRoutesByFullPath;
-	fullPaths:
-		| "/"
-		| "/events"
-		| "/leagues"
-		| "/rankings"
-		| "/schedule"
-		| "/admin"
-		| "/api/events"
-		| "/api/health"
-		| "/api/leagues"
-		| "/api/rankings";
-	fileRoutesByTo: FileRoutesByTo;
-	to:
-		| "/"
-		| "/events"
-		| "/leagues"
-		| "/rankings"
-		| "/schedule"
-		| "/admin"
-		| "/api/events"
-		| "/api/health"
-		| "/api/leagues"
-		| "/api/rankings";
-	id:
-		| "__root__"
-		| "/"
-		| "/_authed"
-		| "/events"
-		| "/leagues"
-		| "/rankings"
-		| "/schedule"
-		| "/_authed/admin"
-		| "/api/events"
-		| "/api/health"
-		| "/api/leagues"
-		| "/api/rankings";
-	fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths:
+    | '/'
+    | '/events'
+    | '/leagues'
+    | '/rankings'
+    | '/schedule'
+    | '/admin'
+    | '/api/events'
+    | '/api/health'
+    | '/api/leagues'
+    | '/api/rankings'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/events'
+    | '/leagues'
+    | '/rankings'
+    | '/schedule'
+    | '/admin'
+    | '/api/events'
+    | '/api/health'
+    | '/api/leagues'
+    | '/api/rankings'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authed'
+    | '/events'
+    | '/leagues'
+    | '/rankings'
+    | '/schedule'
+    | '/_authed/admin'
+    | '/api/events'
+    | '/api/health'
+    | '/api/leagues'
+    | '/api/rankings'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-	IndexRoute: typeof IndexRoute;
-	AuthedRoute: typeof AuthedRouteWithChildren;
-	EventsRoute: typeof EventsRoute;
-	LeaguesRoute: typeof LeaguesRoute;
-	RankingsRoute: typeof RankingsRoute;
-	ScheduleRoute: typeof ScheduleRoute;
-	ApiEventsRoute: typeof ApiEventsRoute;
-	ApiHealthRoute: typeof ApiHealthRoute;
-	ApiLeaguesRoute: typeof ApiLeaguesRoute;
-	ApiRankingsRoute: typeof ApiRankingsRoute;
+  IndexRoute: typeof IndexRoute
+  AuthedRoute: typeof AuthedRouteWithChildren
+  EventsRoute: typeof EventsRoute
+  LeaguesRoute: typeof LeaguesRoute
+  RankingsRoute: typeof RankingsRoute
+  ScheduleRoute: typeof ScheduleRoute
+  ApiEventsRoute: typeof ApiEventsRoute
+  ApiHealthRoute: typeof ApiHealthRoute
+  ApiLeaguesRoute: typeof ApiLeaguesRoute
+  ApiRankingsRoute: typeof ApiRankingsRoute
 }
 
-declare module "@tanstack/react-router" {
-	interface FileRoutesByPath {
-		"/": {
-			id: "/";
-			path: "/";
-			fullPath: "/";
-			preLoaderRoute: typeof IndexRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/_authed": {
-			id: "/_authed";
-			path: "";
-			fullPath: "/";
-			preLoaderRoute: typeof AuthedRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/events": {
-			id: "/events";
-			path: "/events";
-			fullPath: "/events";
-			preLoaderRoute: typeof EventsRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/leagues": {
-			id: "/leagues";
-			path: "/leagues";
-			fullPath: "/leagues";
-			preLoaderRoute: typeof LeaguesRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/rankings": {
-			id: "/rankings";
-			path: "/rankings";
-			fullPath: "/rankings";
-			preLoaderRoute: typeof RankingsRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/schedule": {
-			id: "/schedule";
-			path: "/schedule";
-			fullPath: "/schedule";
-			preLoaderRoute: typeof ScheduleRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/_authed/admin": {
-			id: "/_authed/admin";
-			path: "/admin";
-			fullPath: "/admin";
-			preLoaderRoute: typeof AuthedAdminRouteImport;
-			parentRoute: typeof AuthedRoute;
-		};
-		"/api/events": {
-			id: "/api/events";
-			path: "/api/events";
-			fullPath: "/api/events";
-			preLoaderRoute: typeof ApiEventsRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/api/health": {
-			id: "/api/health";
-			path: "/api/health";
-			fullPath: "/api/health";
-			preLoaderRoute: typeof ApiHealthRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/api/leagues": {
-			id: "/api/leagues";
-			path: "/api/leagues";
-			fullPath: "/api/leagues";
-			preLoaderRoute: typeof ApiLeaguesRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-		"/api/rankings": {
-			id: "/api/rankings";
-			path: "/api/rankings";
-			fullPath: "/api/rankings";
-			preLoaderRoute: typeof ApiRankingsRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-	}
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authed': {
+      id: '/_authed'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leagues': {
+      id: '/leagues'
+      path: '/leagues'
+      fullPath: '/leagues'
+      preLoaderRoute: typeof LeaguesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rankings': {
+      id: '/rankings'
+      path: '/rankings'
+      fullPath: '/rankings'
+      preLoaderRoute: typeof RankingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schedule': {
+      id: '/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof ScheduleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authed/admin': {
+      id: '/_authed/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthedAdminRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/api/events': {
+      id: '/api/events'
+      path: '/api/events'
+      fullPath: '/api/events'
+      preLoaderRoute: typeof ApiEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/leagues': {
+      id: '/api/leagues'
+      path: '/api/leagues'
+      fullPath: '/api/leagues'
+      preLoaderRoute: typeof ApiLeaguesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rankings': {
+      id: '/api/rankings'
+      path: '/api/rankings'
+      fullPath: '/api/rankings'
+      preLoaderRoute: typeof ApiRankingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
 }
 
 interface AuthedRouteChildren {
-	AuthedAdminRoute: typeof AuthedAdminRoute;
+  AuthedAdminRoute: typeof AuthedAdminRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
-	AuthedAdminRoute: AuthedAdminRoute,
-};
+  AuthedAdminRoute: AuthedAdminRoute,
+}
 
 const AuthedRouteWithChildren =
-	AuthedRoute._addFileChildren(AuthedRouteChildren);
+  AuthedRoute._addFileChildren(AuthedRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-	IndexRoute: IndexRoute,
-	AuthedRoute: AuthedRouteWithChildren,
-	EventsRoute: EventsRoute,
-	LeaguesRoute: LeaguesRoute,
-	RankingsRoute: RankingsRoute,
-	ScheduleRoute: ScheduleRoute,
-	ApiEventsRoute: ApiEventsRoute,
-	ApiHealthRoute: ApiHealthRoute,
-	ApiLeaguesRoute: ApiLeaguesRoute,
-	ApiRankingsRoute: ApiRankingsRoute,
-};
+  IndexRoute: IndexRoute,
+  AuthedRoute: AuthedRouteWithChildren,
+  EventsRoute: EventsRoute,
+  LeaguesRoute: LeaguesRoute,
+  RankingsRoute: RankingsRoute,
+  ScheduleRoute: ScheduleRoute,
+  ApiEventsRoute: ApiEventsRoute,
+  ApiHealthRoute: ApiHealthRoute,
+  ApiLeaguesRoute: ApiLeaguesRoute,
+  ApiRankingsRoute: ApiRankingsRoute,
+}
 export const routeTree = rootRouteImport
-	._addFileChildren(rootRouteChildren)
-	._addFileTypes<FileRouteTypes>();
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from "./router.tsx";
-import type { startInstance } from "./start.ts";
-
-declare module "@tanstack/react-start" {
-	interface Register {
-		ssr: true;
-		router: Awaited<ReturnType<typeof getRouter>>;
-		config: Awaited<ReturnType<typeof startInstance.getOptions>>;
-	}
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
 }
