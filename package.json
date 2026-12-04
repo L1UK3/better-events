@@ -1,5 +1,5 @@
 {
-	"name": "playsouthwales",
+	"name": "better-events",
 	"version": "2.0.0",
 	"private": true,
 	"description": "An interactive, full-stack league scheduling and management application for South Wales leagues",
@@ -35,8 +35,8 @@
 		"test": "tsx --test \"tests/**/*.test.ts\" \"src/**/*.test.ts\"",
 		"deploy": "npm run build && wrangler deploy",
 		"db:generate": "drizzle-kit generate",
-		"db:migrate:local": "wrangler d1 migrations apply playsouthwales --local",
-		"db:migrate:remote": "wrangler d1 migrations apply playsouthwales --remote",
+		"db:migrate:local": "wrangler d1 migrations apply better-events --local",
+		"db:migrate:remote": "wrangler d1 migrations apply better-events --remote",
 		"db:studio": "drizzle-kit studio",
 		"db:seed:local": "tsx scripts/seed-d1.ts --local",
 		"cf-typegen": "wrangler types"
