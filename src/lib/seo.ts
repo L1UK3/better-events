@@ -1,4 +1,4 @@
-export const SITE_NAME = "better-events.uk";
+export const SITE_NAME = "better-events";
 export const SITE_URL = "https://better-events.playsouthwales.uk";
 
 interface PageMetaOptions {
