@@ -1,6 +1,6 @@
 import type React from "react";
 import { createContext, use, useEffect, useState } from "react";
-import { isDarkModeCookie, SETTINGS_COOKIE_NAME } from "#/lib/theme";
+import { SETTINGS_COOKIE_NAME } from "#/lib/theme";
 
 interface SettingsContextType {
 	darkMode: boolean;
@@ -17,12 +17,11 @@ const SettingsContext = createContext<SettingsContextType | undefined>(
 	undefined,
 );
 
-export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({
-	children,
-}) => {
-	const [darkMode, setDarkMode] = useState(() =>
-		isDarkModeCookie(document.cookie),
-	);
+export const SettingsProvider: React.FC<{
+	children: React.ReactNode;
+	initialDarkMode: boolean;
+}> = ({ children, initialDarkMode }) => {
+	const [darkMode, setDarkMode] = useState(initialDarkMode);
 
 	useEffect(() => {
 		writeDarkMode(darkMode);
