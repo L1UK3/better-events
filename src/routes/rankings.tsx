@@ -34,7 +34,7 @@ function RankingsPage() {
 				src={backgroundImage}
 				alt=""
 				className={cn(
-					"h-50 w-full animate-swipe-up rounded-2xl border border-border-color",
+					"h-50 w-full animate-swipe-up border border-border-color",
 					"object-cover object-top shadow-main",
 					"lg:h-[min(400px,calc(100dvh-102px))]",
 				)}
@@ -43,7 +43,7 @@ function RankingsPage() {
 			<section
 				className={cn(
 					"relative flex min-h-0 w-full flex-1 animate-swipe-up flex-col",
-					"rounded-lg border border-border-color bg-bg-card shadow-main",
+					"border border-border-color bg-bg-card shadow-main",
 					"lg:h-[min(800px,calc(100dvh-102px))] lg:flex-none",
 				)}
 			>

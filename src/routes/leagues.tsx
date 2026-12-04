@@ -97,7 +97,7 @@ function LeaguesPage() {
 				"-mx-4 -mt-4 -mb-4 flex min-h-90 flex-1 flex-col animate-swipe-up",
 				"overflow-hidden bg-bg-card",
 				"lg:m-0 lg:grid lg:h-[calc(100dvh-8rem)] lg:min-h-150 lg:flex-none",
-				"lg:grid-cols-[minmax(340px,400px)_1fr] lg:rounded-md lg:border",
+				"lg:grid-cols-[minmax(340px,400px)_1fr] lg:border",
 				"lg:border-border-color",
 			)}
 		>

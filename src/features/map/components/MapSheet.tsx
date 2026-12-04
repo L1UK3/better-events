@@ -58,7 +58,7 @@ const MapSheet: React.FC<MapSheetProps> = ({
 			tabIndex={-1}
 			className={cn(
 				"absolute inset-x-0 bottom-0 z-20 flex max-h-[62%] flex-col",
-				"rounded-t-2xl border-t border-border-color bg-bg-card",
+				"border-t border-border-color bg-bg-card",
 				"shadow-[0_-8px_24px_rgba(0,0,0,0.18)] outline-none animate-sheet-up",
 				"motion-reduce:animate-none",
 			)}
