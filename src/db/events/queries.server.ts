@@ -29,13 +29,7 @@ async function queryMonthsEvents(
 		db
 			.select()
 			.from(events)
-			.where(
-				and(
-					gte(events.date, from),
-					lt(events.date, to),
-					league,
-				),
-			),
+			.where(and(gte(events.date, from), lt(events.date, to), league)),
 		db
 			.select()
 			.from(events)
@@ -166,9 +160,7 @@ export async function updateEvent(
 /** Returns undefined when no event row has the given id. */
 export async function findEvent(
 	id: number,
-): Promise<
-	{ id: number; excludedDates: string[] } | undefined
-> {
+): Promise<{ id: number; excludedDates: string[] } | undefined> {
 	const [row] = await getDb()
 		.select({
 			id: events.id,
