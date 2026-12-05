@@ -6,8 +6,8 @@
 
 import { ApiError } from "#/lib/api";
 import { currentMonthKey, eventDateKey, isMonthKey } from "#/lib/month";
-import { isValidCalendarDate } from "#/lib/recurrence";
 import type { ScheduleEvent } from "#/types/domain";
+import { isValidCalendarDate } from "./month";
 
 const GROUP_BY = ["league", "day", "month", "year"] as const;
 type GroupBy = (typeof GROUP_BY)[number];

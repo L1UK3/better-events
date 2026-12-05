@@ -12,8 +12,7 @@ import {
 } from "#/db/queries.server";
 import { withNulls } from "#/db/utils";
 import { authMiddleware } from "#/features/auth/auth.middleware";
-import { isMonthKey } from "#/lib/month";
-import { isValidCalendarDate } from "#/lib/recurrence";
+import { isMonthKey, isValidCalendarDate } from "#/lib/month";
 import type { League, ScheduleEvent } from "#/types/domain";
 
 /** A one-off event id, or `"<seriesId>:<YYYY-MM-DD>"` for a series occurrence. */
