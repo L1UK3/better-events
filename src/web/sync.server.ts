@@ -29,7 +29,8 @@ async function _syncEvents(): Promise<void> {
 
 /** Store each player's championship points from Pokedata. */
 async function _syncChampionshipPoints(): Promise<void> {
-	await updatePlayerCp(await getChampionshipPoints());
+	const { matched } = await getChampionshipPoints();
+	await updatePlayerCp(matched);
 }
 
 /** Sync Pokedata events and championship points at the same time. */

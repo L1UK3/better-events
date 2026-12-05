@@ -13,21 +13,25 @@ export async function queryRankings(season?: number) {
 	return rankPlayers(rows);
 }
 
-/** The id and name of every player row in a season. */
+/** The id, name and Pokedata guid of every player row in a season. */
 export function queryPlayerIds(season: number) {
 	return getDb()
-		.select({ id: players.id, name: players.name })
+		.select({
+			id: players.id,
+			name: players.name,
+			pokedataGuid: players.pokedataGuid,
+		})
 		.from(players)
 		.where(eq(players.season, season));
 }
 
-/** Sets each player row's championship points in one batch. */
+/** Sets each player row's championship points and Pokedata guid in one batch. */
 export async function updatePlayerCp(
-	points: { id: number; cp: number }[],
+	points: { id: number; cp: number; pokedataGuid: string }[],
 ): Promise<void> {
 	const db = getDb();
-	const [first, ...rest] = points.map(({ id, cp }) =>
-		db.update(players).set({ cp }).where(eq(players.id, id)),
+	const [first, ...rest] = points.map(({ id, cp, pokedataGuid }) =>
+		db.update(players).set({ cp, pokedataGuid }).where(eq(players.id, id)),
 	);
 	if (!first) return;
 	await db.batch([first, ...rest]);
