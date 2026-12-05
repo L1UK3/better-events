@@ -1,79 +1,109 @@
 {
-  "version": 1,
-  "skills": {
-    "clerk": {
-      "source": "clerk/skills",
-      "sourceType": "github",
-      "skillPath": "skills/clerk/SKILL.md",
-      "computedHash": "3ad49d5b66f0b478640f402a13b48e0ef5c995e3c762d1eff39c2182656fcbc8"
-    },
-    "devtools-app-setup": {
-      "source": "@tanstack/devtools",
-      "sourceType": "node_modules",
-      "computedHash": "bd34c49d352c8ba909f6200969db9f96fe28d85a8de50862ebb5d6425a0c3e5d"
-    },
-    "devtools-production": {
-      "source": "@tanstack/devtools",
-      "sourceType": "node_modules",
-      "computedHash": "07238c75e1de150cd795959d8d0777e1bd51e0372ebed3bb0c3e3a06c095e195"
-    },
-    "devtools-vite-plugin": {
-      "source": "@tanstack/devtools-vite",
-      "sourceType": "node_modules",
-      "computedHash": "5bd56a698b3df4e88b83238671d7ff78236685b9a3e0823cca0e94b8c1f54f23"
-    },
-    "drizzle": {
-      "source": "drizzle-kit",
-      "sourceType": "node_modules",
-      "computedHash": "27540b3acc549af69f3882a32f4daa68b2efea9c8724d4506631770cd4b13c88"
-    },
-    "react-router": {
-      "source": "@tanstack/react-router",
-      "sourceType": "node_modules",
-      "computedHash": "4a108fd017b8098d18258311ac598a26cbd6f53a43c306319093f841420cf7e7"
-    },
-    "react-start": {
-      "source": "@tanstack/react-start",
-      "sourceType": "node_modules",
-      "computedHash": "2bdec68bf066fe3a9eef9670b1a0295e7c84cb686b4de04a22044958aea3180a"
-    },
-    "router-core": {
-      "source": "@tanstack/router-core",
-      "sourceType": "node_modules",
-      "computedHash": "c5664f69b8e2fb103fcb55b70f6e974f8b24782e6dfc8d505ecb5038dedef1a5"
-    },
-    "router-plugin": {
-      "source": "@tanstack/router-plugin",
-      "sourceType": "node_modules",
-      "computedHash": "48faeaea2d7b6bbda097a088171972b92a73a542509534e1cf0f5de1ef6c2e2a"
-    },
-    "start-core": {
-      "source": "@tanstack/start-client-core",
-      "sourceType": "node_modules",
-      "computedHash": "0a8fbde38d2b4aa31d34334f588c8a1fd7d42fe429f00ff3ece6bbbf2b390c94"
-    },
-    "start-server-core": {
-      "source": "@tanstack/start-server-core",
-      "sourceType": "node_modules",
-      "computedHash": "79970a4cd4769d5e2d94982e3e6b8b1eb6619e19a5f653575896d5933f802506"
-    },
-    "vercel-react-best-practices": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
-    },
-    "workers-best-practices": {
-      "source": "cloudflare/skills",
-      "sourceType": "github",
-      "skillPath": "skills/workers-best-practices/SKILL.md",
-      "computedHash": "afc1b560659bcbbf043741e04a865b99e7d5b094bf62573d6188a8b26de235ab"
-    },
-    "wrangler": {
-      "source": "cloudflare/skills",
-      "sourceType": "github",
-      "skillPath": "skills/wrangler/SKILL.md",
-      "computedHash": "6e431b3ca4d91547e3d1a224bfd5e725e54843cff3537aca48ea455a81bf7e88"
-    }
-  }
+	"version": 1,
+	"skills": {
+		"clerk": {
+			"source": "clerk/skills",
+			"sourceType": "github",
+			"skillPath": "skills/clerk/SKILL.md",
+			"computedHash": "3ad49d5b66f0b478640f402a13b48e0ef5c995e3c762d1eff39c2182656fcbc8"
+		},
+		"devtools-app-setup": {
+			"source": "@tanstack/devtools",
+			"sourceType": "node_modules",
+			"computedHash": "bd34c49d352c8ba909f6200969db9f96fe28d85a8de50862ebb5d6425a0c3e5d"
+		},
+		"devtools-bidirectional": {
+			"source": "@tanstack/devtools-event-client",
+			"sourceType": "node_modules",
+			"computedHash": "358d3d02010e84286dd5573da7479213ceb0233cf4888b13c3cf689558b9c18f"
+		},
+		"devtools-event-client": {
+			"source": "@tanstack/devtools-event-client",
+			"sourceType": "node_modules",
+			"computedHash": "b03da39ff18ca4ef1968a6bb9eb93ab3a754baf7276586ed5f1de1d64112783d"
+		},
+		"devtools-instrumentation": {
+			"source": "@tanstack/devtools-event-client",
+			"sourceType": "node_modules",
+			"computedHash": "06ff5e1659ce62bfd269f1d589c092da5485c1884c5f265f824517ab0b1f89b3"
+		},
+		"devtools-marketplace": {
+			"source": "@tanstack/devtools",
+			"sourceType": "node_modules",
+			"computedHash": "3c4c213e8b1005959a0a3dea4cf64c1fbcc5277d6918b851966c7b3435ae5e9b"
+		},
+		"devtools-plugin-panel": {
+			"source": "@tanstack/devtools",
+			"sourceType": "node_modules",
+			"computedHash": "aef61937dbed03e2c2149487163d2e339f7b7e169dc0bd6a281f699f52560ac7"
+		},
+		"devtools-production": {
+			"source": "@tanstack/devtools",
+			"sourceType": "node_modules",
+			"computedHash": "07238c75e1de150cd795959d8d0777e1bd51e0372ebed3bb0c3e3a06c095e195"
+		},
+		"devtools-vite-plugin": {
+			"source": "@tanstack/devtools-vite",
+			"sourceType": "node_modules",
+			"computedHash": "5bd56a698b3df4e88b83238671d7ff78236685b9a3e0823cca0e94b8c1f54f23"
+		},
+		"drizzle": {
+			"source": "drizzle-kit",
+			"sourceType": "node_modules",
+			"computedHash": "27540b3acc549af69f3882a32f4daa68b2efea9c8724d4506631770cd4b13c88"
+		},
+		"react-router": {
+			"source": "@tanstack/react-router",
+			"sourceType": "node_modules",
+			"computedHash": "4a108fd017b8098d18258311ac598a26cbd6f53a43c306319093f841420cf7e7"
+		},
+		"react-start": {
+			"source": "@tanstack/react-start",
+			"sourceType": "node_modules",
+			"computedHash": "2bdec68bf066fe3a9eef9670b1a0295e7c84cb686b4de04a22044958aea3180a"
+		},
+		"router-core": {
+			"source": "@tanstack/router-core",
+			"sourceType": "node_modules",
+			"computedHash": "c5664f69b8e2fb103fcb55b70f6e974f8b24782e6dfc8d505ecb5038dedef1a5"
+		},
+		"router-plugin": {
+			"source": "@tanstack/router-plugin",
+			"sourceType": "node_modules",
+			"computedHash": "48faeaea2d7b6bbda097a088171972b92a73a542509534e1cf0f5de1ef6c2e2a"
+		},
+		"start-core": {
+			"source": "@tanstack/start-client-core",
+			"sourceType": "node_modules",
+			"computedHash": "0a8fbde38d2b4aa31d34334f588c8a1fd7d42fe429f00ff3ece6bbbf2b390c94"
+		},
+		"start-server-core": {
+			"source": "@tanstack/start-server-core",
+			"sourceType": "node_modules",
+			"computedHash": "79970a4cd4769d5e2d94982e3e6b8b1eb6619e19a5f653575896d5933f802506"
+		},
+		"vercel-react-best-practices": {
+			"source": "vercel-labs/agent-skills",
+			"sourceType": "github",
+			"skillPath": "skills/react-best-practices/SKILL.md",
+			"computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
+		},
+		"virtual-file-routes": {
+			"source": "@tanstack/virtual-file-routes",
+			"sourceType": "node_modules",
+			"computedHash": "aa6d51e675f35d932406c95c830e93e73f7fe3409471be92f533491ce6b3bb01"
+		},
+		"workers-best-practices": {
+			"source": "cloudflare/skills",
+			"sourceType": "github",
+			"skillPath": "skills/workers-best-practices/SKILL.md",
+			"computedHash": "afc1b560659bcbbf043741e04a865b99e7d5b094bf62573d6188a8b26de235ab"
+		},
+		"wrangler": {
+			"source": "cloudflare/skills",
+			"sourceType": "github",
+			"skillPath": "skills/wrangler/SKILL.md",
+			"computedHash": "6e431b3ca4d91547e3d1a224bfd5e725e54843cff3537aca48ea455a81bf7e88"
+		}
+	}
 }
