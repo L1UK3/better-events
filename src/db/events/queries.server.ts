@@ -1,10 +1,11 @@
-import { and, eq, gte, lt } from "drizzle-orm";
+import { and, eq, gte, lt, sql } from "drizzle-orm";
 import { EVENT_TYPE_LABELS, sortEventsForSchedule } from "#/lib/event-types";
 import { eventDateKey, shiftMonth } from "#/lib/month";
 import { expandRecurring } from "#/lib/recurrence";
 import type { ScheduleData, ScheduleEvent } from "#/types/domain";
 import { getDb } from "../client.server";
 import { queryLeagues } from "../leagues/queries.server";
+import type { LeagueValues } from "../leagues/schema";
 import { queryRegs } from "../regs/queries.server";
 import { querySets } from "../sets/queries.server";
 import { withoutNulls } from "../utils";
@@ -180,18 +181,43 @@ export async function deleteEvent(id: number): Promise<boolean> {
 	return rows.length > 0;
 }
 
-/**
- * Inserts imported events atomically, one statement per row to stay under
- * D1's bound parameter limit. Rows whose guid already exists are skipped.
- */
-export async function insertPokedataEvents(rows: EventValues[]): Promise<void> {
-	const db = getDb();
-	const [first, ...rest] = rows.map((row) =>
-		db
-			.insert(events)
-			.values(row)
-			.onConflictDoNothing({ target: events.pokedataGuid }),
+/** Splits rows into JSON strings small enough to bind as one D1 parameter. */
+function toJsonChunks(rows: object[], size = 500): string[] {
+	return Array.from({ length: Math.ceil(rows.length / size) }, (_, i) =>
+		JSON.stringify(rows.slice(i * size, (i + 1) * size)),
 	);
+}
+
+/**
+ * Inserts imported leagues and their events atomically. Leagues whose id and
+ * events whose guid already exist are skipped. Each statement reads many rows
+ * from one JSON parameter, to stay within D1's per-invocation query limit.
+ */
+export async function importPokedataEvents(
+	leagueRows: LeagueValues[],
+	eventRows: EventValues[],
+): Promise<void> {
+	const db = getDb();
+	const [first, ...rest] = [
+		...toJsonChunks(leagueRows).map((json) =>
+			db.run(sql`
+				insert into leagues (id, name, location, latitude, longitude)
+				select value->>'id', value->>'name', value->>'location',
+					value->>'latitude', value->>'longitude'
+				from json_each(${json}) where true
+				on conflict (id) do nothing`),
+		),
+		...toJsonChunks(eventRows).map((json) =>
+			db.run(sql`
+				insert into events (leagueId, pokedataGuid, name, date, startTime,
+					eventType, game, ticketLink, entryFee)
+				select value->>'leagueId', value->>'pokedataGuid', value->>'name',
+					value->>'date', value->>'startTime', value->>'eventType',
+					value->>'game', value->>'ticketLink', value->>'entryFee'
+				from json_each(${json}) where true
+				on conflict (pokedataGuid) do nothing`),
+		),
+	];
 	if (!first) return;
 	await db.batch([first, ...rest]);
 }

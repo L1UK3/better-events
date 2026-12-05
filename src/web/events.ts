@@ -1,4 +1,5 @@
 import type { EventValues } from "#/db/events/schema";
+import type { LeagueValues } from "#/db/leagues/schema";
 
 const _API_URL: string = "https://www.pokedata.ovh/events/api/_country/GB";
 
@@ -6,6 +7,9 @@ const _EVENT_TYPE_MAP: { [key: string]: string } = {
 	"League Challenge": "CHALLENGE",
 	"League Cup": "CUP",
 	"Pre Release": "PRE-RELEASE",
+	"nonpremier TCG": "NON-PREMIER",
+	"nonpremier VG": "NON-PREMIER",
+	"nonpremier GO": "NON-PREMIER",
 };
 
 const _GAME_MAP: { [key: string]: string } = {
@@ -24,6 +28,8 @@ export interface PokedataEvent {
 	product?: string | null;
 	shop?: string | null;
 	street_address?: string | null;
+	latitude?: string | null;
+	longitude?: string | null;
 	city?: string | null;
 	state?: string | null;
 	pokemon_url?: string | null;
@@ -116,12 +122,32 @@ export function toEventValues(
 	return {
 		pokedataGuid: event.guid,
 		leagueId,
-		name: cleanText(event.name),
+		name: cleanText(event.name) || cleanText(event.shop),
 		date: cleanText(event.date),
 		startTime: cleanText(event.time) || null,
 		eventType: cleanText(_EVENT_TYPE_MAP[eventType] ?? eventType),
-		game: _GAME_MAP[(event.product ?? "").toLowerCase()] ?? "TCG",
+		game:
+			_GAME_MAP[
+				(event.product || eventType.split(" ").pop() || "").toLowerCase()
+			] ?? "TCG",
 		ticketLink: ticketLink || null,
 		entryFee: cleanText(event.cost) || null,
+	};
+}
+
+/**
+ * Build the D1 leagues row for the league hosting a Pokedata event.
+ * @returns The row to insert, keyed by the Pokedata league id.
+ */
+export function toLeagueValues(
+	event: PokedataEvent,
+	leagueId: number,
+): LeagueValues {
+	return {
+		id: leagueId,
+		name: cleanText(event.shop),
+		location: cleanText(event.street_address) || null,
+		latitude: Number(event.latitude) || null,
+		longitude: Number(event.longitude) || null,
 	};
 }

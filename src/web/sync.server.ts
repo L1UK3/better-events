@@ -1,30 +1,22 @@
-import {
-	insertPokedataEvents,
-	queryLeagues,
-	updatePlayerCp,
-} from "#/db/queries.server";
-import type { EventValues } from "#/db/schema";
+import { importPokedataEvents, updatePlayerCp } from "#/db/queries.server";
+import type { EventValues, LeagueValues } from "#/db/schema";
 import { getChampionshipPoints } from "./championship_points";
-import { getAllEvents, toEventValues } from "./events";
+import { getAllEvents, toEventValues, toLeagueValues } from "./events";
 
 /**
- * Import new Pokedata events into D1. Events already imported, and events
- * whose league is not in the leagues table, are skipped.
+ * Import new Pokedata events into D1, adding any league not seen before.
+ * Events and leagues already stored are left unchanged.
  */
 async function _syncEvents(): Promise<void> {
-	const [pokedataEvents, leagues] = await Promise.all([
-		getAllEvents(),
-		queryLeagues(),
-	]);
-	const leagueIds = new Set(leagues.map((league) => league.leagueId));
-
+	const leagues = new Map<number, LeagueValues>();
 	const rows: EventValues[] = [];
-	for (const event of pokedataEvents) {
+	for (const event of await getAllEvents()) {
 		const leagueId = Number(event.league);
-		if (leagueIds.has(leagueId)) rows.push(toEventValues(event, leagueId));
+		leagues.set(leagueId, toLeagueValues(event, leagueId));
+		rows.push(toEventValues(event, leagueId));
 	}
 
-	await insertPokedataEvents(rows);
+	await importPokedataEvents([...leagues.values()], rows);
 }
 
 /** Store each player's championship points from Pokedata. */
