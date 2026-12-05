@@ -1,5 +1,6 @@
 import { eq, sql } from "drizzle-orm";
 import { rankPlayers } from "#/features/rankings/ranking";
+import type { Player } from "#/web/championship_points";
 import { getDb } from "../client.server";
 import { players } from "./schema";
 
@@ -28,10 +29,11 @@ export async function queryPlayerNames(season: number): Promise<string[]> {
  * default), so rows go in chunks of 25 to stay within D1's 100 bound
  * parameters per statement.
  */
-export async function upsertPlayerCp(
-	season: number,
-	rows: { name: string; cp: number }[],
-): Promise<void> {
+export async function upsertPlayerCp({
+	rows,
+}: {
+	rows: Player[];
+}): Promise<void> {
 	const db = getDb();
 	const chunk = 25;
 	const [first, ...rest] = Array.from(
@@ -40,9 +42,11 @@ export async function upsertPlayerCp(
 			db
 				.insert(players)
 				.values(
-					rows
-						.slice(i * chunk, (i + 1) * chunk)
-						.map((row) => ({ season, ...row })),
+					rows.slice(i * chunk, (i + 1) * chunk).map((row) => ({
+						name: row.name,
+						cp: row.points,
+						season: row.season,
+					})),
 				)
 				.onConflictDoUpdate({
 					target: [players.season, players.name],

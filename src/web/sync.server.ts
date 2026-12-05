@@ -4,8 +4,7 @@ import {
 	upsertPlayerCp,
 } from "#/db/queries.server";
 import type { EventValues } from "#/db/schema";
-import { currentSeason } from "#/features/rankings/season";
-import { getChampionshipPoints } from "./championship_points";
+import { getChampionshipPoints, getTopPlayers } from "./championship_points";
 import { getAllEvents, toEventValues } from "./events";
 
 /**
@@ -29,9 +28,10 @@ async function _syncEvents(): Promise<void> {
 }
 
 /** Store each player's championship points from Pokedata. */
-async function _syncChampionshipPoints(): Promise<void> {
-	const season = currentSeason();
-	await upsertPlayerCp(Number(season), await getChampionshipPoints(season));
+export async function _syncChampionshipPoints(): Promise<void> {
+	const allPlayers = await getChampionshipPoints();
+	const topPlayers = getTopPlayers(allPlayers);
+	await upsertPlayerCp({ rows: topPlayers });
 }
 
 /** Sync Pokedata events and championship points at the same time. */
