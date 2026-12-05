@@ -1,6 +1,5 @@
 import { env } from "cloudflare:workers";
 import { queryPlayerIds } from "#/db/queries.server";
-import { currentSeason } from "#/features/rankings/season";
 
 interface PokedataPlayer {
 	guid: string;
@@ -11,14 +10,13 @@ interface PokedataPlayer {
 /**
  * Fetch championship points data from the Pokedata API.
  * Server-only: reads the POKEDATA_KEY secret from the Worker environment.
- * @returns Points for current-season rows matched by Pokedata guid (or, for
+ * @returns Points for the season's rows matched by Pokedata guid (or, for
  * one row without a guid yet, by name), plus Pokedata players matching no row.
  */
-export async function getChampionshipPoints(): Promise<{
+export async function getChampionshipPoints(season: string): Promise<{
 	matched: { id: number; cp: number; pokedataGuid: string }[];
 	unmatched: { name: string; pokedataGuid: string; cp: number }[];
 }> {
-	const season = currentSeason();
 	const rows = await queryPlayerIds(Number(season));
 	const names = [...new Set(rows.map(({ name }) => name))];
 	const response = await fetch(`https://pokedata.ovh/${season}/api/`, {
