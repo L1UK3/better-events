@@ -33,7 +33,7 @@ export const Route = createRootRoute({
 			{
 				name: "description",
 				content:
-					"Events, leagues and championship rankings for TCG and VGC players across South Wales.",
+					"Events, leagues and championship rankings for TCG and VGC players across the UK.",
 			},
 		],
 		links: [

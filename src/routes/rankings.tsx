@@ -15,10 +15,10 @@ export const Route = createFileRoute("/rankings")({
 	loaderDeps: ({ search }) => ({ season: search.season ?? currentSeason() }),
 	loader: ({ deps }) => getRankings({ data: deps }),
 	head: () =>
-		pageMeta("South Wales Championship Rankings", {
+		pageMeta("UK Championship Rankings", {
 			path: "/rankings",
 			description:
-				"South Wales National Rankings by official Championship Points for TCG and VGC players.",
+				"UK National Rankings by official Championship Points for TCG and VGC players.",
 		}),
 	component: RankingsPage,
 });
@@ -60,7 +60,7 @@ function RankingsPage() {
 						)}
 					>
 						<Trophy aria-hidden="true" className="size-5 text-amber-500" />
-						South Wales Rankings
+						UK Rankings
 					</h1>
 					<p className="max-w-3xl text-sm leading-relaxed text-text-muted">
 						Track the region&apos;s strongest TCG players by Championship

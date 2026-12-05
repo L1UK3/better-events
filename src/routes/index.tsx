@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
 		pageMeta("Event Schedule", {
 			path: "/",
 			description:
-				"Upcoming TCG and VGC events, local tournaments and leagues across South Wales.",
+				"Upcoming TCG and VGC events, local tournaments and leagues across the UK.",
 		}),
 	component: SchedulePage,
 });
@@ -81,7 +81,7 @@ function SchedulePage() {
 
 	return (
 		<div className="flex flex-col animate-swipe-up">
-			<h1 className="sr-only">Events Schedule South Wales</h1>
+			<h1 className="sr-only">Events Schedule UK</h1>
 			<div
 				className={cn(
 					"z-10 mb-4 flex shrink-0 flex-col gap-3 border-2",
