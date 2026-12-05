@@ -24,10 +24,10 @@ export const Route = createFileRoute("/leagues")({
 	}),
 	loader: () => getLeagues(),
 	head: () =>
-		pageMeta("South Wales League Map & Stores", {
+		pageMeta("UK League Map & Stores", {
 			path: "/leagues",
 			description:
-				"Find local TCG, VGC and GO leagues and stores across South Wales.",
+				"Find local TCG, VGC and GO leagues and stores across the UK.",
 		}),
 	component: LeaguesPage,
 });

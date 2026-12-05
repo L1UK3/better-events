@@ -66,7 +66,7 @@ const VARIANTS = {
 		createTitle: "Add Championship Event",
 		editTitle: "Edit Championship Event",
 		createLabel: "Add Event",
-		namePlaceholder: "e.g. Welsh Regional Championship 2025",
+		namePlaceholder: "e.g. Regional Championship 2025",
 		descriptionPlaceholder:
 			"Describe the championship format, eligibility, rounds, etc.",
 		prizesPlaceholder: "e.g. Championship points, travel awards, trophies",
