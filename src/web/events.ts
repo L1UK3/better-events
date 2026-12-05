@@ -71,7 +71,7 @@ function _unwrapEvents(payload: unknown): PokedataEvent[] {
  * Fetch event data from the Pokedata API, retrying failed requests.
  * @returns The events, or an empty list once every attempt has failed.
  */
-export async function getEvents(URL: string): Promise<PokedataEvent[]> {
+async function getEvents(URL: string): Promise<PokedataEvent[]> {
 	const maxRetries = 3;
 	for (let attempt = 1; attempt <= maxRetries; attempt++) {
 		try {
