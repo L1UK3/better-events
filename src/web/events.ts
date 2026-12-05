@@ -1,17 +1,6 @@
 import type { EventValues } from "#/db/events/schema";
 
-const _API_URL: string = "https://pokedata.ovh/events/api/";
-
-const _COORDS: { [key: string]: number | string } = {
-	latitude: 51.7576404113981,
-	longitude: -3.5224914550781254,
-	radius: 50,
-	unit: "km",
-};
-
-const _COORDS_TO_STRING: string =
-	`_latitude/${_COORDS.latitude}/_longitude/${_COORDS.longitude}` +
-	`/_radius/${_COORDS.radius}/_unit/${_COORDS.unit}`;
+const _API_URL: string = "https://www.pokedata.ovh/events/api/_country/GB";
 
 const _EVENT_TYPE_MAP: { [key: string]: string } = {
 	"League Challenge": "CHALLENGE",
@@ -24,12 +13,6 @@ const _GAME_MAP: { [key: string]: string } = {
 	vg: "VGC",
 	go: "GO",
 };
-
-const _URLS: string[] = [
-	`${_API_URL}_tcg/cups/challenges/pre/${_COORDS_TO_STRING}`,
-	`${_API_URL}_vg/cups/challenges/${_COORDS_TO_STRING}`,
-	`${_API_URL}_go/cups/challenges/${_COORDS_TO_STRING}`,
-];
 
 export interface PokedataEvent {
 	guid: string;
@@ -115,7 +98,7 @@ export async function getEvents(URL: string): Promise<PokedataEvent[]> {
  * @returns Every event across the feeds.
  */
 export async function getAllEvents(): Promise<PokedataEvent[]> {
-	const feeds = await Promise.all(_URLS.map((URL) => getEvents(URL)));
+	const feeds = await Promise.all([getEvents(_API_URL)]);
 	return feeds.flat();
 }
 
