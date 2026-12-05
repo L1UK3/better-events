@@ -24,3 +24,18 @@ export async function updatePlayerCp(
 	if (!first) return;
 	await db.batch([first, ...rest]);
 }
+
+export async function insertNewPlayer(
+	name: string,
+	playerId: number,
+	season: number,
+): Promise<void> {
+	const db = getDb();
+	await db.insert(players).values({
+		name,
+		playerId,
+		cp: 0,
+		season,
+		isWelsh: 0,
+	});
+}
