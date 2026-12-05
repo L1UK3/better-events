@@ -1,34 +1,30 @@
 import { env } from "cloudflare:workers";
-import { queryRankings } from "#/db/queries.server";
+import { queryPlayerIds } from "#/db/queries.server";
 
-export interface PokedataPlayer {
+interface PokedataPlayer {
 	guid: string;
 	name: string;
 	points: number;
 }
 
 /**
- * Fetch the list of player names from the database.
- * @returns A promise resolving to an array of player names.
- */
-async function _fetchPlayerData(): Promise<string[]> {
-	return queryRankings().then((rankings) =>
-		rankings.map((player: { name: string }) => player.name),
-	);
-}
-
-/**
  * Fetch championship points data from the Pokedata API.
  * Server-only: reads the POKEDATA_KEY secret from the Worker environment.
- * @returns The parsed JSON response from the Pokedata API.
+ * @returns Points for the season's rows matched by Pokedata guid (or, for
+ * one row without a guid yet, by name), plus Pokedata players matching no row.
  */
-export async function getChampionshipPoints(): Promise<PokedataPlayer[]> {
-	const response = await fetch("https://pokedata.ovh/2027/api/", {
+export async function getChampionshipPoints(season: string): Promise<{
+	matched: { id: number; cp: number; pokedataGuid: string }[];
+	unmatched: { name: string; pokedataGuid: string; cp: number }[];
+}> {
+	const rows = await queryPlayerIds(Number(season));
+	const names = [...new Set(rows.map(({ name }) => name))];
+	const response = await fetch(`https://pokedata.ovh/${season}/api/`, {
 		method: "POST",
 		headers: { accept: "application/json", "content-type": "application/json" },
 		body: JSON.stringify({
 			APIKEY: env.POKEDATA_KEY,
-			players: (await _fetchPlayerData()).map((name) => ({
+			players: names.map((name) => ({
 				name,
 				game: "tcg",
 				division: "master",
@@ -42,5 +38,18 @@ export async function getChampionshipPoints(): Promise<PokedataPlayer[]> {
 		throw new Error(`Pokedata API request failed: ${response.status}`);
 	}
 
-	return (await response.json()) as PokedataPlayer[];
+	const matched: { id: number; cp: number; pokedataGuid: string }[] = [];
+	const unmatched: { name: string; pokedataGuid: string; cp: number }[] = [];
+	for (const {
+		guid,
+		name,
+		points,
+	} of (await response.json()) as PokedataPlayer[]) {
+		const row =
+			rows.find((row) => row.pokedataGuid === guid) ??
+			rows.find((row) => row.pokedataGuid === null && row.name === name);
+		if (row) matched.push({ id: row.id, cp: points, pokedataGuid: guid });
+		else unmatched.push({ name, pokedataGuid: guid, cp: points });
+	}
+	return { matched, unmatched };
 }
