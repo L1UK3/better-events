@@ -82,6 +82,12 @@
 			"sourceType": "node_modules",
 			"computedHash": "79970a4cd4769d5e2d94982e3e6b8b1eb6619e19a5f653575896d5933f802506"
 		},
+		"triage": {
+			"source": "mattpocock/skills",
+			"sourceType": "github",
+			"skillPath": "skills/engineering/triage/SKILL.md",
+			"computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb"
+		},
 		"vercel-react-best-practices": {
 			"source": "vercel-labs/agent-skills",
 			"sourceType": "github",
