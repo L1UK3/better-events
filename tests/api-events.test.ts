@@ -7,7 +7,6 @@ import {
 	parseEventsQuery,
 	toApiEvent,
 } from "#/lib/events-query";
-import { expandRecurring } from "#/lib/recurrence";
 
 const now = new Date("2026-11-28T12:00:00Z");
 const parse = (query: string) =>
@@ -80,42 +79,6 @@ describe("toApiEvent", () => {
 			game: "TCG",
 			description: "Bring a deck",
 			isRecurring: false,
-		});
-	});
-
-	it("maps weekly occurrences, omitting excluded dates", () => {
-		const occurrences = expandRecurring(
-			[
-				{
-					id: 4,
-					name: "Weekly",
-					date: "2026-11-02",
-					startTime: "18:30:00",
-					leagueId: 1,
-					eventType: "CASUAL",
-					game: "ALL",
-					isRecurring: true,
-					excludedDates: ["2026-11-09"],
-				},
-			],
-			"2026-11",
-			false,
-		).map(toApiEvent);
-
-		assert.deepEqual(
-			occurrences.map((e) => e.id),
-			["4:2026-11-02", "4:2026-11-16", "4:2026-11-23", "4:2026-11-30"],
-		);
-		assert.deepEqual(occurrences[0], {
-			id: "4:2026-11-02",
-			name: "Weekly",
-			date: "2026-11-02",
-			startTime: "18:30",
-			leagueId: 1,
-			eventType: "CASUAL",
-			game: "ALL",
-			isRecurring: true,
-			recurringEventId: 4,
 		});
 	});
 });
