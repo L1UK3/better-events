@@ -17,7 +17,9 @@
 			"!**/.vscode",
 			"!**/.idea",
 			"!**/.DS_Store",
-			"!**/routeTree.gen.ts"
+			"!**/routeTree.gen.ts",
+			"!**/skills-lock.json",
+			"!**/migrations"
 		]
 	},
 	"formatter": {
