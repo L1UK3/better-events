@@ -6,16 +6,19 @@ import { players } from "./schema";
 /** National Rankings, for one season when `season` is given. */
 export async function queryRankings(season?: number) {
 	const rows = await getDb()
-		.select({
-			id: players.id,
-			name: players.name,
-			playerId: players.playerId,
-			cp: players.cp,
-		})
+		.select({ name: players.name, playerId: players.playerId, cp: players.cp })
 		.from(players)
 		.where(season === undefined ? undefined : eq(players.season, season));
 
 	return rankPlayers(rows);
+}
+
+/** The id and name of every player row in a season. */
+export function queryPlayerIds(season: number) {
+	return getDb()
+		.select({ id: players.id, name: players.name })
+		.from(players)
+		.where(eq(players.season, season));
 }
 
 /** Sets each player row's championship points in one batch. */
