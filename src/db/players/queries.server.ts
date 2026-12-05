@@ -13,42 +13,27 @@ export async function queryRankings(season?: number) {
 	return rankPlayers(rows);
 }
 
-/** The id, name and Pokedata guid of every player row in a season. */
-export function queryPlayerIds(season: number) {
-	return getDb()
-		.select({
-			id: players.id,
-			name: players.name,
-			pokedataGuid: players.pokedataGuid,
-		})
+/** The names of every player stored for a season. */
+export async function queryPlayerNames(season: number): Promise<string[]> {
+	const rows = await getDb()
+		.select({ name: players.name })
 		.from(players)
 		.where(eq(players.season, season));
-}
-
-/** Sets each player row's championship points and Pokedata guid in one batch. */
-export async function updatePlayerCp(
-	points: { id: number; cp: number; pokedataGuid: string }[],
-): Promise<void> {
-	const db = getDb();
-	const [first, ...rest] = points.map(({ id, cp, pokedataGuid }) =>
-		db.update(players).set({ cp, pokedataGuid }).where(eq(players.id, id)),
-	);
-	if (!first) return;
-	await db.batch([first, ...rest]);
+	return rows.map(({ name }) => name);
 }
 
 /**
- * Inserts players from Pokedata, updating the name and cp of ones already
- * stored for the season. Each row binds 5 parameters (name, guid, cp, season
- * and the isWelsh default), so rows go in chunks of 20 to stay within D1's 100
- * bound parameters per statement.
+ * Stores each player's championship points for the season, adding players not
+ * stored yet. Each row binds 4 parameters (name, cp, season and the isWelsh
+ * default), so rows go in chunks of 25 to stay within D1's 100 bound
+ * parameters per statement.
  */
-export async function upsertPlayers(
+export async function upsertPlayerCp(
 	season: number,
-	rows: { name: string; pokedataGuid: string; cp: number }[],
+	rows: { name: string; cp: number }[],
 ): Promise<void> {
 	const db = getDb();
-	const chunk = 20;
+	const chunk = 25;
 	const [first, ...rest] = Array.from(
 		{ length: Math.ceil(rows.length / chunk) },
 		(_, i) =>
@@ -60,8 +45,8 @@ export async function upsertPlayers(
 						.map((row) => ({ season, ...row })),
 				)
 				.onConflictDoUpdate({
-					target: [players.season, players.pokedataGuid],
-					set: { name: sql`excluded.name`, cp: sql`excluded.cp` },
+					target: [players.season, players.name],
+					set: { cp: sql`excluded.cp` },
 				}),
 	);
 	if (!first) return;
