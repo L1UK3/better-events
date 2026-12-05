@@ -1,7 +1,6 @@
 import { and, eq, gte, lt, sql } from "drizzle-orm";
 import { EVENT_TYPE_LABELS, sortEventsForSchedule } from "#/lib/event-types";
 import { eventDateKey, shiftMonth } from "#/lib/month";
-import { expandRecurring } from "#/lib/recurrence";
 import type { ScheduleData, ScheduleEvent } from "#/types/domain";
 import { getDb } from "../client.server";
 import { queryLeagues } from "../leagues/queries.server";
@@ -11,13 +10,9 @@ import { querySets } from "../sets/queries.server";
 import { withoutNulls } from "../utils";
 import { type EventValues, events } from "./schema";
 
-/**
- * Events dated in the consecutive `months`, with weekly series expanded into
- * their occurrences.
- */
+/** Events dated in the consecutive `months`. */
 async function queryMonthsEvents(
 	months: string[],
-	includeExcluded: boolean,
 	leagueId?: number,
 ): Promise<ScheduleEvent[]> {
 	const from = `${months[0]}-01`;
@@ -25,45 +20,23 @@ async function queryMonthsEvents(
 	const league =
 		leagueId === undefined ? undefined : eq(events.leagueId, leagueId);
 
-	const db = getDb();
-	const [oneOff, weekly] = await Promise.all([
-		db
-			.select()
-			.from(events)
-			.where(and(gte(events.date, from), lt(events.date, to), league)),
-		db
-			.select()
-			.from(events)
-			.where(and(lt(events.date, to), league)),
-	]);
-
-	const series = weekly.map(withoutNulls);
-	return [
-		...oneOff.map(withoutNulls),
-		...months.flatMap((month) =>
-			expandRecurring(series, month, includeExcluded),
-		),
-	];
+	const rows = await getDb()
+		.select()
+		.from(events)
+		.where(and(gte(events.date, from), lt(events.date, to), league));
+	return rows.map(withoutNulls);
 }
 
 /**
  * Events for `month` and the whole of the months either side, whose days
  * the calendar's padding cells show.
  */
-async function queryGridEvents(
-	month: string,
-	includeExcluded: boolean,
-): Promise<ScheduleEvent[]> {
+async function queryGridEvents(month: string): Promise<ScheduleEvent[]> {
 	const months = [shiftMonth(month, -1), month, shiftMonth(month, 1)];
-	return sortEventsForSchedule(
-		await queryMonthsEvents(months, includeExcluded),
-	);
+	return sortEventsForSchedule(await queryMonthsEvents(months));
 }
 
-/**
- * Events dated in `period` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`), with weekly
- * events expanded into their occurrences and excluded dates left out.
- */
+/** Events dated in `period` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`). */
 export async function queryEventsInPeriod(
 	period: string,
 	leagueId?: number,
@@ -72,19 +45,16 @@ export async function queryEventsInPeriod(
 		period.length === 4
 			? Array.from({ length: 12 }, (_, i) => shiftMonth(`${period}-01`, i))
 			: [period.slice(0, 7)];
-	const inMonths = await queryMonthsEvents(months, false, leagueId);
+	const inMonths = await queryMonthsEvents(months, leagueId);
 	return sortEventsForSchedule(
 		inMonths.filter((event) => eventDateKey(event).startsWith(period)),
 	);
 }
 
-export async function querySchedule(
-	month: string,
-	includeExcluded: boolean,
-): Promise<ScheduleData> {
+export async function querySchedule(month: string): Promise<ScheduleData> {
 	const [allLeagues, gridEvents, monthSets, monthRegs] = await Promise.all([
 		queryLeagues(),
-		queryGridEvents(month, includeExcluded),
+		queryGridEvents(month),
 		querySets(month),
 		queryRegs(month),
 	]);

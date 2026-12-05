@@ -59,7 +59,7 @@ export const getAdminData = createServerFn({ method: "GET" })
 		if (!isMonthKey(input.month)) throw new Error("Invalid month");
 		return input;
 	})
-	.handler(({ data }) => querySchedule(data.month, true));
+	.handler(({ data }) => querySchedule(data.month));
 
 export const handleLeagueSubmit = createServerFn({ method: "POST" })
 	.middleware([authMiddleware])

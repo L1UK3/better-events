@@ -7,4 +7,4 @@ export const getSchedule = createServerFn({ method: "GET" })
 		if (!isMonthKey(input.month)) throw new Error("Invalid month");
 		return input;
 	})
-	.handler(({ data }) => querySchedule(data.month, false));
+	.handler(({ data }) => querySchedule(data.month));

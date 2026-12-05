@@ -19,7 +19,7 @@ async function loadDigestEvents(
 ): Promise<{ events: ScheduleEvent[]; leagues: Record<number, string> }> {
 	const months = [...new Set([start.slice(0, 7), end.slice(0, 7)])];
 	const schedules = await Promise.all(
-		months.map((month) => querySchedule(month, false)),
+		months.map((month) => querySchedule(month)),
 	);
 
 	const leagues: Record<number, string> = {};
