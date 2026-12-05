@@ -100,12 +100,11 @@ export async function getEvents(URL: string): Promise<PokedataEvent[]> {
 }
 
 /**
- * Fetch the TCG, VGC and GO event feeds around South Wales.
- * @returns Every event across the feeds.
+ * Fetch the Pokedata events feed for Great Britain.
+ * @returns Every event in the feed.
  */
-export async function getAllEvents(): Promise<PokedataEvent[]> {
-	const feeds = await Promise.all([getEvents(_API_URL)]);
-	return feeds.flat();
+export function getAllEvents(): Promise<PokedataEvent[]> {
+	return getEvents(_API_URL);
 }
 
 /**
