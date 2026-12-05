@@ -1,8 +1,7 @@
 import {
 	insertPokedataEvents,
 	queryLeagues,
-	updatePlayerCp,
-	upsertPlayers,
+	upsertPlayerCp,
 } from "#/db/queries.server";
 import type { EventValues } from "#/db/schema";
 import { currentSeason } from "#/features/rankings/season";
@@ -29,15 +28,10 @@ async function _syncEvents(): Promise<void> {
 	await insertPokedataEvents(rows);
 }
 
-/**
- * Store each player's championship points from Pokedata, adding the Pokedata
- * players that match no row for the current season.
- */
+/** Store each player's championship points from Pokedata. */
 async function _syncChampionshipPoints(): Promise<void> {
 	const season = currentSeason();
-	const { matched, unmatched } = await getChampionshipPoints(season);
-	await updatePlayerCp(matched);
-	await upsertPlayers(Number(season), unmatched);
+	await upsertPlayerCp(Number(season), await getChampionshipPoints(season));
 }
 
 /** Sync Pokedata events and championship points at the same time. */
