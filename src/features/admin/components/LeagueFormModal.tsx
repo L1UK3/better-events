@@ -115,7 +115,7 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 				<TextInput
 					type="text"
 					id="leagueLocation"
-					placeholder={championship ? "e.g. Cardiff, Wales" : ""}
+					placeholder={championship ? "e.g. Manchester, England" : ""}
 					{...bind("location")}
 				/>
 			</Field>
