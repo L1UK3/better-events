@@ -39,21 +39,25 @@ export async function updatePlayerCp(
 
 /**
  * Inserts players from Pokedata, updating the name and cp of ones already
- * stored for the season. Rows go in chunks of 25 to stay under D1's 100 bound
- * parameters per statement.
+ * stored for the season. Each row binds 5 parameters (name, guid, cp, season
+ * and the isWelsh default), so rows go in chunks of 20 to stay within D1's 100
+ * bound parameters per statement.
  */
 export async function upsertPlayers(
 	season: number,
 	rows: { name: string; pokedataGuid: string; cp: number }[],
 ): Promise<void> {
 	const db = getDb();
+	const chunk = 20;
 	const [first, ...rest] = Array.from(
-		{ length: Math.ceil(rows.length / 25) },
+		{ length: Math.ceil(rows.length / chunk) },
 		(_, i) =>
 			db
 				.insert(players)
 				.values(
-					rows.slice(i * 25, i * 25 + 25).map((row) => ({ season, ...row })),
+					rows
+						.slice(i * chunk, (i + 1) * chunk)
+						.map((row) => ({ season, ...row })),
 				)
 				.onConflictDoUpdate({
 					target: [players.season, players.pokedataGuid],
