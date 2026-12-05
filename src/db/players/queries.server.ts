@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { rankPlayers } from "#/features/rankings/ranking";
 import { getDb } from "../client.server";
 import { players } from "./schema";
@@ -37,17 +37,17 @@ export async function updatePlayerCp(
 	await db.batch([first, ...rest]);
 }
 
-export async function insertNewPlayer(
-	name: string,
-	playerId: number,
+/** Inserts players from Pokedata, updating name and cp of ones already stored for the season. */
+export async function upsertPlayers(
 	season: number,
+	rows: { name: string; pokedataGuid: string; cp: number }[],
 ): Promise<void> {
-	const db = getDb();
-	await db.insert(players).values({
-		name,
-		playerId,
-		cp: 0,
-		season,
-		isWelsh: 0,
-	});
+	if (rows.length === 0) return;
+	await getDb()
+		.insert(players)
+		.values(rows.map((row) => ({ season, ...row })))
+		.onConflictDoUpdate({
+			target: [players.season, players.pokedataGuid],
+			set: { name: sql`excluded.name`, cp: sql`excluded.cp` },
+		});
 }
