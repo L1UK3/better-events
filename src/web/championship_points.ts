@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { queryPlayerIds } from "#/db/queries.server";
 import { currentSeason } from "#/features/rankings/season";
 
-export interface PokedataPlayer {
+interface PokedataPlayer {
 	guid: string;
 	name: string;
 	points: number;
