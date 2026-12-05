@@ -1,41 +1,73 @@
 import { env } from "cloudflare:workers";
-import { queryPlayerNames } from "#/db/queries.server";
 
-interface PokedataPlayer {
+const SEASON = 2027;
+const MAX_PLAYERS = 200;
+const GAME = "tcg";
+
+export type Player = {
 	name: string;
 	points: number;
-}
+	game: string;
+	season: number;
+};
 
 /**
- * Fetch championship points data from the Pokedata API for the season's
- * stored players. Pokedata identifies players by name and sends no id.
- * Server-only: reads the POKEDATA_KEY secret from the Worker environment.
- * @returns Each player's name and championship points.
+ * Fetches championship points for players in the specified season and game.
+ * @returns {Promise<Player[]>} A promise that resolves to an array of Player objects.
  */
-export async function getChampionshipPoints(
-	season: string,
-): Promise<{ name: string; cp: number }[]> {
-	const names = new Set(await queryPlayerNames(Number(season)));
-	const response = await fetch(`https://pokedata.ovh/${season}/api/`, {
-		method: "POST",
-		headers: { accept: "application/json", "content-type": "application/json" },
-		body: JSON.stringify({
-			APIKEY: env.POKEDATA_KEY,
-			players: [...names].map((name) => ({
-				name,
-				game: "tcg",
+export async function getChampionshipPoints(): Promise<Player[]> {
+	const url = `https://pokedata.ovh/${SEASON}/api/`;
+
+	const body = {
+		APIKEY: env.POKEDATA_KEY,
+		players: [
+			{
+				game: GAME,
 				division: "master",
 				product: "tcg",
 				country: "GBR",
-			})),
-		}),
+			},
+		],
+	};
+
+	const response = await fetch(url, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(body),
 	});
 
-	if (!response.ok) {
-		throw new Error(`Pokedata API request failed: ${response.status}`);
+	const data = (await response.json()) as Player[];
+	return data;
+}
+
+/**
+ * Formats the top players for the current season, sorted by points in descending order.
+ * Only includes players with points greater than 0, and limits the result to the top 200 players.
+ * @param {Player[]} allPlayers - An array of Player objects to be filtered and sorted.
+ * @returns {Player[]} An array of Player objects representing the top players for the current season.
+ */
+export function getTopPlayers(allPlayers: Player[]): Player[] {
+	const playersWithPoints: Player[] = [];
+	for (let i = 0; i < allPlayers.length; i++) {
+		if (allPlayers[i].points > 0) {
+			playersWithPoints.push(allPlayers[i]);
+		}
 	}
 
-	return ((await response.json()) as PokedataPlayer[]).map(
-		({ name, points }) => ({ name, cp: points }),
-	);
+	playersWithPoints.sort((a, b) => b.points - a.points);
+
+	const topPlayers: Player[] = [];
+	for (let i = 0; i < playersWithPoints.length; i++) {
+		const player = playersWithPoints[i];
+		if (i < MAX_PLAYERS) {
+			topPlayers.push({
+				name: player.name,
+				points: player.points,
+				game: GAME,
+				season: SEASON,
+			});
+		}
+	}
+
+	return topPlayers;
 }
