@@ -37,17 +37,29 @@ export async function updatePlayerCp(
 	await db.batch([first, ...rest]);
 }
 
-/** Inserts players from Pokedata, updating name and cp of ones already stored for the season. */
+/**
+ * Inserts players from Pokedata, updating the name and cp of ones already
+ * stored for the season. Rows go in chunks of 25 to stay under D1's 100 bound
+ * parameters per statement.
+ */
 export async function upsertPlayers(
 	season: number,
 	rows: { name: string; pokedataGuid: string; cp: number }[],
 ): Promise<void> {
-	if (rows.length === 0) return;
-	await getDb()
-		.insert(players)
-		.values(rows.map((row) => ({ season, ...row })))
-		.onConflictDoUpdate({
-			target: [players.season, players.pokedataGuid],
-			set: { name: sql`excluded.name`, cp: sql`excluded.cp` },
-		});
+	const db = getDb();
+	const [first, ...rest] = Array.from(
+		{ length: Math.ceil(rows.length / 25) },
+		(_, i) =>
+			db
+				.insert(players)
+				.values(
+					rows.slice(i * 25, i * 25 + 25).map((row) => ({ season, ...row })),
+				)
+				.onConflictDoUpdate({
+					target: [players.season, players.pokedataGuid],
+					set: { name: sql`excluded.name`, cp: sql`excluded.cp` },
+				}),
+	);
+	if (!first) return;
+	await db.batch([first, ...rest]);
 }
