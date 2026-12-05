@@ -30,16 +30,6 @@ function RankingsPage() {
 
 	return (
 		<div className="flex flex-col gap-2 sm:gap-4">
-			<img
-				src={backgroundImage}
-				alt=""
-				className={cn(
-					"h-50 w-full animate-swipe-up border border-border-color",
-					"object-cover object-top shadow-main",
-					"lg:h-[min(400px,calc(100dvh-102px))]",
-				)}
-			/>
-
 			<section
 				className={cn(
 					"relative flex min-h-0 w-full flex-1 animate-swipe-up flex-col",
@@ -60,15 +50,8 @@ function RankingsPage() {
 						)}
 					>
 						<Trophy aria-hidden="true" className="size-5 text-amber-500" />
-						South Wales Rankings
+						UK Rankings
 					</h1>
-					<p className="max-w-3xl text-sm leading-relaxed text-text-muted">
-						Track the region&apos;s strongest TCG players by Championship
-						Points. The top 20 qualify for the annual South Wales World&apos;s
-						event, which has a large cash prize pool. Players earn CP by taking
-						part in official TCG events. To register, message an admin on
-						Discord.
-					</p>
 					<div className="flex flex-wrap items-center gap-3">
 						<label
 							className={cn(
