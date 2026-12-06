@@ -9,7 +9,7 @@ function makeEvent(overrides: Partial<ScheduleEvent> = {}): ScheduleEvent {
 		name: "Weekly Locals",
 		date: "2026-11-24",
 		leagueId: 1,
-		eventType: "STANDARD",
+		eventType: "NON-PREMIER",
 		game: "TCG",
 		...overrides,
 	};

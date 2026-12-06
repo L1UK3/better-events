@@ -9,7 +9,7 @@ describe("Neighbouring-month events in the schedule", () => {
 		name: "Previous Month League",
 		date: "2026-10-31",
 		leagueId: 2,
-		eventType: "STANDARD",
+		eventType: "NON-PREMIER",
 		game: "TCG",
 	};
 	const nextMonthEvent: ScheduleEvent = {
@@ -17,7 +17,7 @@ describe("Neighbouring-month events in the schedule", () => {
 		name: "Next Month League",
 		date: "2026-12-01",
 		leagueId: 2,
-		eventType: "STANDARD",
+		eventType: "NON-PREMIER",
 		game: "TCG",
 	};
 
