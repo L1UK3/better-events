@@ -5,13 +5,13 @@ import Filters from "#/features/calendar/components/Filters";
 import ListView from "#/features/calendar/components/ListView";
 import NavBar from "#/features/calendar/components/NavBar";
 import SelectedDaySection from "#/features/calendar/components/SelectedDaySection";
+import { resultsMessage } from "#/features/schedule/resultsMessage";
 import { getSchedule } from "#/features/schedule/schedule.functions";
 import {
 	filtersFromSearch,
 	selectedDayKey,
 	validateScheduleSearch,
 } from "#/features/schedule/search";
-import { resultsMessage } from "#/features/schedule/resultsMessage";
 import { selectSchedule } from "#/features/schedule/select";
 import {
 	type UpdateScheduleSearch,

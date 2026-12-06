@@ -50,9 +50,12 @@ describe("validateFields", () => {
 
 	it("allows an empty optional url but rejects a malformed one", () => {
 		assert.deepEqual(validateFields({ name: "x", link: "" }, rules), {});
-		assert.deepEqual(validateFields({ name: "x", link: "example.com" }, rules), {
-			link: URL_ERROR,
-		});
+		assert.deepEqual(
+			validateFields({ name: "x", link: "example.com" }, rules),
+			{
+				link: URL_ERROR,
+			},
+		);
 		assert.deepEqual(
 			validateFields({ name: "x", link: "javascript:alert(1)" }, rules),
 			{ link: URL_ERROR },
