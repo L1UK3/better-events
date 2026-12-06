@@ -39,7 +39,8 @@
 		"db:migrate:remote": "wrangler d1 migrations apply better_events --remote",
 		"db:studio": "drizzle-kit studio",
 		"db:seed:local": "tsx scripts/seed-d1.ts --local",
-		"cf-typegen": "wrangler types"
+		"cf-typegen": "wrangler types",
+		"a11y": "tsx e2e/a11y/run.ts"
 	},
 	"dependencies": {
 		"@clerk/tanstack-react-start": "1.7.23",
