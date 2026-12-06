@@ -11,6 +11,7 @@ import {
 	selectedDayKey,
 	validateScheduleSearch,
 } from "#/features/schedule/search";
+import { resultsMessage } from "#/features/schedule/resultsMessage";
 import { selectSchedule } from "#/features/schedule/select";
 import {
 	type UpdateScheduleSearch,
@@ -79,6 +80,11 @@ function SchedulePage() {
 		[events, filters, month, selectedDay],
 	);
 
+	const resultCount = Object.values(schedule.list).reduce(
+		(total, day) => total + day.length,
+		0,
+	);
+
 	return (
 		<div className="flex flex-col animate-swipe-up">
 			<h1 className="sr-only">Events Schedule UK</h1>
@@ -104,6 +110,9 @@ function SchedulePage() {
 					onFilterChange={changeFilter}
 					onClear={clearFilters}
 				/>
+				<p role="status" className="sr-only">
+					{resultsMessage(resultCount, `${monthName} ${year}`)}
+				</p>
 			</div>
 
 			<div
