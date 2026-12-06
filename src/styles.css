@@ -135,6 +135,18 @@ html.dark {
 		scrollbar-gutter: stable both-edges;
 	}
 
+	/*
+	 * The stable both-edges gutter already absorbs the scrollbar vanishing when
+	 * a modal locks scrolling. The lock also adds inline padding-right equal to
+	 * innerWidth - clientWidth (twice the scrollbar width here), which would
+	 * squeeze the page, so cancel it while the lock is active. !important is
+	 * needed to beat the inline style.
+	 */
+	body[style*="overflow: hidden"] {
+		/* biome-ignore lint/complexity/noImportantStyles: must override Clerk's inline padding */
+		padding-right: 0 !important;
+	}
+
 	* {
 		scrollbar-width: thin;
 		scrollbar-color: color-mix(
