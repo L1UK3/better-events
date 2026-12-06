@@ -82,6 +82,8 @@ function startPreview(): ChildProcess {
 		["vite", "preview", "--port", String(PORT), "--strictPort"],
 		{
 			stdio: ["ignore", "ignore", "inherit"],
+			// Own process group, so `npx` and the server it starts stop together.
+			detached: true,
 			env: {
 				...process.env,
 				VITE_CLERK_PUBLISHABLE_KEY:
@@ -193,7 +195,7 @@ async function main(): Promise<void> {
 		const ok = report(await scan(baseUrl));
 		process.exitCode = ok ? 0 : 1;
 	} finally {
-		server?.kill();
+		if (server?.pid) process.kill(-server.pid);
 	}
 }
 
