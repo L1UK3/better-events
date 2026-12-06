@@ -16,7 +16,10 @@ import { SuspenseLoader } from "#/components/SuspenseLoader";
 import { SettingsProvider } from "#/context/SettingsContext";
 import { SITE_NAME, websiteJsonLd } from "#/lib/seo";
 import { htmlClassName, isDarkModeCookie } from "#/lib/theme";
+import { cn } from "#/lib/utils";
 import appCss from "#/styles.css?url";
+
+const MAIN_CONTENT_ID = "main-content";
 
 // Server: read the Cookie header of the current request so the first HTML has the saved theme.
 // Client: fall back to document.cookie.
@@ -84,9 +87,27 @@ function RootLayout() {
 	return (
 		<SettingsProvider initialDarkMode={isDarkModeCookie(readCookieHeader())}>
 			<div className="appRoot">
+				<a
+					href={`#${MAIN_CONTENT_ID}`}
+					className={cn(
+						"sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2",
+						"focus:z-200 focus:bg-primary focus:px-4 focus:py-2 focus:text-sm",
+						"focus:font-bold focus:text-white focus:no-underline",
+						"focus:outline-2 focus:outline-offset-2 focus:outline-secondary",
+					)}
+				>
+					Skip to main content
+				</a>
+
 				<Header />
 
-				<main className="appContainer pb-20 sm:pb-4">
+				{/* tabIndex lets the skip link move focus here, so the next Tab
+				    continues from the content. */}
+				<main
+					id={MAIN_CONTENT_ID}
+					tabIndex={-1}
+					className="appContainer pb-20 outline-none sm:pb-4"
+				>
 					<Suspense fallback={<SuspenseLoader />}>
 						<Outlet />
 					</Suspense>
