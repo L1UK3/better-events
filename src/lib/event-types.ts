@@ -2,8 +2,7 @@ import { eventDateKey } from "#/lib/month";
 import type { EventTypeMap, ScheduleEvent } from "#/types/domain";
 
 export const EVENT_TYPE_LABELS: EventTypeMap = {
-	CASUAL: "C",
-	STANDARD: "S",
+	"NON-PREMIER": "🎴",
 	CHALLENGE: "🏅",
 	CUP: "🏆",
 	"PRE-RELEASE": "PR",
@@ -27,10 +26,21 @@ const TYPE_RANK: Record<string, number> = {
 	CUP: 2,
 	CHALLENGE: 3,
 	"PRE-RELEASE": 4,
-	STANDARD: 5,
-	CASUAL: 6,
+	"NON-PREMIER": 5,
 };
 const UNKNOWN_TYPE_RANK = 7;
+
+/** Event types that were merged into NON-PREMIER. */
+const RETIRED_TYPES: ReadonlySet<string> = new Set(["STANDARD", "CASUAL"]);
+
+/**
+ * Map retired event types (STANDARD, CASUAL) to NON-PREMIER. Apply to any
+ * incoming data before it is written; other values are returned unchanged.
+ */
+export const normalizeEventType = (eventType: string): string =>
+	RETIRED_TYPES.has(eventType.trim().toUpperCase())
+		? "NON-PREMIER"
+		: eventType;
 
 export const rankOf = (eventType?: string | null) => {
 	if (!eventType) return UNKNOWN_TYPE_RANK;

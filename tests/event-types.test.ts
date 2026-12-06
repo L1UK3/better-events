@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	EVENT_TYPE_LABELS,
 	isDateMarkerType,
 	isOfficialEvent,
+	normalizeEventType,
 	rankOf,
 	sortEventsForSchedule,
 } from "#/lib/event-types";
@@ -15,7 +17,7 @@ function makeEvent(overrides: Partial<ScheduleEvent> = {}): ScheduleEvent {
 		date: "2026-11-24",
 		startTime: "18:00",
 		leagueId: 1,
-		eventType: "STANDARD",
+		eventType: "NON-PREMIER",
 		game: "TCG",
 		...overrides,
 	};
@@ -31,8 +33,7 @@ describe("rankOf", () => {
 		assert.equal(rankOf("CUP"), 2);
 		assert.equal(rankOf("CHALLENGE"), 3);
 		assert.equal(rankOf("PRE-RELEASE"), 4);
-		assert.equal(rankOf("STANDARD"), 5);
-		assert.equal(rankOf("CASUAL"), 6);
+		assert.equal(rankOf("NON-PREMIER"), 5);
 	});
 
 	it("falls back to unknown rank for undefined or unrecognized types", () => {
@@ -58,18 +59,18 @@ describe("compareEventsForSchedule & sortEventsForSchedule", () => {
 		const ev1 = makeEvent({
 			id: 1,
 			date: "2026-11-24T18:00:00Z",
-			eventType: "CASUAL",
+			eventType: "NON-PREMIER",
 		});
 		const ev2 = makeEvent({ id: 2, date: "2026-11-24", eventType: "CUP" });
 
-		// Since date portions are both "2026-11-24", CUP (rank 2) should precede CASUAL (rank 6)
+		// Since date portions are both "2026-11-24", CUP (rank 2) should precede NON-PREMIER (rank 5)
 		const sorted = sortEventsForSchedule([ev1, ev2]);
 		assert.equal(sorted[0].id, 2);
 		assert.equal(sorted[1].id, 1);
 	});
 
 	it("sorts by eventType rank when dates match", () => {
-		const casual = makeEvent({ id: 1, eventType: "CASUAL" });
+		const casual = makeEvent({ id: 1, eventType: "NON-PREMIER" });
 		const cup = makeEvent({ id: 2, eventType: "CUP" });
 		const release = makeEvent({ id: 3, eventType: "RELEASE" });
 		const challenge = makeEvent({ id: 4, eventType: "CHALLENGE" });
@@ -77,7 +78,7 @@ describe("compareEventsForSchedule & sortEventsForSchedule", () => {
 		const sorted = sortEventsForSchedule([casual, cup, release, challenge]);
 		assert.deepEqual(
 			sorted.map((e) => e.eventType),
-			["RELEASE", "CUP", "CHALLENGE", "CASUAL"],
+			["RELEASE", "CUP", "CHALLENGE", "NON-PREMIER"],
 		);
 	});
 
@@ -110,7 +111,7 @@ describe("isDateMarkerType", () => {
 	});
 
 	it("does not treat played events as date markers", () => {
-		for (const type of ["CUP", "CASUAL", "PRE-RELEASE", "WORLDS"]) {
+		for (const type of ["CUP", "NON-PREMIER", "PRE-RELEASE", "WORLDS"]) {
 			assert.equal(isDateMarkerType(type), false);
 		}
 	});
@@ -124,7 +125,27 @@ describe("isOfficialEvent", () => {
 	});
 
 	it("marks any Championship Series event as official", () => {
-		assert.equal(isOfficialEvent("CASUAL", true), true);
-		assert.equal(isOfficialEvent("CASUAL", false), false);
+		assert.equal(isOfficialEvent("NON-PREMIER", true), true);
+		assert.equal(isOfficialEvent("NON-PREMIER", false), false);
+	});
+});
+
+describe("normalizeEventType", () => {
+	it("maps retired STANDARD and CASUAL types to NON-PREMIER", () => {
+		for (const input of ["STANDARD", "CASUAL", " casual ", "Standard"]) {
+			assert.equal(normalizeEventType(input), "NON-PREMIER");
+		}
+	});
+
+	it("leaves other types unchanged", () => {
+		assert.equal(normalizeEventType("CUP"), "CUP");
+		assert.equal(normalizeEventType("NON-PREMIER"), "NON-PREMIER");
+		assert.equal(normalizeEventType("Something New"), "Something New");
+	});
+
+	it("gives NON-PREMIER a card icon", () => {
+		assert.equal(EVENT_TYPE_LABELS["NON-PREMIER"], "🎴");
+		assert.equal(EVENT_TYPE_LABELS.STANDARD, undefined);
+		assert.equal(EVENT_TYPE_LABELS.CASUAL, undefined);
 	});
 });
