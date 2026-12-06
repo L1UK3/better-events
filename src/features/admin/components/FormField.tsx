@@ -7,7 +7,12 @@ import type {
 } from "react";
 import { createContext, useContext, useState } from "react";
 import { cn } from "#/lib/utils";
-import { controlAriaProps, fieldErrorId } from "../fieldA11y";
+import {
+	controlAriaProps,
+	type FieldRule,
+	fieldErrorId,
+	validateFields,
+} from "../fieldA11y";
 
 const controlClass = cn(
 	"py-3 px-3.5 rounded-md border border-border-color text-sm",
@@ -116,15 +121,31 @@ type ControlEvent = ChangeEvent<
 
 /**
  * One state object for a form, plus `bind(key)` which wires a text control's
- * `value`/`onChange` to that key.
+ * `value`/`onChange` to that key, and per-field validation errors. Editing a
+ * field clears its error; `validate` sets errors for the rules that fail and
+ * moves focus to the first invalid control so its error is read out.
  */
 export function useFormDraft<T extends object>(initial: () => T) {
 	const [draft, setDraft] = useState(initial);
-	const set = <K extends keyof T>(key: K, value: T[K]) =>
+	const [errors, setErrors] = useState<Partial<Record<keyof T, string>>>({});
+	const set = <K extends keyof T>(key: K, value: T[K]) => {
 		setDraft((prev) => ({ ...prev, [key]: value }));
+		setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
+	};
 	const bind = <K extends StringKeys<T>>(key: K) => ({
 		value: draft[key] as string,
 		onChange: (e: ControlEvent) => set(key, e.target.value as T[K]),
 	});
-	return { draft, set, bind };
+	/** Returns true when every rule passes. `ids` maps each key to its control. */
+	const validate = <K extends StringKeys<T> & string>(
+		rules: Record<K, FieldRule>,
+		ids: Record<K, string>,
+	) => {
+		const found = validateFields(draft as Record<K, string>, rules);
+		setErrors(found as Partial<Record<keyof T, string>>);
+		const firstInvalid = (Object.keys(rules) as K[]).find((k) => found[k]);
+		if (firstInvalid) document.getElementById(ids[firstInvalid])?.focus();
+		return !firstInvalid;
+	};
+	return { draft, set, bind, errors, validate };
 }

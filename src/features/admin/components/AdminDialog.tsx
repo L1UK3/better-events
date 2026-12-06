@@ -103,6 +103,7 @@ export function FormDialog({
 				</div>
 				<form
 					className="flex flex-col gap-5 overflow-hidden"
+					noValidate
 					onSubmit={handleSubmit}
 				>
 					<div className="p-7 overflow-y-auto">

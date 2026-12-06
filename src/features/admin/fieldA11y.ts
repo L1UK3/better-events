@@ -10,7 +10,7 @@ export function controlAriaProps(id: string, error: string | undefined) {
 	};
 }
 
-interface FieldRule {
+export interface FieldRule {
 	/** Human name used in the error message. */
 	label: string;
 	required?: boolean;
