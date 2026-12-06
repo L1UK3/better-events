@@ -52,8 +52,8 @@ describe("buildDailyDigest", () => {
 			"2026-10-29",
 			[
 				event("CHALLENGE", "2026-10-29", 1, "League Challenge"),
-				event("STANDARD", "2026-10-29", 2, "Thursday League"),
-				event("CASUAL", "2026-10-29", 2, "VGC Practice", "VGC"),
+				event("NON-PREMIER", "2026-10-29", 2, "Thursday League"),
+				event("NON-PREMIER", "2026-10-29", 2, "VGC Practice", "VGC"),
 			],
 			LEAGUES,
 		);
@@ -62,8 +62,8 @@ describe("buildDailyDigest", () => {
 			[
 				"## 📅 Tomorrow's events\n-# Thu 29 Oct\n",
 				"**🏅 Challenge** · TCG · Cardiff Dragon Guild",
-				"**⚔️ Standard league** · TCG · Mana Haven Cardiff",
-				"**🎲 Casual league** · VGC · Mana Haven Cardiff",
+				"**🎴 Non-Premier** · TCG · Mana Haven Cardiff",
+				"**🎴 Non-Premier** · VGC · Mana Haven Cardiff",
 				FOOTER,
 			].join("\n"),
 		);
@@ -84,8 +84,8 @@ describe("buildDailyDigest", () => {
 		const message = buildDailyDigest(
 			"2026-10-29",
 			[
-				event("CASUAL", "2026-10-29", 2, "VGC Practice", "VGC"),
-				event("STANDARD", "2026-10-29", 2, "Thursday League"),
+				event("NON-PREMIER", "2026-10-29", 2, "VGC Practice", "VGC"),
+				event("NON-PREMIER", "2026-10-29", 2, "Thursday League"),
 				event("CUP", "2026-10-29", 1, "League Cup"),
 				event("CHALLENGE", "2026-10-29", 1, "League Challenge"),
 				event("WORLDS", "2026-10-29", 1, "World Championships"),
@@ -102,8 +102,8 @@ describe("buildDailyDigest", () => {
 				"",
 				"**🏅 Challenge** · TCG · Cardiff Dragon Guild",
 				"**🏆 Cup** · TCG · Cardiff Dragon Guild",
-				"**⚔️ Standard league** · TCG · Mana Haven Cardiff",
-				"**🎲 Casual league** · VGC · Mana Haven Cardiff",
+				"**🎴 Non-Premier** · VGC · Mana Haven Cardiff",
+				"**🎴 Non-Premier** · TCG · Mana Haven Cardiff",
 				FOOTER,
 			].join("\n"),
 		);
@@ -124,7 +124,7 @@ describe("buildWeeklyDigest", () => {
 	it("orders by type and skips league play", () => {
 		const message = buildWeeklyDigest(
 			[
-				event("CASUAL", "2026-11-02", 1, "Monday League"),
+				event("NON-PREMIER", "2026-11-02", 1, "Monday League"),
 				event("CUP", "2026-11-03", 2, "League Cup"),
 				event("SPECIAL", "2026-11-04", 1, "Go Fest", "GO"),
 				event("CHALLENGE", "2026-11-06", 1, "Challenge", "VGC"),
@@ -163,7 +163,7 @@ describe("buildWeeklyDigest", () => {
 
 	it("says when there are no sanctioned events", () => {
 		assert.equal(
-			buildWeeklyDigest([event("CASUAL", "2026-11-02")], LEAGUES),
+			buildWeeklyDigest([event("NON-PREMIER", "2026-11-02")], LEAGUES),
 			[
 				"## 📆 Next week's sanctioned events\n",
 				"No sanctioned events this week.",
