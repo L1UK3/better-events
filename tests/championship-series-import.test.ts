@@ -55,7 +55,6 @@ const schema = `
 		description text,
 		prizes text,
 		entryFee text,
-		isRecurring integer NOT NULL DEFAULT 0,
 		excludedDates text NOT NULL DEFAULT '[]'
 	);
 `;

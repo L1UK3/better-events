@@ -16,7 +16,8 @@ const D1_CHAMPIONSHIP_SERIES_LEAGUE_ID =
  * SELECT).
  */
 export function insertEventIfMissing(row: Row): string {
-	const { leagueId: _, ...rest } = row;
+	// The D1 events table no longer has isRecurring (migration 20261204131710).
+	const { leagueId: _, isRecurring: __, ...rest } = row;
 	const columns = ["leagueId", ...Object.keys(rest)];
 	const names = columns.map((c) => `\`${c}\``).join(", ");
 	const values = [
