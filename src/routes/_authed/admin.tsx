@@ -193,9 +193,9 @@ function AdminPage() {
 				</ActiveLeaguePanel>
 			) : (
 				<Card className="text-center text-text-muted">
-					<h3 className="text-base font-bold text-text-darker">
+					<h2 className="text-base font-bold text-text-darker">
 						Select a league to continue
-					</h3>
+					</h2>
 					<p className="mt-2 text-[14px]">
 						Use the league cards above to open event tools for that league.
 					</p>

@@ -57,7 +57,7 @@ const SelectedDaySection: React.FC<SelectedDaySectionProps> = ({
 				"@6xl:flex! @6xl:flex-col",
 			)}
 		>
-			<div
+			<h2
 				className={cn(
 					"text-base font-bold p-3.5 bg-bg-day-header text-text-main",
 					"@6xl:shrink-0 @6xl:h-11 @6xl:flex @6xl:items-center @6xl:px-4",
@@ -66,7 +66,7 @@ const SelectedDaySection: React.FC<SelectedDaySectionProps> = ({
 				)}
 			>
 				<span>{title}</span>
-			</div>
+			</h2>
 			<div
 				className={cn(
 					"flex flex-col gap-2.5 p-3.5 @6xl:flex-1 @6xl:min-h-0",
