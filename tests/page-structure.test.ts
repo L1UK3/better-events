@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { NAV_LABELS } from "#/components/nav";
 import { PAGE_TITLES, pageMeta, SITE_NAME } from "#/lib/seo";
 
 describe("page titles", () => {
@@ -36,5 +37,12 @@ describe("page titles", () => {
 			if (!source.includes("component:")) continue;
 			assert.match(source, /pageMeta\(PAGE_TITLES\./, route.name);
 		}
+	});
+});
+
+describe("navigation landmarks", () => {
+	it("names each navigation landmark differently", () => {
+		const names = Object.values(NAV_LABELS);
+		assert.equal(new Set(names).size, names.length);
 	});
 });
