@@ -39,6 +39,7 @@
 		"db:migrate:remote": "wrangler d1 migrations apply better_events --remote",
 		"db:studio": "drizzle-kit studio",
 		"db:seed:local": "tsx scripts/seed-d1.ts --local",
+		"db:logos:local": "tsx scripts/fill-league-logos.ts --local",
 		"cf-typegen": "wrangler types"
 	},
 	"dependencies": {
