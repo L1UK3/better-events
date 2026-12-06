@@ -1,6 +1,17 @@
 export const SITE_NAME = "better-events";
 export const SITE_URL = "https://better-events.playsouthwales.uk";
 
+/**
+ * The title of each page, before the site name. Every page needs its own
+ * (WCAG 2.4.2), so keep them different when adding a route.
+ */
+export const PAGE_TITLES = {
+	schedule: "Event Schedule",
+	leagues: "UK League Map & Stores",
+	rankings: "UK Championship Rankings",
+	admin: "Admin Dashboard",
+} as const;
+
 interface PageMetaOptions {
 	description?: string;
 	noindex?: boolean;

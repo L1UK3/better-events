@@ -28,7 +28,7 @@ import {
 	shiftMonth,
 } from "#/lib/month";
 import { optionalId } from "#/lib/search";
-import { pageMeta } from "#/lib/seo";
+import { PAGE_TITLES, pageMeta } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 import type { League, ScheduleEvent } from "#/types/domain";
 
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/_authed/admin")({
 	}),
 	loaderDeps: ({ search }) => ({ month: search.month ?? currentMonthKey() }),
 	loader: ({ deps }) => getAdminData({ data: deps }),
-	head: () => pageMeta("Admin Dashboard", { noindex: true }),
+	head: () => pageMeta(PAGE_TITLES.admin, { noindex: true }),
 	component: AdminPage,
 });
 

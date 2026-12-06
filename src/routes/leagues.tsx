@@ -9,7 +9,7 @@ import MapSheet from "#/features/map/components/MapSheet";
 import useIsMobileMap from "#/features/map/hooks/useIsMobileMap";
 import { createLeagueMap } from "#/lib/events";
 import { optionalId } from "#/lib/search";
-import { pageMeta } from "#/lib/seo";
+import { PAGE_TITLES, pageMeta } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 /**
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/leagues")({
 	}),
 	loader: () => getLeagues(),
 	head: () =>
-		pageMeta("UK League Map & Stores", {
+		pageMeta(PAGE_TITLES.leagues, {
 			path: "/leagues",
 			description:
 				"Find local TCG, VGC and GO leagues and stores across the UK.",
