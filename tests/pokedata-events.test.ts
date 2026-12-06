@@ -59,6 +59,16 @@ describe("toEventValues", () => {
 		assert.equal(toEventValues(base, 1).game, "TCG");
 	});
 
+	it("normalises retired event types to NON-PREMIER", () => {
+		const base = { guid: "g", name: "n", date: "d", league: "1" };
+		for (const type of ["nonpremier TCG", "STANDARD", "Casual"]) {
+			assert.equal(
+				toEventValues({ ...base, type }, 1).eventType,
+				"NON-PREMIER",
+			);
+		}
+	});
+
 	it("stores missing optional fields as null", () => {
 		const row = toEventValues(
 			{ guid: "g", name: "n", date: "d", league: "1", type: "League Cup" },

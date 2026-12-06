@@ -27,6 +27,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import { normalizeEventType } from "../src/lib/event-types.ts";
 import { parseSeason, type Row, replaceAllSql } from "./lib/d1-sql.ts";
 
 // Supabase rows are untyped JSON from PostgREST.
@@ -38,7 +39,7 @@ type Export = Record<(typeof SOURCE_TABLES)[number], SourceRow[]>;
 // weekly_events ids were plain sequence numbers, so they are not kept.
 const EVENT_GUID_COLUMN = "pokedataGuid";
 
-const DEFAULT_EVENT_TYPE = "STANDARD"; // EventFormModal default
+const DEFAULT_EVENT_TYPE = "NON-PREMIER"; // EventFormModal default
 const DEFAULT_GAME = "TCG"; // pokedata sync default
 const D1_MAX_STATEMENT_BYTES = 100_000;
 const PAGE_SIZE = 1000;
@@ -216,10 +217,8 @@ function convert(data: Export): {
 				name: e.name,
 				date: e.date,
 				startTime: e.startTime,
-				eventType: requiredText(
-					e.eventType,
-					DEFAULT_EVENT_TYPE,
-					`${context} eventType`,
+				eventType: normalizeEventType(
+					requiredText(e.eventType, DEFAULT_EVENT_TYPE, `${context} eventType`),
 				),
 				game: requiredText(e.game, DEFAULT_GAME, `${context} game`),
 				ticketLink: e.ticketLink,

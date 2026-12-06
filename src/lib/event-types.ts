@@ -38,9 +38,7 @@ const RETIRED_TYPES: ReadonlySet<string> = new Set(["STANDARD", "CASUAL"]);
  * incoming data before it is written; other values are returned unchanged.
  */
 export const normalizeEventType = (eventType: string): string =>
-	RETIRED_TYPES.has(eventType.trim().toUpperCase())
-		? "NON-PREMIER"
-		: eventType;
+	RETIRED_TYPES.has(eventType.trim().toUpperCase()) ? "NON-PREMIER" : eventType;
 
 export const rankOf = (eventType?: string | null) => {
 	if (!eventType) return UNKNOWN_TYPE_RANK;
