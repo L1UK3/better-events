@@ -17,11 +17,10 @@ interface EventFormModalProps {
 type Option = readonly [value: string, label: string];
 
 const LEAGUE_FORMATS: Option[] = [
-	["STANDARD", "Standard"],
+	["NON-PREMIER", "Non-Premier"],
 	["CHALLENGE", "League Challenge"],
 	["CUP", "League Cup"],
 	["PRE-RELEASE", "Pre-release"],
-	["CASUAL", "Casual"],
 ];
 
 const CHAMPIONSHIP_FORMATS: Option[] = [
@@ -47,7 +46,7 @@ const VARIANTS = {
 	league: {
 		formats: LEAGUE_FORMATS,
 		games: LEAGUE_GAMES,
-		defaultFormat: "STANDARD",
+		defaultFormat: "NON-PREMIER",
 		defaultGame: "TCG",
 		createTitle: "Schedule New Event",
 		editTitle: "Edit Event",
