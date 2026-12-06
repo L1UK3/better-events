@@ -119,7 +119,11 @@ async function logoForOrigin(
 		const favicon = `${origin}/favicon.ico`;
 		const res = await fetchFn(favicon);
 		const type = res.headers.get("content-type")?.toLowerCase() ?? "";
-		if (res.ok && type.startsWith("image/")) return favicon;
+		// Some hosts serve .ico files as a generic binary; a 200 HTML page here is
+		// a soft 404, so reject that.
+		const isImage =
+			type.startsWith("image/") || type.startsWith("application/octet-stream");
+		if (res.ok && isImage) return favicon;
 	} catch {
 		// Unreachable: try the next site.
 	}

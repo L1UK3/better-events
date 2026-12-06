@@ -121,6 +121,17 @@ describe("findLogo", () => {
 		);
 	});
 
+	it("accepts /favicon.ico served as a generic binary", async () => {
+		const fetchFn = fakeFetch({
+			"https://a.example.com": { body: "<html></html>" },
+			"https://a.example.com/favicon.ico": { type: "application/octet-stream" },
+		});
+		assert.equal(
+			await findLogo(["https://a.example.com/e/1"], fetchFn),
+			"https://a.example.com/favicon.ico",
+		);
+	});
+
 	it("does not accept an html page served at /favicon.ico", async () => {
 		const fetchFn = fakeFetch({
 			"https://a.example.com": { body: "<html></html>" },
