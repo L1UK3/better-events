@@ -28,18 +28,10 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parseSeason, type Row, replaceAllSql } from "./lib/d1-sql.ts";
+import { type SourceRow, toEventRow } from "./lib/event-rows.ts";
 
-// Supabase rows are untyped JSON from PostgREST.
-type SourceRow = Record<string, any>;
 type Export = Record<(typeof SOURCE_TABLES)[number], SourceRow[]>;
 
-// Supabase used the pokedata GUID as events.id. D1 assigns new integer ids and
-// keeps the GUID here so the pokedata sync can still spot events it has seen.
-// weekly_events ids were plain sequence numbers, so they are not kept.
-const EVENT_GUID_COLUMN = "pokedataGuid";
-
-const DEFAULT_EVENT_TYPE = "STANDARD"; // EventFormModal default
-const DEFAULT_GAME = "TCG"; // pokedata sync default
 const D1_MAX_STATEMENT_BYTES = 100_000;
 const PAGE_SIZE = 1000;
 
@@ -126,44 +118,6 @@ async function readExport(dir: string): Promise<Export> {
 
 // --------------------------------------------------------------- convert ---
 
-// Postgres text[] arrives from PostgREST as a JSON array; the plain-text
-// events.excludedDates column may hold JSON, a Postgres array literal, or a
-// comma-separated list.
-function toDateList(
-	value: string | any[] | null | undefined,
-	context: string,
-): string {
-	if (value === null || value === undefined || value === "") return "[]";
-	if (Array.isArray(value)) return JSON.stringify(value.map(String));
-	const text = String(value).trim();
-	if (text.startsWith("[")) {
-		try {
-			const parsed = JSON.parse(text);
-			if (Array.isArray(parsed)) return JSON.stringify(parsed.map(String));
-		} catch {}
-	}
-	const inner =
-		text.startsWith("{") && text.endsWith("}") ? text.slice(1, -1) : text;
-	const list = inner
-		.split(",")
-		.map((s) => s.trim().replace(/^"(.*)"$/, "$1"))
-		.filter(Boolean);
-	if (!text.startsWith("{")) {
-		warn(`${context}: excludedDates "${text}" read as a comma-separated list`);
-	}
-	return JSON.stringify(list);
-}
-
-function requiredText(
-	value: string,
-	fallback: string,
-	context: string,
-): string {
-	if (typeof value === "string" && value.trim() !== "") return value;
-	warn(`${context}: missing value, using "${fallback}"`);
-	return fallback;
-}
-
 function convert(data: Export): {
 	sql: string;
 	counts: Record<string, number>;
@@ -206,32 +160,11 @@ function convert(data: Export): {
 	];
 	for (const [table, sourceRows, isRecurring] of eventSources) {
 		for (const e of sourceRows) {
-			const context = `${table} ${e.id}`;
 			if (!leagueIds.has(e.leagueId)) {
-				warn(`${context}: skipped, league ${e.leagueId} does not exist`);
+				warn(`${table} ${e.id}: skipped, league ${e.leagueId} does not exist`);
 				continue;
 			}
-			const row: Row = {
-				leagueId: e.leagueId,
-				name: e.name,
-				date: e.date,
-				startTime: e.startTime,
-				eventType: requiredText(
-					e.eventType,
-					DEFAULT_EVENT_TYPE,
-					`${context} eventType`,
-				),
-				game: requiredText(e.game, DEFAULT_GAME, `${context} game`),
-				ticketLink: e.ticketLink,
-				description: e.description,
-				prizes: e.prizes,
-				entryFee: e.entryFee,
-				isRecurring,
-				excludedDates: toDateList(e.excludedDates, context),
-			};
-			if (EVENT_GUID_COLUMN && table === "events") {
-				row[EVENT_GUID_COLUMN] = String(e.id);
-			}
+			const row = toEventRow(table, e, isRecurring, warn);
 			rows.events.push(row);
 		}
 	}
