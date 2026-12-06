@@ -15,7 +15,9 @@
 //   npx tsx app/scripts/supabase-to-d1.ts --championship-series-only
 //
 // Options:
-//   --out <dir>   where the raw JSON and the SQL file go (default .supabase-export)
+//   --out <dir>   where the raw JSON and the SQL file go (default .supabase-export;
+//                 with --championship-series-only the raw JSON goes in its
+//                 championship-series/ subfolder, since it is not a full export)
 //   --from <dir>  skip the export and read <table>.json files from <dir>
 //   --season <n>  season for welsh_players rows that have none (default: the
 //                 current season, as in src/features/rankings/season.ts)
@@ -250,9 +252,13 @@ await mkdir(args.out, { recursive: true });
 
 if (args["championship-series-only"]) {
 	const tables = CHAMPIONSHIP_SERIES_TABLES;
+	// The filtered events.json is not a full export, so keep it apart from the
+	// raw JSON a later full run with --from would read.
+	const rawDir = join(dir, "championship-series");
+	if (!args.from) await mkdir(rawDir, { recursive: true });
 	const data = args.from
 		? await readExport(args.from, tables)
-		: await exportFromSupabase(dir, tables);
+		: await exportFromSupabase(rawDir, tables);
 	const { sql, counts } = convertChampionshipSeries(
 		{ leagues: data.leagues, events: data.events },
 		warn,
@@ -260,7 +266,7 @@ if (args["championship-series-only"]) {
 	const outFile = join(args.out, "import-championship-series.sql");
 	await writeFile(outFile, sql);
 	console.log(
-		`\nwrote ${outFile}\n  championship series events ${counts.events} / ${data.events.length} events read`,
+		`\nwrote ${outFile}\n  insert statements ${counts.events} (of ${data.events.length} events read)`,
 	);
 } else {
 	const data = (
