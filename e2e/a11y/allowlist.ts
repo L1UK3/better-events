@@ -31,7 +31,49 @@ export type RouteEvaluation = {
 	stale: AllowlistEntry[];
 };
 
-export const allowlist: AllowlistEntry[] = [];
+export const allowlist: AllowlistEntry[] = [
+	{
+		route: "/",
+		rule: "color-contrast",
+		reason:
+			"Text and button colours below 4.5:1 in the dark theme (badge text, primary button, swipe hint).",
+		issue: 385,
+	},
+	{
+		route: "/schedule",
+		rule: "color-contrast",
+		reason:
+			"Text and button colours below 4.5:1 in the dark theme (badge text, primary button, swipe hint).",
+		issue: 385,
+	},
+	{
+		route: "/events",
+		rule: "color-contrast",
+		reason:
+			"Text and button colours below 4.5:1 in the dark theme (badge text, primary button, swipe hint).",
+		issue: 385,
+	},
+	{
+		route: "/rankings",
+		rule: "color-contrast",
+		reason:
+			"Text and button colours below 4.5:1 in the dark theme (badge text, primary button, swipe hint).",
+		issue: 385,
+	},
+	{
+		route: "/leagues",
+		rule: "color-contrast",
+		reason: "Dark and light theme: muted league card text below 4.5:1.",
+		issue: 385,
+	},
+	{
+		route: "/leagues",
+		rule: "nested-interactive",
+		reason:
+			"League cards are clickable containers that hold their own links and buttons.",
+		issue: 382,
+	},
+];
 
 /**
  * Split the violations found on one route into those that fail the build
