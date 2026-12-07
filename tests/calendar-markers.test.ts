@@ -33,7 +33,7 @@ describe("Calendar date markers (TCG sets & VGC regulations)", () => {
 			name: "Local League",
 			date: "2026-11-06",
 			leagueId: 2,
-			eventType: "STANDARD",
+			eventType: "NON-PREMIER",
 			game: "TCG",
 		};
 

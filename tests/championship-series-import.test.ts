@@ -121,7 +121,7 @@ describe("convertChampionshipSeries", () => {
 		const { sql } = convertChampionshipSeries({ leagues, events }, (m) =>
 			warnings.push(m),
 		);
-		assert.match(sql, /'STANDARD'/);
+		assert.match(sql, /'NON-PREMIER'/);
 		assert.equal(warnings.length, 1);
 		assert.match(warnings[0], /events guid-c eventType/);
 	});

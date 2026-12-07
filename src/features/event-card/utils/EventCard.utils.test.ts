@@ -9,7 +9,7 @@ function makeEvent(overrides: Partial<ScheduleEvent> = {}): ScheduleEvent {
 		name: "Test Event",
 		date: "2026-11-22",
 		leagueId: 1,
-		eventType: "STANDARD",
+		eventType: "NON-PREMIER",
 		game: "TCG",
 		...overrides,
 	};
@@ -48,7 +48,7 @@ describe("getStoreColor", () => {
 	});
 
 	it("falls back to deterministic HSL color when league has no brandColor", () => {
-		const event = makeEvent({ eventType: "CASUAL", leagueId: 2 });
+		const event = makeEvent({ eventType: "NON-PREMIER", leagueId: 2 });
 		assert.equal(
 			getStoreColor(event, null),
 			`hsl(${(2 * 137) % 360}, 65%, 55%)`,
@@ -73,7 +73,7 @@ describe("describeEventCard", () => {
 	});
 
 	it("treats every Championship Series event as official", () => {
-		const view = describeEventCard(makeEvent({ eventType: "CASUAL" }), {
+		const view = describeEventCard(makeEvent({ eventType: "NON-PREMIER" }), {
 			1: makeLeague({ isChampionshipSeries: true }),
 		});
 		assert.equal(view.isChampionship, true);

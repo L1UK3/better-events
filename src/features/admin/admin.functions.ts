@@ -12,6 +12,7 @@ import {
 } from "#/db/queries.server";
 import { withNulls } from "#/db/utils";
 import { authMiddleware } from "#/features/auth/auth.middleware";
+import { normalizeEventType } from "#/lib/event-types";
 import { isMonthKey, isValidCalendarDate } from "#/lib/month";
 import type { League, ScheduleEvent } from "#/types/domain";
 
@@ -129,7 +130,7 @@ export const handleEventSubmit = createServerFn({ method: "POST" })
 			leagueId: data.leagueId,
 			name: data.name,
 			date: data.date,
-			eventType: data.eventType,
+			eventType: normalizeEventType(data.eventType),
 			game: data.game,
 			...withNulls(data, [
 				"startTime",
