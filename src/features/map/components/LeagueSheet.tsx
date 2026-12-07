@@ -86,7 +86,7 @@ const LeagueSheet: React.FC<LeagueSheetProps> = ({
 				<Link
 					to="/"
 					className={cn(
-						"mt-3 inline-block text-xs font-bold text-primary no-underline",
+						"mt-3 inline-flex min-h-6 items-center text-xs font-bold text-primary no-underline",
 						"hover:underline",
 					)}
 				>
