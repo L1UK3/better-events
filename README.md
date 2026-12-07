@@ -42,6 +42,7 @@ npm run dev                     # http://localhost:3000
 | `npm run preview`           | Serves the production build locally                                                                      |
 | `npm run check`             | Biome lint and format check                                                                              |
 | `npm run typecheck`         | TypeScript type-check                                                                                    |
+| `npm run a11y`              | Builds the app and runs axe accessibility checks on every public page (see below)                        |
 | `npm run deploy`            | Builds and deploys to Cloudflare                                                                         |
 | `npm run db:generate`       | Generates a SQL migration from `src/db/schema.ts`                                                        |
 | `npm run db:migrate:local`  | Applies migrations to the local D1 database                                                              |
@@ -51,6 +52,14 @@ npm run dev                     # http://localhost:3000
 | `npm run db:logos:local`    | Fills missing league logos in local D1 from registration-site favicons                                   |
 | `npm run db:studio`         | Opens Drizzle Studio on the local database                                                               |
 | `npm run cf-typegen`        | Regenerates `worker-configuration.d.ts`                                                                  |
+
+## Accessibility checks
+
+`npm run a11y` builds the app, serves it with `vite preview` on a local D1 and scans `/`, `/schedule`, `/events`, `/leagues` and `/rankings` with axe-core (WCAG 2.0, 2.1 and 2.2 A and AA) in the dark and light themes. It needs a Chromium: run `npx playwright install chromium` once, or set `A11Y_CHROMIUM_PATH`.
+
+It needs no real secrets: it creates a git-ignored `.dev.vars` with dummy Clerk keys if you have none, and never overwrites an existing one. CI runs it on every pull request.
+
+The check fails on any violation that is not in `e2e/a11y/allowlist.ts`. Each entry there names a route and an axe rule, a reason and the issue that will fix it. Delete the entry when the fix lands; the check warns about entries that no longer match anything.
 
 ## Project layout
 

@@ -5,10 +5,11 @@ import { useSettings } from "#/context/SettingsContext";
 import { cn } from "#/lib/utils";
 import {
 	ADMIN_NAV_ITEM,
-	CLERK_SIGN_IN_APPEARANCE,
+	getClerkSignInAppearance,
 	getSectionTitle,
 	isNavItemActive,
 	NAV_ITEMS,
+	NAV_LABELS,
 } from "./nav";
 import TabToggle from "./TabToggle";
 
@@ -61,7 +62,7 @@ export function Header() {
 				</div>
 
 				<div className="hidden sm:block">
-					<TabToggle tabs={TABS} activeTab={path} />
+					<TabToggle label={NAV_LABELS.header} tabs={TABS} activeTab={path} />
 				</div>
 
 				<div className="flex gap-2.5 items-center justify-end flex-none sm:flex-1">
@@ -82,7 +83,10 @@ export function Header() {
 						</>
 					)}
 					{isLoaded && !isSignedIn && (
-						<SignInButton mode="modal" appearance={CLERK_SIGN_IN_APPEARANCE}>
+						<SignInButton
+							mode="modal"
+							appearance={getClerkSignInAppearance(darkMode)}
+						>
 							<button
 								type="button"
 								className={cn("hidden sm:inline-flex", ACTION_BUTTON_CLASS)}

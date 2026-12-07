@@ -73,6 +73,18 @@ const VARIANTS = {
 	},
 };
 
+const RULES = {
+	name: { label: "Event Title", required: true },
+	date: { label: "Date", required: true },
+	ticketLink: { label: "Registration Link", url: true },
+};
+
+const FIELD_IDS = {
+	name: "eventName",
+	date: "eventDate",
+	ticketLink: "eventTicketLink",
+};
+
 function OptionList({ options }: { options: Option[] }) {
 	return options.map(([value, label]) => (
 		<option key={value} value={value}>
@@ -89,7 +101,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 	isChampionshipLeague = false,
 }) => {
 	const variant = VARIANTS[isChampionshipLeague ? "championship" : "league"];
-	const { draft, set, bind } = useFormDraft(() => ({
+	const { draft, set, bind, errors, validate } = useFormDraft(() => ({
 		name: initialData?.name ?? "",
 		date: initialData?.date ? initialData.date.slice(0, 10) : "",
 		startTime: initialData?.startTime ?? "",
@@ -102,11 +114,13 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 		isRecurring: initialData?.isRecurring ?? false,
 	}));
 
-	const handleSubmit = () =>
-		onSubmit({
+	const handleSubmit = () => {
+		if (!validate(RULES, FIELD_IDS)) return;
+		return onSubmit({
 			...draft,
 			leagueId: initialData ? initialData.leagueId : leagueId,
 		});
+	};
 
 	return (
 		<FormDialog
@@ -117,7 +131,13 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 			onClose={onClose}
 			onSubmit={handleSubmit}
 		>
-			<Field id="eventName" wide required label="Event Title">
+			<Field
+				id="eventName"
+				wide
+				required
+				label="Event Title"
+				error={errors.name}
+			>
 				<TextInput
 					type="text"
 					id="eventName"
@@ -127,7 +147,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 				/>
 			</Field>
 
-			<Field id="eventDate" required label="Date">
+			<Field id="eventDate" required label="Date" error={errors.date}>
 				<TextInput type="date" id="eventDate" {...bind("date")} required />
 			</Field>
 
@@ -136,13 +156,13 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 			</Field>
 
 			<Field id="eventType" required label="Format">
-				<Select id="eventType" {...bind("eventType")}>
+				<Select id="eventType" required {...bind("eventType")}>
 					<OptionList options={variant.formats} />
 				</Select>
 			</Field>
 
 			<Field id="eventGame" required label="Game">
-				<Select id="eventGame" {...bind("game")}>
+				<Select id="eventGame" required {...bind("game")}>
 					<OptionList options={variant.games} />
 				</Select>
 			</Field>
@@ -156,7 +176,11 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 				/>
 			</Field>
 
-			<Field id="eventTicketLink" label="Registration Link">
+			<Field
+				id="eventTicketLink"
+				label="Registration Link"
+				error={errors.ticketLink}
+			>
 				<TextInput
 					type="url"
 					id="eventTicketLink"

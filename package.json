@@ -40,10 +40,12 @@
 		"db:studio": "drizzle-kit studio",
 		"db:seed:local": "tsx scripts/seed-d1.ts --local",
 		"db:logos:local": "tsx scripts/fill-league-logos.ts --local",
-		"cf-typegen": "wrangler types"
+		"cf-typegen": "wrangler types",
+		"a11y": "tsx e2e/a11y/run.ts"
 	},
 	"dependencies": {
 		"@clerk/tanstack-react-start": "1.7.23",
+		"@clerk/themes": "^2.4.57",
 		"@tailwindcss/vite": "^4.1.18",
 		"@tanstack/react-router": "1.170.46",
 		"@tanstack/react-start": "1.170.0",
@@ -56,6 +58,7 @@
 		"three": "^0.187.0"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "^2.6.9",
 		"@cloudflare/vite-plugin": "^1.72.0",
 		"@tanstack/devtools-vite": "^0.8.7",
@@ -66,7 +69,9 @@
 		"@types/react-dom": "^19.2.0",
 		"@types/three": "^0.187.0",
 		"@vitejs/plugin-react": "^6.3.0",
+		"axe-core": "^4.14.1",
 		"drizzle-kit": "^1.0.0-rc.6",
+		"playwright": "^1.65.2",
 		"tsx": "^4.23.15",
 		"typescript": "^7.0.2",
 		"vite": "^8.3.8",

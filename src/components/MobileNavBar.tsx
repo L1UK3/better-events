@@ -1,11 +1,13 @@
 import { SignInButton, useAuth } from "@clerk/tanstack-react-start";
 import { Link, useLocation } from "@tanstack/react-router";
+import { useSettings } from "#/context/SettingsContext";
 import { cn } from "#/lib/utils";
 import {
 	ADMIN_NAV_ITEM,
-	CLERK_SIGN_IN_APPEARANCE,
+	getClerkSignInAppearance,
 	isNavItemActive,
 	NAV_ITEMS,
+	NAV_LABELS,
 	type NavItem,
 } from "./nav";
 
@@ -34,10 +36,12 @@ export function MobileNavBar() {
 	const location = useLocation();
 	const path = location.pathname;
 	const { isLoaded, isSignedIn } = useAuth();
+	const { darkMode } = useSettings();
 	const AdminIcon = ADMIN_NAV_ITEM.icon;
 
 	return (
 		<nav
+			aria-label={NAV_LABELS.mobile}
 			className={cn(
 				"fixed bottom-0 left-0 right-0 z-100 bg-bg-card/95 backdrop-blur-md",
 				"border-t border-border-color py-2 px-4 flex justify-around",
@@ -53,7 +57,10 @@ export function MobileNavBar() {
 			)}
 
 			{isLoaded && !isSignedIn && (
-				<SignInButton mode="modal" appearance={CLERK_SIGN_IN_APPEARANCE}>
+				<SignInButton
+					mode="modal"
+					appearance={getClerkSignInAppearance(darkMode)}
+				>
 					<button
 						type="button"
 						className={cn(

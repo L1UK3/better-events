@@ -1,3 +1,4 @@
+import { dark } from "@clerk/themes";
 import { Calendar, MapPin, ShieldAlert, Trophy } from "lucide-react";
 
 /**
@@ -9,6 +10,16 @@ export const NAV_ITEMS = [
 	{ to: "/leagues", label: "Leagues", icon: MapPin },
 	{ to: "/rankings", label: "Rankings", icon: Trophy },
 ] as const;
+
+/**
+ * Accessible names of the navigation landmarks. The Header and the
+ * MobileNavBar are both main navigation, so each needs its own name for
+ * screen-reader users to tell them apart.
+ */
+export const NAV_LABELS = {
+	header: "Main",
+	mobile: "Mobile",
+} as const;
 
 /** The admin section, shown only to signed-in organisers. */
 export const ADMIN_NAV_ITEM = {
@@ -38,9 +49,15 @@ export function getSectionTitle(path: string): string {
 	return item?.label ?? NAV_ITEMS[0].label;
 }
 
-/** Clerk sign-in modal appearance: hides the "sign up" footer link. */
-export const CLERK_SIGN_IN_APPEARANCE = {
-	elements: {
-		footerAction: { display: "none" as const },
-	},
-};
+/**
+ * Clerk sign-in modal appearance: follows the site theme and hides the
+ * "sign up" footer link.
+ */
+export function getClerkSignInAppearance(darkMode: boolean) {
+	return {
+		baseTheme: darkMode ? dark : undefined,
+		elements: {
+			footerAction: { display: "none" as const },
+		},
+	};
+}
