@@ -70,7 +70,7 @@ function RankingsPage() {
 								})
 							}
 							className={cn(
-								"rounded-md border border-border-color bg-bg-card px-3 py-2",
+								"rounded-md border border-control-border bg-bg-card px-3 py-2",
 								"text-sm font-bold text-text-main shadow-xs outline-none",
 								"transition-[border-color,box-shadow] duration-150",
 								"focus:border-secondary focus:ring-2 focus:ring-secondary/20",

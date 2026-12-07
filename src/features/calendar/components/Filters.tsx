@@ -50,7 +50,7 @@ function FilterSelect({
 			<select
 				id={id}
 				className={cn(
-					"py-1.5 px-2.5 rounded-md border border-border-color text-xs",
+					"py-1.5 px-2.5 rounded-md border border-control-border text-xs",
 					"sm:text-sm bg-bg-card text-text-main",
 					"transition-[background-color,border-color] duration-150 ease-out",
 					"focus:outline-none focus:border-secondary focus:ring-3",

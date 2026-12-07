@@ -22,6 +22,8 @@
 
 	/* Borders */
 	--color-border-color: oklch(0.88 0.012 75);
+	/* Borders that identify form controls need 3:1 (WCAG 1.4.11). */
+	--color-control-border: oklch(0.62 0.012 75);
 
 	/* Shadows */
 	--shadow-main:
@@ -124,6 +126,7 @@ html.dark {
 	--color-text-darker: oklch(0.95 0.005 240);
 
 	--color-border-color: oklch(0.34 0.005 240);
+	--color-control-border: oklch(0.52 0.005 240);
 	--color-primary: oklch(0.62 0.2 25);
 	--color-primary-hover: oklch(0.46 0.18 25);
 	--color-primary-solid: oklch(0.52 0.2 25);
