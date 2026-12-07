@@ -111,17 +111,17 @@
 
 /* Dark theme overrides */
 html.dark {
-	--color-bg-main: oklch(0.18 0.01 240);
-	--color-bg-card: oklch(0.24 0.01 240);
-	--color-bg-card-hover: oklch(0.28 0.01 240);
-	--color-bg-cell-empty: rgba(255, 255, 255, 0.02);
-	--color-bg-day-header: rgba(39, 39, 42, 0.9);
+	--color-bg-main: oklch(0 0 0);
+	--color-bg-card: oklch(0.17 0.005 240);
+	--color-bg-card-hover: oklch(0.22 0.005 240);
+	--color-bg-cell-empty: rgba(255, 255, 255, 0.04);
+	--color-bg-day-header: rgba(18, 18, 20, 0.9);
 
 	--color-text-main: oklch(0.88 0.005 240);
 	--color-text-muted: oklch(0.65 0.005 240);
 	--color-text-darker: oklch(0.95 0.005 240);
 
-	--color-border-color: oklch(0.3 0.01 240);
+	--color-border-color: oklch(0.34 0.005 240);
 	--color-primary: oklch(0.62 0.2 25);
 	--color-primary-hover: oklch(0.55 0.2 25);
 	--color-secondary: oklch(0.55 0.15 250);
