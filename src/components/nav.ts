@@ -38,8 +38,21 @@ export function getSectionTitle(path: string): string {
 	return item?.label ?? NAV_ITEMS[0].label;
 }
 
-/** Clerk sign-in modal appearance: hides the "sign up" footer link. */
+/**
+ * Clerk sign-in modal appearance. Variables reference the site's CSS tokens,
+ * which `html.dark` overrides, so the modal follows the active theme live.
+ * Also hides the "sign up" footer link.
+ */
 export const CLERK_SIGN_IN_APPEARANCE = {
+	variables: {
+		colorPrimary: "var(--color-primary)",
+		colorBackground: "var(--color-bg-card)",
+		colorText: "var(--color-text-main)",
+		colorTextSecondary: "var(--color-text-muted)",
+		colorInputBackground: "var(--color-bg-main)",
+		colorInputText: "var(--color-text-main)",
+		fontFamily: "var(--font-sans)",
+	},
 	elements: {
 		footerAction: { display: "none" as const },
 	},
