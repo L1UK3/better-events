@@ -5,7 +5,7 @@ These files are the light and dark style templates for the leagues map. You add 
 ## What the templates look like
 
 - **[light.json](light.json)**: Warm paper land, soft blue water, and white roads. It matches the site's light theme.
-- **[dark.json](dark.json)**: Slate land, deep navy water, and muted grey roads. It matches the site's dark theme.
+- **[dark.json](dark.json)**: Near-black land, deep navy water, and muted grey roads. It matches the site's dark theme.
 
 Both templates hide businesses, other points of interest, and land parcels, so league markers stand out. They keep town names, parks, and railway stations to help players find each venue. The colours come from the design tokens in `src/styles.css`.
 

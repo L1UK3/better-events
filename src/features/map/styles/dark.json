@@ -4,32 +4,32 @@
 		{
 			"id": "infrastructure",
 			"geometry": {
-				"fillColor": "#1a1f22",
-				"strokeColor": "#1a1f22"
+				"fillColor": "#0a0c0d",
+				"strokeColor": "#0a0c0d"
 			},
 			"label": {
 				"textFillColor": "#838789",
-				"textStrokeColor": "#151a1e"
+				"textStrokeColor": "#050708"
 			}
 		},
 		{
 			"id": "infrastructure.railwayTrack",
 			"geometry": {
-				"fillColor": "#292f32",
-				"strokeColor": "#292f32"
+				"fillColor": "#171b1d",
+				"strokeColor": "#171b1d"
 			}
 		},
 		{
 			"id": "infrastructure.roadNetwork",
 			"geometry": {
-				"fillColor": "#272c30",
-				"strokeColor": "#12171a"
+				"fillColor": "#14181a",
+				"strokeColor": "#030405"
 			}
 		},
 		{
 			"id": "infrastructure.roadNetwork.road.arterial",
 			"geometry": {
-				"fillColor": "#2c3135"
+				"fillColor": "#181c1f"
 			},
 			"label": {
 				"textFillColor": "#717578"
@@ -38,8 +38,8 @@
 		{
 			"id": "infrastructure.roadNetwork.road.highway",
 			"geometry": {
-				"fillColor": "#33393e",
-				"strokeColor": "#12171a"
+				"fillColor": "#1e2327",
+				"strokeColor": "#030405"
 			},
 			"label": {
 				"textFillColor": "#82878b"
@@ -67,38 +67,38 @@
 		{
 			"id": "natural",
 			"geometry": {
-				"fillColor": "#151a1e"
+				"fillColor": "#050708"
 			},
 			"label": {
 				"textFillColor": "#838789",
-				"textStrokeColor": "#151a1e"
+				"textStrokeColor": "#050708"
 			}
 		},
 		{
 			"id": "natural.water",
 			"geometry": {
-				"fillColor": "#01111f"
+				"fillColor": "#000912"
 			},
 			"label": {
 				"textFillColor": "#4d6070",
-				"textStrokeColor": "#01111f"
+				"textStrokeColor": "#000912"
 			}
 		},
 		{
 			"id": "pointOfInterest",
 			"geometry": {
-				"fillColor": "#181c20"
+				"fillColor": "#0a0c0d"
 			},
 			"label": {
 				"visible": false,
 				"textFillColor": "#838789",
-				"textStrokeColor": "#151a1e"
+				"textStrokeColor": "#050708"
 			}
 		},
 		{
 			"id": "pointOfInterest.recreation.park",
 			"geometry": {
-				"fillColor": "#15231b"
+				"fillColor": "#08140d"
 			},
 			"label": {
 				"textFillColor": "#5e796a"
@@ -113,11 +113,11 @@
 		{
 			"id": "political",
 			"geometry": {
-				"fillColor": "#151a1e"
+				"fillColor": "#050708"
 			},
 			"label": {
 				"textFillColor": "#838789",
-				"textStrokeColor": "#151a1e"
+				"textStrokeColor": "#050708"
 			}
 		},
 		{
