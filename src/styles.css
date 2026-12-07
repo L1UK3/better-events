@@ -135,6 +135,16 @@ html.dark {
 		scrollbar-gutter: stable both-edges;
 	}
 
+	/*
+	 * The both-edges gutter already reserves the scrollbar width, so Clerk's
+	 * modal scroll lock must not add its own padding-right on top of it.
+	 * !important is needed to beat the inline style Clerk sets on <body>.
+	 */
+	body {
+		/* biome-ignore lint/complexity/noImportantStyles: must override Clerk's inline body padding */
+		padding-right: 0 !important;
+	}
+
 	* {
 		scrollbar-width: thin;
 		scrollbar-color: color-mix(

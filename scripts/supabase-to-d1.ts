@@ -11,11 +11,21 @@
 //   # Re-convert an earlier export without contacting Supabase:
 //   npx tsx app/scripts/supabase-to-d1.ts --from .supabase-export
 //
+//   # Import only the Championship Series events, keeping everything in D1:
+//   npx tsx app/scripts/supabase-to-d1.ts --championship-series-only
+//
 // Options:
-//   --out <dir>   where the raw JSON and import.sql go (default .supabase-export)
+//   --out <dir>   where the raw JSON and the SQL file go (default .supabase-export;
+//                 with --championship-series-only the raw JSON goes in its
+//                 championship-series/ subfolder, since it is not a full export)
 //   --from <dir>  skip the export and read <table>.json files from <dir>
 //   --season <n>  season for welsh_players rows that have none (default: the
 //                 current season, as in src/features/rankings/season.ts)
+//   --championship-series-only
+//                 export just the leagues and the events of the league flagged
+//                 isChampionshipSeries, and write import-championship-series.sql
+//                 instead of import.sql (--from then needs only leagues.json and
+//                 events.json; --season is unused)
 //
 // Then apply it:
 //   wrangler d1 execute playsouthwales --local  -c app/wrangler.jsonc --file=.supabase-export/import.sql
@@ -23,26 +33,25 @@
 //
 // import.sql starts by deleting every row in the three D1 tables (leagues,
 // events, players), so it is a full replace and is safe to run again.
+//
+// import-championship-series.sql has no DELETE statements. It inserts each
+// event under the D1 league flagged isChampionshipSeries (looked up, not an
+// assumed id) and skips events whose pokedataGuid is already in D1, so it is
+// also safe to run again. The D1 league must already exist.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { normalizeEventType } from "../src/lib/event-types.ts";
+import { convertChampionshipSeries } from "./lib/championship-series.ts";
 import { parseSeason, type Row, replaceAllSql } from "./lib/d1-sql.ts";
+import { type SourceRow, toEventRow } from "./lib/event-rows.ts";
 
-// Supabase rows are untyped JSON from PostgREST.
-type SourceRow = Record<string, any>;
 type Export = Record<(typeof SOURCE_TABLES)[number], SourceRow[]>;
 
-// Supabase used the pokedata GUID as events.id. D1 assigns new integer ids and
-// keeps the GUID here so the pokedata sync can still spot events it has seen.
-// weekly_events ids were plain sequence numbers, so they are not kept.
-const EVENT_GUID_COLUMN = "pokedataGuid";
-
-const DEFAULT_EVENT_TYPE = "NON-PREMIER"; // EventFormModal default
-const DEFAULT_GAME = "TCG"; // pokedata sync default
 const D1_MAX_STATEMENT_BYTES = 100_000;
 const PAGE_SIZE = 1000;
+
+const CHAMPIONSHIP_SERIES_TABLES = ["leagues", "events"] as const;
 
 const SOURCE_TABLES = [
 	"leagues",
@@ -56,6 +65,7 @@ const { values: args } = parseArgs({
 		out: { type: "string", default: ".supabase-export" },
 		from: { type: "string" },
 		season: { type: "string" },
+		"championship-series-only": { type: "boolean", default: false },
 	},
 });
 
@@ -78,10 +88,11 @@ async function fetchTable(
 	baseUrl: string,
 	key: string,
 	table: string,
+	filter = "",
 ): Promise<SourceRow[]> {
 	const rows: SourceRow[] = [];
 	for (let offset = 0; ; offset += PAGE_SIZE) {
-		const url = `${baseUrl}/rest/v1/${table}?select=*&order=id.asc&offset=${offset}&limit=${PAGE_SIZE}`;
+		const url = `${baseUrl}/rest/v1/${table}?select=*&order=id.asc${filter}&offset=${offset}&limit=${PAGE_SIZE}`;
 		const res = await fetch(url, {
 			headers: authHeaders(key),
 		});
@@ -94,7 +105,10 @@ async function fetchTable(
 	}
 }
 
-async function exportFromSupabase(outDir: string): Promise<Export> {
+async function exportFromSupabase(
+	outDir: string,
+	tables: readonly string[],
+): Promise<Record<string, SourceRow[]>> {
 	const baseUrl = process.env.SUPABASE_URL?.replace(/\/+$/, "");
 	const key =
 		process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -103,9 +117,16 @@ async function exportFromSupabase(outDir: string): Promise<Export> {
 			"Set SUPABASE_URL and SUPABASE_SECRET_KEY, or pass --from <dir>.",
 		);
 	}
-	const data = {} as Export;
-	for (const table of SOURCE_TABLES) {
-		data[table] = await fetchTable(baseUrl, key, table);
+	const data: Record<string, SourceRow[]> = {};
+	for (const table of tables) {
+		data[table] = await fetchTable(
+			baseUrl,
+			key,
+			table,
+			args["championship-series-only"] && table === "events"
+				? championshipSeriesFilter(data.leagues)
+				: "",
+		);
 		await writeFile(
 			join(outDir, `${table}.json`),
 			`${JSON.stringify(data[table], null, 2)}\n`,
@@ -115,9 +136,20 @@ async function exportFromSupabase(outDir: string): Promise<Export> {
 	return data;
 }
 
-async function readExport(dir: string): Promise<Export> {
-	const data = {} as Export;
-	for (const table of SOURCE_TABLES) {
+// Fetch just the Championship Series events. With no such league nothing can
+// match, so ask for an id that cannot exist; convertChampionshipSeries then
+// reports the missing league.
+function championshipSeriesFilter(leagues: SourceRow[]): string {
+	const ids = leagues.filter((l) => l.isChampionshipSeries).map((l) => l.id);
+	return `&leagueId=in.(${ids.length > 0 ? ids.join(",") : "-1"})`;
+}
+
+async function readExport(
+	dir: string,
+	tables: readonly string[],
+): Promise<Record<string, SourceRow[]>> {
+	const data: Record<string, SourceRow[]> = {};
+	for (const table of tables) {
 		data[table] = JSON.parse(
 			await readFile(join(dir, `${table}.json`), "utf8"),
 		);
@@ -126,44 +158,6 @@ async function readExport(dir: string): Promise<Export> {
 }
 
 // --------------------------------------------------------------- convert ---
-
-// Postgres text[] arrives from PostgREST as a JSON array; the plain-text
-// events.excludedDates column may hold JSON, a Postgres array literal, or a
-// comma-separated list.
-function toDateList(
-	value: string | any[] | null | undefined,
-	context: string,
-): string {
-	if (value === null || value === undefined || value === "") return "[]";
-	if (Array.isArray(value)) return JSON.stringify(value.map(String));
-	const text = String(value).trim();
-	if (text.startsWith("[")) {
-		try {
-			const parsed = JSON.parse(text);
-			if (Array.isArray(parsed)) return JSON.stringify(parsed.map(String));
-		} catch {}
-	}
-	const inner =
-		text.startsWith("{") && text.endsWith("}") ? text.slice(1, -1) : text;
-	const list = inner
-		.split(",")
-		.map((s) => s.trim().replace(/^"(.*)"$/, "$1"))
-		.filter(Boolean);
-	if (!text.startsWith("{")) {
-		warn(`${context}: excludedDates "${text}" read as a comma-separated list`);
-	}
-	return JSON.stringify(list);
-}
-
-function requiredText(
-	value: string,
-	fallback: string,
-	context: string,
-): string {
-	if (typeof value === "string" && value.trim() !== "") return value;
-	warn(`${context}: missing value, using "${fallback}"`);
-	return fallback;
-}
 
 function convert(data: Export): {
 	sql: string;
@@ -207,30 +201,11 @@ function convert(data: Export): {
 	];
 	for (const [table, sourceRows, isRecurring] of eventSources) {
 		for (const e of sourceRows) {
-			const context = `${table} ${e.id}`;
 			if (!leagueIds.has(e.leagueId)) {
-				warn(`${context}: skipped, league ${e.leagueId} does not exist`);
+				warn(`${table} ${e.id}: skipped, league ${e.leagueId} does not exist`);
 				continue;
 			}
-			const row: Row = {
-				leagueId: e.leagueId,
-				name: e.name,
-				date: e.date,
-				startTime: e.startTime,
-				eventType: normalizeEventType(
-					requiredText(e.eventType, DEFAULT_EVENT_TYPE, `${context} eventType`),
-				),
-				game: requiredText(e.game, DEFAULT_GAME, `${context} game`),
-				ticketLink: e.ticketLink,
-				description: e.description,
-				prizes: e.prizes,
-				entryFee: e.entryFee,
-				isRecurring,
-				excludedDates: toDateList(e.excludedDates, context),
-			};
-			if (EVENT_GUID_COLUMN && table === "events") {
-				row[EVENT_GUID_COLUMN] = String(e.id);
-			}
+			const row = toEventRow(table, e, isRecurring, warn);
 			rows.events.push(row);
 		}
 	}
@@ -274,23 +249,46 @@ function convert(data: Export): {
 
 const dir = args.from ?? args.out;
 await mkdir(args.out, { recursive: true });
-const data = args.from
-	? await readExport(args.from)
-	: await exportFromSupabase(dir);
-const { sql, counts } = convert(data);
-const outFile = join(args.out, "import.sql");
-await writeFile(outFile, sql);
 
-const source: Record<string, number> = {
-	leagues: data.leagues.length,
-	events: data.events.length + data.weekly_events.length,
-	players: data.welsh_players.length,
-};
-console.log(
-	`\nwrote ${outFile}\n  table         rows written / rows in Supabase`,
-);
-for (const [table, n] of Object.entries(counts)) {
-	console.log(`  ${table.padEnd(13)} ${n} / ${source[table]}`);
+if (args["championship-series-only"]) {
+	const tables = CHAMPIONSHIP_SERIES_TABLES;
+	// The filtered events.json is not a full export, so keep it apart from the
+	// raw JSON a later full run with --from would read.
+	const rawDir = join(dir, "championship-series");
+	if (!args.from) await mkdir(rawDir, { recursive: true });
+	const data = args.from
+		? await readExport(args.from, tables)
+		: await exportFromSupabase(rawDir, tables);
+	const { sql, counts } = convertChampionshipSeries(
+		{ leagues: data.leagues, events: data.events },
+		warn,
+	);
+	const outFile = join(args.out, "import-championship-series.sql");
+	await writeFile(outFile, sql);
+	console.log(
+		`\nwrote ${outFile}\n  insert statements ${counts.events} (of ${data.events.length} events read)`,
+	);
+} else {
+	const data = (
+		args.from
+			? await readExport(args.from, SOURCE_TABLES)
+			: await exportFromSupabase(dir, SOURCE_TABLES)
+	) as Export;
+	const { sql, counts } = convert(data);
+	const outFile = join(args.out, "import.sql");
+	await writeFile(outFile, sql);
+
+	const source: Record<string, number> = {
+		leagues: data.leagues.length,
+		events: data.events.length + data.weekly_events.length,
+		players: data.welsh_players.length,
+	};
+	console.log(
+		`\nwrote ${outFile}\n  table         rows written / rows in Supabase`,
+	);
+	for (const [table, n] of Object.entries(counts)) {
+		console.log(`  ${table.padEnd(13)} ${n} / ${source[table]}`);
+	}
 }
 if (warnings.length > 0) {
 	console.log(`\n${warnings.length} warning(s):`);

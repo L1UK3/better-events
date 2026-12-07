@@ -34,7 +34,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({ selectedLeague, onCloseClick }) => {
 					{selectedLeague.logo && (
 						<img
 							src={selectedLeague.logo}
-							alt={`${selectedLeague.name} Logo`}
+							alt={selectedLeague.name}
 							width="28"
 							height="28"
 							loading="lazy"

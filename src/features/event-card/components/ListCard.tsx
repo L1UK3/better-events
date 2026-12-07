@@ -174,7 +174,7 @@ const ListCard: React.FC<ListCardProps> = React.memo(
 								{league?.logo && (
 									<img
 										src={league.logo}
-										alt={`${leagueName} Logo`}
+										alt={leagueName}
 										width="14"
 										height="14"
 										loading="lazy"

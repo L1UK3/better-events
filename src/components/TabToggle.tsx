@@ -2,13 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { cn } from "#/lib/utils";
 
 interface TabToggleProps {
+	/** Accessible name of the navigation landmark. */
+	label: string;
 	tabs: { to: string; label: string }[];
 	activeTab: string;
 }
 
-export default function TabToggle({ tabs, activeTab }: TabToggleProps) {
+export default function TabToggle({ label, tabs, activeTab }: TabToggleProps) {
 	return (
-		<div className="flex items-center justify-center gap-1.5 bg-bg-card p-1">
+		<nav
+			aria-label={label}
+			className="flex items-center justify-center gap-1.5 bg-bg-card p-1"
+		>
 			{tabs.map((tab) => (
 				<Link
 					to={tab.to}
@@ -27,6 +32,6 @@ export default function TabToggle({ tabs, activeTab }: TabToggleProps) {
 					{tab.label}
 				</Link>
 			))}
-		</div>
+		</nav>
 	);
 }

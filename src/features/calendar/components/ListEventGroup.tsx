@@ -60,7 +60,7 @@ const ListEventGroup: React.FC<ListEventGroupProps> = ({
 			)}
 			id={`date-${dateKey}`}
 		>
-			<div
+			<h2
 				className={cn(
 					"bg-bg-day-header p-5 font-bold text-lg text-text-main border-b",
 					"border-border-color",
@@ -68,7 +68,7 @@ const ListEventGroup: React.FC<ListEventGroupProps> = ({
 				)}
 			>
 				{dateText}
-			</div>
+			</h2>
 			<div className="flex flex-col gap-3">
 				{eventsForDay.map((event) => (
 					<ListCard

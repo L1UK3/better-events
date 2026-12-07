@@ -29,17 +29,36 @@ function toDraft(league?: League | null) {
 	};
 }
 
+const RULES = {
+	name: { label: "Name", required: true },
+	logo: { label: "Logo Image URL", url: true },
+	website: { label: "Official Website URL", url: true },
+	eventLink: { label: "TCG Event Page URL", url: true },
+	socialLink: { label: "Social Media URL", url: true },
+};
+
+const FIELD_IDS = {
+	name: "leagueName",
+	logo: "leagueLogo",
+	website: "leagueWebsite",
+	eventLink: "leagueEventLink",
+	socialLink: "leagueSocialLink",
+};
+
 const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 	onClose,
 	onSubmit,
 	initialData,
 }) => {
-	const { draft, bind } = useFormDraft(() => toDraft(initialData));
+	const { draft, bind, errors, validate } = useFormDraft(() =>
+		toDraft(initialData),
+	);
 
 	// Not editable via the form: preserved from initialData.
 	const championship = initialData?.isChampionshipSeries ?? false;
 
 	const handleSubmit = () => {
+		if (!validate(RULES, FIELD_IDS)) return;
 		const leagueId = draft.leagueId ? parseInt(draft.leagueId, 10) : undefined;
 		return onSubmit({
 			...draft,
@@ -97,6 +116,7 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 				wide
 				required
 				label={championship ? "Series Name" : "League Name"}
+				error={errors.name}
 			>
 				<TextInput
 					type="text"
@@ -156,6 +176,7 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 					/>
 					<TextInput
 						type="text"
+						aria-label="Brand colour hex code"
 						placeholder="#FF0000"
 						maxLength={7}
 						{...bind("brandColor")}
@@ -164,7 +185,7 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 				</div>
 			</Field>
 
-			<Field id="leagueLogo" label="Logo Image URL">
+			<Field id="leagueLogo" label="Logo Image URL" error={errors.logo}>
 				<TextInput
 					type="url"
 					id="leagueLogo"
@@ -173,7 +194,11 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 				/>
 			</Field>
 
-			<Field id="leagueWebsite" label="Official Website URL">
+			<Field
+				id="leagueWebsite"
+				label="Official Website URL"
+				error={errors.website}
+			>
 				<TextInput
 					type="url"
 					id="leagueWebsite"
@@ -182,7 +207,11 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 				/>
 			</Field>
 
-			<Field id="leagueEventLink" label="TCG Event Page URL">
+			<Field
+				id="leagueEventLink"
+				label="TCG Event Page URL"
+				error={errors.eventLink}
+			>
 				<TextInput
 					type="url"
 					id="leagueEventLink"
@@ -195,6 +224,7 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 				id="leagueSocialLink"
 				wide
 				label="Social Media URL (e.g. Facebook)"
+				error={errors.socialLink}
 			>
 				<TextInput
 					type="url"
