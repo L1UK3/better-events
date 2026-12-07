@@ -1,6 +1,7 @@
 import type React from "react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useModalFocus } from "#/lib/focus-trap";
 import { cn } from "#/lib/utils";
 
 interface FormDialogProps {
@@ -31,6 +32,9 @@ export function FormDialog({
 	children,
 }: FormDialogProps) {
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const titleId = useId();
+	const dialogRef = useRef<HTMLDivElement>(null);
+	useModalFocus(dialogRef, onClose);
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -52,16 +56,19 @@ export function FormDialog({
 		>
 			<button
 				type="button"
-				aria-label="Close dialog"
+				aria-hidden="true"
 				tabIndex={-1}
 				className="absolute inset-0 cursor-default"
 				onClick={onClose}
 			/>
 			<div
+				ref={dialogRef}
 				role="dialog"
 				aria-modal="true"
+				aria-labelledby={titleId}
+				tabIndex={-1}
 				className={cn(
-					"relative bg-bg-card border border-border-color w-full",
+					"relative outline-none bg-bg-card border border-border-color w-full",
 					maxWidth,
 					"max-h-[90vh]",
 					"shadow-[0_20px_25px_-5px_rgba(0,0,0,0.15),0_10px_10px_-5px_rgba(0,0,0,0.04)]",
@@ -77,7 +84,7 @@ export function FormDialog({
 					)}
 				>
 					<div className="flex flex-col gap-0.5">
-						<h3>{title}</h3>
+						<h3 id={titleId}>{title}</h3>
 						{championship && (
 							<span
 								className={cn(
@@ -96,9 +103,10 @@ export function FormDialog({
 							"cursor-pointer p-1 rounded-full w-8 h-8 flex items-center",
 							"justify-center hover:bg-bg-main hover:text-text-darker",
 						)}
+						aria-label={`Close ${title}`}
 						onClick={onClose}
 					>
-						X
+						<span aria-hidden="true">X</span>
 					</button>
 				</div>
 				<form
