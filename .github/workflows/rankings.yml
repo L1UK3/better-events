@@ -1,2 +1,0 @@
-# Should be implemented as a github action so it does not go over the
-# usage limits of the cloudflare workers free tier
