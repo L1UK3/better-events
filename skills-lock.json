@@ -52,6 +52,12 @@
 			"sourceType": "node_modules",
 			"computedHash": "27540b3acc549af69f3882a32f4daa68b2efea9c8724d4506631770cd4b13c88"
 		},
+		"implement": {
+			"source": "mattpocock/skills",
+			"sourceType": "github",
+			"skillPath": "skills/engineering/implement/SKILL.md",
+			"computedHash": "317f803d6c930c75f90f332c17fa841f6484b1b4e7b533c3a18bb04e4ce488bc"
+		},
 		"react-router": {
 			"source": "@tanstack/react-router",
 			"sourceType": "node_modules",
@@ -81,6 +87,12 @@
 			"source": "@tanstack/start-server-core",
 			"sourceType": "node_modules",
 			"computedHash": "79970a4cd4769d5e2d94982e3e6b8b1eb6619e19a5f653575896d5933f802506"
+		},
+		"tdd": {
+			"source": "mattpocock/skills",
+			"sourceType": "github",
+			"skillPath": "skills/engineering/tdd/SKILL.md",
+			"computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c"
 		},
 		"triage": {
 			"source": "mattpocock/skills",

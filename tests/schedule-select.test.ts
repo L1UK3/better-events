@@ -22,7 +22,10 @@ describe("isSpecialDay", () => {
 	});
 
 	it("does not highlight days with only played events", () => {
-		assert.equal(isSpecialDay([makeEvent("CUP"), makeEvent("CASUAL")]), false);
+		assert.equal(
+			isSpecialDay([makeEvent("CUP"), makeEvent("NON-PREMIER")]),
+			false,
+		);
 		assert.equal(isSpecialDay([]), false);
 	});
 });

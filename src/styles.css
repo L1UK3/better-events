@@ -7,6 +7,7 @@
 	/* Fill behind white text; --color-primary is for text on the page. */
 	--color-primary-solid: oklch(0.55 0.22 25);
 	--color-secondary: oklch(0.48 0.15 250);
+	--color-focus: oklch(0.48 0.15 250);
 
 	/* Backgrounds */
 	--color-bg-main: oklch(0.975 0.006 75);
@@ -115,22 +116,23 @@
 
 /* Dark theme overrides */
 html.dark {
-	--color-bg-main: oklch(0 0 0);
-	--color-bg-card: oklch(0.17 0.005 240);
-	--color-bg-card-hover: oklch(0.22 0.005 240);
-	--color-bg-cell-empty: rgba(255, 255, 255, 0.04);
-	--color-bg-day-header: rgba(18, 18, 20, 0.9);
+	--color-bg-main: oklch(0.18 0.01 240);
+	--color-bg-card: oklch(0.24 0.01 240);
+	--color-bg-card-hover: oklch(0.28 0.01 240);
+	--color-bg-cell-empty: rgba(255, 255, 255, 0.02);
+	--color-bg-day-header: rgba(39, 39, 42, 0.9);
 
 	--color-text-main: oklch(0.88 0.005 240);
 	--color-text-muted: oklch(0.65 0.005 240);
 	--color-text-darker: oklch(0.95 0.005 240);
 
-	--color-border-color: oklch(0.34 0.005 240);
+	--color-border-color: oklch(0.3 0.01 240);
 	--color-control-border: oklch(0.52 0.005 240);
 	--color-primary: oklch(0.62 0.2 25);
 	--color-primary-hover: oklch(0.46 0.18 25);
 	--color-primary-solid: oklch(0.52 0.2 25);
 	--color-secondary: oklch(0.55 0.15 250);
+	--color-focus: oklch(0.78 0.13 250);
 
 	--color-event-more-bg: rgba(255, 255, 255, 0.1);
 	--color-special-day-border: oklch(0.78 0.18 80);
@@ -139,6 +141,14 @@ html.dark {
 @layer base {
 	html {
 		scrollbar-gutter: stable both-edges;
+		/* Keep focused elements clear of the fixed mobile nav bar (WCAG 2.4.11) */
+		scroll-padding-bottom: 6rem;
+	}
+
+	/* One visible focus indicator (2px+, 3:1) for every focusable element */
+	:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
 	}
 
 	/*
@@ -261,6 +271,7 @@ html.dark {
 	background-color: var(--color-bg-card);
 	border: 1.5px solid var(--card-color);
 	color: var(--color-text-main);
+	border-radius: var(--radius-sm);
 	transition:
 		background-color var(--dur-short) var(--ease-out),
 		border-color var(--dur-short) var(--ease-out),
@@ -285,13 +296,7 @@ html.dark {
 	--type-text-l: 0.93;
 }
 
-.type-CASUAL {
-	--type-bg: oklch(0.78 0.25 150 / 0.15);
-	--type-border: oklch(0.78 0.25 150);
-	--type-text: oklch(var(--type-text-l) 0.14 150);
-}
-
-.type-STANDARD {
+.type-NON-PREMIER {
 	--type-bg: oklch(0.72 0.28 250 / 0.15);
 	--type-border: oklch(0.72 0.28 250);
 	--type-text: oklch(var(--type-text-l) 0.14 250);
@@ -354,5 +359,17 @@ html.dark {
 		--type-bg: oklch(0.88 0.005 28 / 0.12);
 		--type-border: oklch(0.88 0.005 28);
 		--type-text: var(--type-border);
+	}
+}
+
+/* Respect the reduced motion preference (WCAG 2.3.3, 2.2.2) */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }

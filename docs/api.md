@@ -64,7 +64,7 @@ With `groupBy`, events are keyed by the group value:
 | `date`             | string           | `YYYY-MM-DD`                                                                                                |
 | `startTime`        | string?          | `HH:MM`                                                                                                     |
 | `leagueId`         | number           | ID of the hosting league                                                                                    |
-| `eventType`        | string           | `CASUAL`, `STANDARD`, `CHALLENGE`, `CUP`, `PRE-RELEASE`, `SPECIAL`, `REGIONAL`, `INTERNATIONAL` or `WORLDS` |
+| `eventType`        | string           | `NON-PREMIER`, `CHALLENGE`, `CUP`, `PRE-RELEASE`, `SPECIAL`, `REGIONAL`, `INTERNATIONAL` or `WORLDS` |
 | `game`             | string           | `TCG`, `VGC`, `GO` or `ALL`                                                                                 |
 | `ticketLink`       | string?          | Ticket URL                                                                                                  |
 | `description`      | string?          | Free-text description                                                                                       |

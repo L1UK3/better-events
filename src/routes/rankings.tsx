@@ -32,7 +32,7 @@ function RankingsPage() {
 			<section
 				className={cn(
 					"relative flex min-h-0 w-full flex-1 animate-swipe-up flex-col",
-					"border border-border-color bg-bg-card shadow-main",
+					"rounded-lg border border-border-color bg-bg-card shadow-main",
 					"lg:h-[min(800px,calc(100dvh-102px))] lg:flex-none",
 				)}
 			>
@@ -71,7 +71,7 @@ function RankingsPage() {
 							}
 							className={cn(
 								"rounded-md border border-control-border bg-bg-card px-3 py-2",
-								"text-sm font-bold text-text-main shadow-xs outline-none",
+								"text-sm font-bold text-text-main shadow-xs",
 								"transition-[border-color,box-shadow] duration-150",
 								"focus:border-secondary focus:ring-2 focus:ring-secondary/20",
 							)}

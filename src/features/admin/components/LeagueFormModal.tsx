@@ -169,7 +169,7 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 						{...bind("brandColor")}
 						className={cn(
 							"p-0.5 w-11 h-11 rounded-md border border-border-color",
-							"cursor-pointer bg-transparent focus:outline-none",
+							"cursor-pointer bg-transparent",
 							"focus:border-secondary",
 							"focus:shadow-[0_0_0_3px_rgba(49,104,177,0.15)]",
 						)}

@@ -47,30 +47,17 @@ const LeagueCard: React.FC<LeagueCardProps> = ({
 	const brandColor = league.brandColor ?? "var(--color-primary)";
 	const isChampionship = league.isChampionshipSeries ?? false;
 
-	const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-		if (e.key === "Enter" || e.key === " ") {
-			e.preventDefault();
-			onLeagueSelect(league.leagueId);
-		}
-	};
-
 	return (
-		// biome-ignore lint/a11y/useSemanticElements: the card contains nested interactive controls, so it cannot be a <button>
 		<div
 			id={`league-card-${league.leagueId}`}
-			role="button"
-			tabIndex={0}
 			className={cn(
-				"flex flex-col gap-3 p-4 rounded-xl transition-all duration-200",
-				"outline-hidden cursor-pointer",
+				"relative flex flex-col gap-3 p-4 rounded-xl transition-all duration-200",
 				isChampionship ? CHAMPIONSHIP_CLASSES : STORE_CLASSES,
 				isSelected ? SELECTED_CLASSES : "opacity-85 hover:opacity-100",
 				"hover:-translate-y-0.5 hover:shadow-md hover:bg-bg-card-hover",
 				"active:scale-[0.99] active:translate-y-px",
 			)}
 			style={{ "--store-color": brandColor } as React.CSSProperties}
-			onClick={() => onLeagueSelect(league.leagueId)}
-			onKeyDown={handleKeyDown}
 		>
 			<div className="flex items-center gap-3">
 				{league.logo ? (
@@ -108,7 +95,21 @@ const LeagueCard: React.FC<LeagueCardProps> = ({
 						{isChampionship && (
 							<span className="text-amber-500 text-xs shrink-0">🏆</span>
 						)}
-						<span className="truncate">{league.name}</span>
+						{/* The button's ::after covers the whole card, so a click anywhere
+	    selects the league while Edit, Delete and links stay separate. */}
+						<button
+							type="button"
+							aria-pressed={isSelected}
+							className={cn(
+								"truncate text-left font-bold cursor-pointer outline-none",
+								"after:absolute after:inset-0 after:rounded-xl",
+								"focus-visible:after:outline-2 focus-visible:after:outline-focus",
+								"focus-visible:after:outline-offset-2",
+							)}
+							onClick={() => onLeagueSelect(league.leagueId)}
+						>
+							{league.name}
+						</button>
 					</h3>
 				</div>
 			</div>
@@ -116,15 +117,12 @@ const LeagueCard: React.FC<LeagueCardProps> = ({
 			{showInfo && <LeagueInfo league={league} />}
 
 			{(onEdit ?? onDelete) && (
-				<div className="flex flex-wrap gap-2 mt-2 pt-2 border-t border-border-color/30">
+				<div className="relative flex flex-wrap gap-2 mt-2 pt-2 border-t border-border-color/30">
 					{onEdit && (
 						<button
 							type="button"
 							className="btn btn-secondary text-xs py-1.5 px-3"
-							onClick={(e) => {
-								e.stopPropagation();
-								onEdit(league);
-							}}
+							onClick={() => onEdit(league)}
 						>
 							Edit
 						</button>
@@ -137,10 +135,7 @@ const LeagueCard: React.FC<LeagueCardProps> = ({
 								"text-red-600! dark:text-red-400! bg-red-500/5!",
 								"hover:bg-red-500/10!",
 							)}
-							onClick={(e) => {
-								e.stopPropagation();
-								onDelete(league);
-							}}
+							onClick={() => onDelete(league)}
 						>
 							Delete
 						</button>

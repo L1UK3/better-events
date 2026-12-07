@@ -43,7 +43,7 @@ export function Header() {
 			<div
 				className={cn(
 					"flex gap-4 justify-between py-3 px-4 items-center bg-bg-card",
-					"shadow-main relative border border-border-color",
+					"rounded-lg shadow-main relative border border-border-color",
 				)}
 			>
 				<div

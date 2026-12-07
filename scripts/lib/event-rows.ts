@@ -2,6 +2,7 @@
 // Conversion of Supabase event rows into D1 `events` rows, shared by the
 // full-replace export (supabase-to-d1.ts) and the Championship Series import.
 
+import { normalizeEventType } from "../../src/lib/event-types.ts";
 import type { Row } from "./d1-sql.ts";
 
 // Supabase rows are untyped JSON from PostgREST.
@@ -13,7 +14,7 @@ export type Warn = (message: string) => void;
 // weekly_events ids were plain sequence numbers, so they are not kept.
 export const EVENT_GUID_COLUMN = "pokedataGuid";
 
-const DEFAULT_EVENT_TYPE = "STANDARD"; // EventFormModal default
+const DEFAULT_EVENT_TYPE = "NON-PREMIER"; // EventFormModal default
 const DEFAULT_GAME = "TCG"; // pokedata sync default
 
 // Postgres text[] arrives from PostgREST as a JSON array; the plain-text
@@ -72,11 +73,13 @@ export function toEventRow(
 		name: e.name,
 		date: e.date,
 		startTime: e.startTime,
-		eventType: requiredText(
-			e.eventType,
-			DEFAULT_EVENT_TYPE,
-			`${context} eventType`,
-			warn,
+		eventType: normalizeEventType(
+			requiredText(
+				e.eventType,
+				DEFAULT_EVENT_TYPE,
+				`${context} eventType`,
+				warn,
+			),
 		),
 		game: requiredText(e.game, DEFAULT_GAME, `${context} game`, warn),
 		ticketLink: e.ticketLink,

@@ -95,7 +95,7 @@ const ListCard: React.FC<ListCardProps> = React.memo(
 		} = useEventCard(event, leagueMap);
 
 		const cardClasses = cn(
-			"rounded-xl overflow-hidden cursor-pointer",
+			"rounded-xl overflow-hidden",
 			CARD_BASE_CLASSES,
 			themeClasses,
 			HOVER_CLASSES,
@@ -112,119 +112,115 @@ const ListCard: React.FC<ListCardProps> = React.memo(
 			onUnexclude,
 		});
 
-		// Keyboard press handler for toggle
-		const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-			if (e.key === "Enter" || e.key === " ") {
-				e.preventDefault();
-				onToggle?.(event.id);
-			}
-		};
+		const detailsId = `event-details-${event.id}`;
 
 		return (
-			// biome-ignore lint/a11y/useSemanticElements: the card contains nested interactive controls, so it cannot be a <button>
-			<div
-				role="button"
-				tabIndex={0}
-				className={cardClasses}
-				style={style}
-				onClick={() => onToggle?.(event.id)}
-				onKeyDown={handleKeyDown}
-			>
-				<div className="py-3 px-4 flex justify-between items-center gap-4">
-					<div className="flex items-center gap-4 grow min-w-0">
-						{/* Start Time */}
-						<div
-							className={cn(
-								"text-xs font-bold text-text-muted min-w-10 tabular-nums",
-							)}
-						>
-							{event.startTime?.slice(0, 5) ?? "—:—"}
-						</div>
-
-						{/* Name & Subtitle */}
-						<div className="flex flex-col gap-0.5 grow min-w-0">
-							<div
-								className={cn(
-									"text-sm font-bold text-text-darker flex flex-wrap",
-									"items-center gap-1.5 leading-snug",
-								)}
-							>
-								{isChampionship && (
-									<span className="text-amber-500 text-xs shrink-0">🏆</span>
-								)}
-								<span className="truncate">{event.name}</span>
-								{event.isExcluded && (
-									<span
-										className={cn(
-											"text-[10px] font-bold text-red-600 uppercase",
-											"tracking-wider bg-red-500/10 px-1.5 py-0.2 rounded",
-											"shrink-0",
-										)}
-									>
-										Excluded
-									</span>
-								)}
-							</div>
-							<div
-								className={cn(
-									"text-[11px] text-text-muted flex items-center gap-1.5",
-									"truncate",
-								)}
-							>
-								{league?.logo && (
-									<img
-										src={league.logo}
-										alt={leagueName}
-										width="14"
-										height="14"
-										loading="lazy"
-										decoding="async"
-										className={cn(
-											"size-3.5 rounded object-contain bg-white border",
-											"border-border-color shrink-0 p-px",
-										)}
-									/>
-								)}
-								<span className="truncate">
-									{leagueName} • {gameLabel}
-								</span>
-							</div>
-						</div>
-					</div>
-
-					{/* Format Emoji & Expand Arrow */}
-					<div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap sm:flex-nowrap justify-end">
-						{isOfficial && (
+			<div className={cardClasses} style={style}>
+				<button
+					type="button"
+					aria-expanded={isExpanded ?? false}
+					aria-controls={detailsId}
+					className="block w-full text-left cursor-pointer focus-visible:outline-offset-[-2px]"
+					onClick={() => onToggle?.(event.id)}
+				>
+					<span className="py-3 px-4 flex justify-between items-center gap-4">
+						<span className="flex items-center gap-4 grow min-w-0">
+							{/* Start Time */}
 							<span
 								className={cn(
-									"px-1.5 py-0.5 rounded text-[8px] font-extrabold",
-									"tracking-wider uppercase bg-white/20 text-white border",
-									"border-white/30 shrink-0",
+									"text-xs font-bold text-text-muted min-w-10 tabular-nums",
 								)}
 							>
-								Official
+								{event.startTime?.slice(0, 5) ?? "—:—"}
 							</span>
-						)}
-						<EventTypeTag
-							eventType={event.eventType}
-							className="px-2 py-0.5 rounded text-[11px] sm:text-xs shrink-0 whitespace-nowrap"
-						>
-							{types[event.eventType] ? `${types[event.eventType]} ` : ""}
-						</EventTypeTag>
-						<span
-							className={cn(
-								"text-[9px] text-text-muted/70 transition-transform",
-								"duration-250",
-								isExpanded && "rotate-180 text-text-main",
-							)}
-						>
-							▼
+
+							{/* Name & Subtitle */}
+							<span className="flex flex-col gap-0.5 grow min-w-0">
+								<span
+									className={cn(
+										"text-sm font-bold text-text-darker flex flex-wrap",
+										"items-center gap-1.5 leading-snug",
+									)}
+								>
+									{isChampionship && (
+										<span className="text-amber-500 text-xs shrink-0">🏆</span>
+									)}
+									<span className="truncate">{event.name}</span>
+									{event.isExcluded && (
+										<span
+											className={cn(
+												"text-[10px] font-bold text-red-600 uppercase",
+												"tracking-wider bg-red-500/10 px-1.5 py-0.2 rounded",
+												"shrink-0",
+											)}
+										>
+											Excluded
+										</span>
+									)}
+								</span>
+								<span
+									className={cn(
+										"text-[11px] text-text-muted flex items-center gap-1.5",
+										"truncate",
+									)}
+								>
+									{league?.logo && (
+										<img
+											src={league.logo}
+											alt={leagueName}
+											width="14"
+											height="14"
+											loading="lazy"
+											decoding="async"
+											className={cn(
+												"size-3.5 rounded object-contain bg-white border",
+												"border-border-color shrink-0 p-px",
+											)}
+										/>
+									)}
+									<span className="truncate">
+										{leagueName} • {gameLabel}
+									</span>
+								</span>
+							</span>
 						</span>
-					</div>
-				</div>
+
+						{/* Format Emoji & Expand Arrow */}
+						<span className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap sm:flex-nowrap justify-end">
+							{isOfficial && (
+								<span
+									className={cn(
+										"px-1.5 py-0.5 rounded text-[8px] font-extrabold",
+										"tracking-wider uppercase bg-white/20 text-white border",
+										"border-white/30 shrink-0",
+									)}
+								>
+									Official
+								</span>
+							)}
+							<EventTypeTag
+								eventType={event.eventType}
+								className="px-2 py-0.5 rounded text-[11px] sm:text-xs shrink-0 whitespace-nowrap"
+							>
+								{types[event.eventType] ? `${types[event.eventType]} ` : ""}
+							</EventTypeTag>
+							<span
+								className={cn(
+									"text-[9px] text-text-muted/70 transition-transform",
+									"duration-250",
+									isExpanded && "rotate-180 text-text-main",
+								)}
+							>
+								▼
+							</span>
+						</span>
+					</span>
+				</button>
 
 				{/* Expanded Content (Pure CSS transition based on height) */}
 				<div
+					id={detailsId}
+					inert={!isExpanded}
 					className={cn(
 						"transition-all duration-300 ease-out",
 						"border-t border-border-color/30 bg-bg-main/30 overflow-hidden",
@@ -272,7 +268,6 @@ const ListCard: React.FC<ListCardProps> = React.memo(
 									className="btn btn-primary"
 									target="_blank"
 									rel="noopener noreferrer"
-									onClick={(e) => e.stopPropagation()}
 								>
 									Tickets & Info
 								</a>
@@ -282,10 +277,7 @@ const ListCard: React.FC<ListCardProps> = React.memo(
 									key={action.key}
 									type="button"
 									className={ACTION_TONE_CLASSES[action.tone]}
-									onClick={(e) => {
-										e.stopPropagation();
-										action.run();
-									}}
+									onClick={action.run}
 								>
 									{action.label}
 								</button>

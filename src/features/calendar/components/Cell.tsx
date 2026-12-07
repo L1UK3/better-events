@@ -38,45 +38,46 @@ const Cell: React.FC<CellProps> = React.memo(
 		const visibleEvents = eventsForDay.slice(0, 3);
 		const extraCount = eventsForDay.length - 3;
 
-		const selectDay = () => {
-			if (!isOtherMonth) onSelectDay(dateKey);
-		};
+		const eventCount = eventsForDay.length;
+		const dateLabel = new Date(`${dateKey}T00:00:00Z`).toLocaleDateString(
+			"en-GB",
+			{ weekday: "long", day: "numeric", month: "long", timeZone: "UTC" },
+		);
+		const dayLabel = `${dateLabel}, ${eventCount} ${eventCount === 1 ? "event" : "events"}`;
 
 		return (
-			// biome-ignore lint/a11y/useSemanticElements: the cell contains nested cards, so it cannot be a <button>
 			<div
-				role="button"
-				tabIndex={isOtherMonth ? -1 : 0}
 				className={cn(
 					"min-h-14.5 @min-[700px]:min-h-36 @min-[700px]:h-full min-w-0 w-full",
-					"px-0.5 py-1 @min-[700px]:p-2 bg-bg-card cursor-pointer flex",
+					"relative px-0.5 py-1 @min-[700px]:p-2 bg-bg-card flex",
 					"flex-col justify-between",
 					"transition-[background-color,border-color,outline,transform,box-shadow]",
 					"duration-150 ease-out hover:bg-bg-card-hover hover:-translate-y-px",
 					"active:translate-y-px last:rounded-br-md nth-last-7:rounded-bl-md",
-					isOtherMonth && "bg-bg-cell-empty! cursor-default!",
+					isOtherMonth && "bg-bg-cell-empty!",
 					isSelected && "outline! outline-selected-border! -outline-offset-3!",
 					isToday && "border-2! border-today-border!",
 					isSpecialDay && "border-2! border-special-day-border!",
 				)}
-				onClick={selectDay}
-				onKeyDown={(e) => {
-					if (e.target !== e.currentTarget) return;
-					if (e.key === "Enter" || e.key === " ") {
-						e.preventDefault();
-						selectDay();
-					}
-				}}
 				data-date-key={dateKey}
 			>
-				<div
+				<button
+					type="button"
+					disabled={isOtherMonth}
+					aria-label={dayLabel}
+					aria-pressed={isSelected}
 					className={cn(
 						"text-[10px] @min-[700px]:text-xs font-bold text-text-main mb-0.5",
-						"@min-[700px]:mb-1.5 leading-none px-0.5",
+						"@min-[700px]:mb-1.5 leading-none px-0.5 text-left outline-none",
+						"cursor-pointer disabled:cursor-default",
+						"after:absolute after:inset-0",
+						"focus-visible:after:outline-2 focus-visible:after:outline-focus",
+						"focus-visible:after:-outline-offset-2",
 					)}
+					onClick={() => onSelectDay(dateKey)}
 				>
 					{day}
-				</div>
+				</button>
 				{eventsForDay.length > 0 && (
 					<div className="grid gap-0.5 @min-[700px]:gap-1 min-w-0 w-full">
 						{visibleEvents.map((event) => (

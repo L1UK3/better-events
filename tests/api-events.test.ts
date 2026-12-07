@@ -89,7 +89,7 @@ describe("groupEvents", () => {
 		name: `Event ${id}`,
 		date,
 		leagueId,
-		eventType: "CASUAL",
+		eventType: "NON-PREMIER",
 		game: "TCG",
 		isRecurring: false,
 	});

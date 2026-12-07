@@ -19,7 +19,8 @@ function MobileNavLink({ item, path }: { item: NavItem; path: string }) {
 		<Link
 			to={item.to}
 			className={cn(
-				"flex flex-col items-center gap-1 py-1 px-3 text-text-muted",
+				"flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 py-1 px-3",
+				"text-text-muted",
 				"no-underline transition-colors duration-150",
 				isNavItemActive(path, item.to)
 					? "text-primary!"
@@ -64,7 +65,8 @@ export function MobileNavBar() {
 					<button
 						type="button"
 						className={cn(
-							"flex flex-col items-center gap-1 py-1 px-3 text-text-muted",
+							"flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 py-1 px-3",
+							"text-text-muted",
 							"bg-transparent border-none cursor-pointer transition-colors",
 							"duration-150 hover:text-text-main",
 						)}

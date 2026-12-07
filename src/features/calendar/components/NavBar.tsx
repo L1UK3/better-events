@@ -74,6 +74,7 @@ const NavBar: React.FC<NavBarProps> = ({
 						"flex-1 sm:flex-initial",
 					)}
 					onClick={onPrevMonth}
+					aria-label="Previous month"
 				>
 					&larr;
 				</button>
@@ -84,6 +85,7 @@ const NavBar: React.FC<NavBarProps> = ({
 						"flex-1 sm:flex-initial",
 					)}
 					onClick={onNextMonth}
+					aria-label="Next month"
 				>
 					&rarr;
 				</button>
