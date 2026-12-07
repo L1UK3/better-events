@@ -131,10 +131,11 @@ html.dark {
 	--color-primary: oklch(0.65 0.2 25);
 	--color-primary-hover: oklch(0.46 0.18 25);
 	--color-primary-solid: oklch(0.52 0.2 25);
-	--color-secondary: oklch(0.55 0.15 250);
+	--color-secondary: oklch(0.66 0.15 250);
 	--color-focus: oklch(0.78 0.13 250);
 
 	--color-event-more-bg: rgba(255, 255, 255, 0.1);
+	--color-event-more-text: oklch(0.74 0.15 250);
 	--color-special-day-border: oklch(0.78 0.18 80);
 }
 
