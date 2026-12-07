@@ -1,9 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { pageMeta } from "#/lib/seo";
-
-const SITE_URL = "https://playsouthwales.uk";
+import { pageMeta, SITE_NAME, SITE_URL } from "#/lib/seo";
 
 describe("pageMeta", () => {
 	it("sets a canonical link from the page path", () => {
@@ -11,6 +9,11 @@ describe("pageMeta", () => {
 		assert.deepEqual(meta.links, [
 			{ rel: "canonical", href: `${SITE_URL}/leagues` },
 		]);
+	});
+
+	it("suffixes the title with the site name", () => {
+		const meta = pageMeta("Leagues", { path: "/leagues" });
+		assert.deepEqual(meta.meta[0], { title: `Leagues | ${SITE_NAME}` });
 	});
 
 	it("sets no canonical link when no path is given", () => {
