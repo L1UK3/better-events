@@ -9,8 +9,7 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
 	REGIONAL: "📍 Regional",
 	INTERNATIONAL: "🌍 International",
 	WORLDS: "🌍 Worlds",
-	STANDARD: "⚔️ Standard league",
-	CASUAL: "🎲 Casual league",
+	"NON-PREMIER": "🎴 Non-premier",
 	LEGALITY: "✅ New TCG set legal",
 	RELEASE: "📦 TCG set release day",
 	REGULATION: "📜 New VGC regulation legal",
@@ -25,14 +24,13 @@ const DIGEST_TYPE_ORDER = [
 	"REGIONAL",
 	"INTERNATIONAL",
 	"WORLDS",
-	"STANDARD",
-	"CASUAL",
+	"NON-PREMIER",
 	"LEGALITY",
 	"RELEASE",
 	"REGULATION",
 ];
 
-const UNSANCTIONED_TYPES: ReadonlySet<string> = new Set(["CASUAL", "STANDARD"]);
+const UNSANCTIONED_TYPES: ReadonlySet<string> = new Set(["NON-PREMIER"]);
 const CHAMPIONSHIP_TYPES: ReadonlySet<string> = new Set([
 	"SPECIAL",
 	"REGIONAL",

@@ -269,14 +269,9 @@ html.dark {
 }
 
 /* Event type colour schemes, applied as `type-${eventType}` */
-.type-CASUAL {
-	--type-bg: oklch(0.78 0.25 150 / 0.15);
-	--type-border: oklch(0.78 0.25 150);
-}
-
-.type-STANDARD {
-	--type-bg: oklch(0.72 0.28 250 / 0.15);
-	--type-border: oklch(0.72 0.28 250);
+.type-NON-PREMIER {
+	--type-bg: oklch(0.55 0.2 175 / 0.12);
+	--type-border: oklch(0.55 0.2 175);
 }
 
 .type-CHALLENGE {
@@ -322,6 +317,11 @@ html.dark {
 }
 
 html.dark {
+	.type-NON-PREMIER {
+		--type-bg: oklch(0.78 0.2 175 / 0.15);
+		--type-border: oklch(0.78 0.2 175);
+	}
+
 	.type-LEGALITY,
 	.type-RELEASE,
 	.type-REGULATION {

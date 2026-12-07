@@ -1,10 +1,8 @@
 import type { ScheduleEvent } from "#/types/domain";
 
 const DEFAULT_DESCRIPTIONS: Readonly<Record<string, string>> = {
-	CASUAL:
+	"NON-PREMIER":
 		"Meet other local players, practise and enjoy friendly games at your Pokémon League.",
-	STANDARD:
-		"Play in a local tournament using the Standard format. Check with the organiser for entry details.",
 	CHALLENGE:
 		"League Challenges introduce competitive play, with Championship Points available based on your final placing.",
 	CUP: "League Cups offer a step up from League Challenges, with higher Championship Point awards.",

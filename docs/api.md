@@ -57,21 +57,21 @@ With `groupBy`, events are keyed by the group value:
 
 **Event**
 
-| Property           | Type             | Description                                                                                                 |
-| :----------------- | :--------------- | :---------------------------------------------------------------------------------------------------------- |
-| `id`               | number \| string | Event ID. Weekly occurrences use `"<eventId>:<YYYY-MM-DD>"`                                                 |
-| `name`             | string           | Event name                                                                                                  |
-| `date`             | string           | `YYYY-MM-DD`                                                                                                |
-| `startTime`        | string?          | `HH:MM`                                                                                                     |
-| `leagueId`         | number           | ID of the hosting league                                                                                    |
-| `eventType`        | string           | `CASUAL`, `STANDARD`, `CHALLENGE`, `CUP`, `PRE-RELEASE`, `SPECIAL`, `REGIONAL`, `INTERNATIONAL` or `WORLDS` |
-| `game`             | string           | `TCG`, `VGC`, `GO` or `ALL`                                                                                 |
-| `ticketLink`       | string?          | Ticket URL                                                                                                  |
-| `description`      | string?          | Free-text description                                                                                       |
-| `prizes`           | string?          | Prize details                                                                                               |
-| `entryFee`         | string?          | Entry fee as text                                                                                           |
-| `isRecurring`      | boolean          | `true` for occurrences of a weekly event, `false` for one-off events                                        |
-| `recurringEventId` | number?          | ID of the weekly event an occurrence comes from                                                             |
+| Property           | Type             | Description                                                                                          |
+| :----------------- | :--------------- | :--------------------------------------------------------------------------------------------------- |
+| `id`               | number \| string | Event ID. Weekly occurrences use `"<eventId>:<YYYY-MM-DD>"`                                          |
+| `name`             | string           | Event name                                                                                           |
+| `date`             | string           | `YYYY-MM-DD`                                                                                         |
+| `startTime`        | string?          | `HH:MM`                                                                                              |
+| `leagueId`         | number           | ID of the hosting league                                                                             |
+| `eventType`        | string           | `NON-PREMIER`, `CHALLENGE`, `CUP`, `PRE-RELEASE`, `SPECIAL`, `REGIONAL`, `INTERNATIONAL` or `WORLDS` |
+| `game`             | string           | `TCG`, `VGC`, `GO` or `ALL`                                                                          |
+| `ticketLink`       | string?          | Ticket URL                                                                                           |
+| `description`      | string?          | Free-text description                                                                                |
+| `prizes`           | string?          | Prize details                                                                                        |
+| `entryFee`         | string?          | Entry fee as text                                                                                    |
+| `isRecurring`      | boolean          | `true` for occurrences of a weekly event, `false` for one-off events                                 |
+| `recurringEventId` | number?          | ID of the weekly event an occurrence comes from                                                      |
 
 **Errors:** `400` for an invalid date or `groupBy`, `404` for an unknown `leagueId`.
 

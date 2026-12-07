@@ -17,11 +17,10 @@ interface EventFormModalProps {
 type Option = readonly [value: string, label: string];
 
 const LEAGUE_FORMATS: Option[] = [
-	["STANDARD", "Standard"],
+	["NON-PREMIER", "Non-premier"],
 	["CHALLENGE", "League Challenge"],
 	["CUP", "League Cup"],
 	["PRE-RELEASE", "Pre-release"],
-	["CASUAL", "Casual"],
 ];
 
 const CHAMPIONSHIP_FORMATS: Option[] = [

@@ -1,5 +1,6 @@
 import type { EventValues } from "#/db/events/schema";
 import type { LeagueValues } from "#/db/leagues/schema";
+import { normaliseEventType } from "#/lib/event-types";
 
 const _API_URL: string = "https://www.pokedata.ovh/events/api/_country/GB";
 
@@ -124,7 +125,9 @@ export function toEventValues(
 		name: cleanText(event.name) || cleanText(event.shop),
 		date: cleanText(event.date),
 		startTime: cleanText(event.time) || null,
-		eventType: cleanText(_EVENT_TYPE_MAP[eventType] ?? eventType),
+		eventType: normaliseEventType(
+			cleanText(_EVENT_TYPE_MAP[eventType] ?? eventType),
+		),
 		game:
 			_GAME_MAP[
 				(event.product || eventType.split(" ").pop() || "").toLowerCase()
