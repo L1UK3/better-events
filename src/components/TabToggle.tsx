@@ -25,7 +25,7 @@ export default function TabToggle({ label, tabs, activeTab }: TabToggleProps) {
 						"hover:text-text-darker hover:bg-bg-card-hover",
 						"hover:-translate-y-px hover:border-text-muted",
 						tab.to === activeTab &&
-							"bg-primary! text-white! border-primary-hover!",
+							"bg-primary-solid! text-white! border-primary-hover!",
 					)}
 					key={tab.to}
 				>

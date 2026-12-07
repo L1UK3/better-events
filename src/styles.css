@@ -4,6 +4,8 @@
 	/* Colors */
 	--color-primary: oklch(0.55 0.22 25);
 	--color-primary-hover: oklch(0.48 0.2 25);
+	/* Fill behind white text; --color-primary is for text on the page. */
+	--color-primary-solid: oklch(0.55 0.22 25);
 	--color-secondary: oklch(0.48 0.15 250);
 	--color-focus: oklch(0.48 0.15 250);
 
@@ -16,11 +18,13 @@
 
 	/* Text */
 	--color-text-main: oklch(0.23 0.015 65);
-	--color-text-muted: oklch(0.5 0.015 65);
+	--color-text-muted: oklch(0.47 0.015 65);
 	--color-text-darker: oklch(0.15 0.015 65);
 
 	/* Borders */
 	--color-border-color: oklch(0.88 0.012 75);
+	/* Borders that identify form controls need 3:1 (WCAG 1.4.11). */
+	--color-control-border: oklch(0.62 0.012 75);
 
 	/* Shadows */
 	--shadow-main:
@@ -119,16 +123,19 @@ html.dark {
 	--color-bg-day-header: rgba(39, 39, 42, 0.9);
 
 	--color-text-main: oklch(0.88 0.005 240);
-	--color-text-muted: oklch(0.65 0.005 240);
+	--color-text-muted: oklch(0.7 0.005 240);
 	--color-text-darker: oklch(0.95 0.005 240);
 
 	--color-border-color: oklch(0.3 0.01 240);
-	--color-primary: oklch(0.62 0.2 25);
-	--color-primary-hover: oklch(0.55 0.2 25);
-	--color-secondary: oklch(0.55 0.15 250);
+	--color-control-border: oklch(0.55 0.005 240);
+	--color-primary: oklch(0.65 0.2 25);
+	--color-primary-hover: oklch(0.46 0.18 25);
+	--color-primary-solid: oklch(0.52 0.2 25);
+	--color-secondary: oklch(0.66 0.15 250);
 	--color-focus: oklch(0.78 0.13 250);
 
 	--color-event-more-bg: rgba(255, 255, 255, 0.1);
+	--color-event-more-text: oklch(0.74 0.15 250);
 	--color-special-day-border: oklch(0.78 0.18 80);
 }
 
@@ -235,7 +242,7 @@ html.dark {
 	}
 
 	.btn-primary {
-		background-color: var(--color-primary);
+		background-color: var(--color-primary-solid);
 		color: white;
 	}
 
@@ -279,45 +286,63 @@ html.dark {
 	}
 }
 
-/* Event type colour schemes, applied as `type-${eventType}` */
+/* Event type colour schemes, applied as `type-${eventType}`.
+   --type-text is the badge text colour: the type hue at a lightness that keeps
+   4.5:1 against the badge tint. --type-border is decorative. */
+:root {
+	--type-text-l: 0.48;
+}
+
+html.dark {
+	--type-text-l: 0.93;
+}
+
 .type-NON-PREMIER {
 	--type-bg: oklch(0.72 0.28 250 / 0.15);
 	--type-border: oklch(0.72 0.28 250);
+	--type-text: oklch(var(--type-text-l) 0.14 250);
 }
 
 .type-CHALLENGE {
 	--type-bg: oklch(0.75 0.25 45 / 0.15);
 	--type-border: oklch(0.75 0.25 45);
+	--type-text: oklch(var(--type-text-l) 0.14 45);
 }
 
 .type-CUP {
 	--type-bg: oklch(0.88 0.25 95 / 0.15);
 	--type-border: oklch(0.68 0.28 20);
+	--type-text: oklch(var(--type-text-l) 0.14 95);
 }
 
 .type-PRE-RELEASE {
 	--type-bg: oklch(0.7 0.3 300 / 0.15);
 	--type-border: oklch(0.7 0.3 300);
+	--type-text: oklch(var(--type-text-l) 0.14 300);
 }
 
 .type-SPECIAL {
 	--type-bg: oklch(0.72 0.3 340 / 0.15);
 	--type-border: oklch(0.72 0.3 340);
+	--type-text: oklch(var(--type-text-l) 0.14 340);
 }
 
 .type-REGIONAL {
 	--type-bg: oklch(0.7 0.25 35 / 0.15);
 	--type-border: oklch(0.7 0.25 35);
+	--type-text: oklch(var(--type-text-l) 0.14 35);
 }
 
 .type-INTERNATIONAL {
 	--type-bg: oklch(0.8 0.2 200 / 0.15);
 	--type-border: oklch(0.8 0.2 200);
+	--type-text: oklch(var(--type-text-l) 0.14 200);
 }
 
 .type-WORLDS {
 	--type-bg: oklch(0.88 0.25 95 / 0.15);
 	--type-border: oklch(0.88 0.25 95);
+	--type-text: oklch(var(--type-text-l) 0.14 95);
 }
 
 .type-LEGALITY,
@@ -325,6 +350,7 @@ html.dark {
 .type-REGULATION {
 	--type-bg: oklch(0.2 0.01 28 / 0.08);
 	--type-border: oklch(0.2 0.01 28);
+	--type-text: var(--type-border);
 }
 
 html.dark {
@@ -333,6 +359,7 @@ html.dark {
 	.type-REGULATION {
 		--type-bg: oklch(0.88 0.005 28 / 0.12);
 		--type-border: oklch(0.88 0.005 28);
+		--type-text: var(--type-border);
 	}
 }
 

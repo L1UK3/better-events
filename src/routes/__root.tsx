@@ -91,7 +91,7 @@ function RootLayout() {
 					href={`#${MAIN_CONTENT_ID}`}
 					className={cn(
 						"sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2",
-						"focus:z-200 focus:bg-primary focus:px-4 focus:py-2 focus:text-sm",
+						"focus:z-200 focus:bg-primary-solid focus:px-4 focus:py-2 focus:text-sm",
 						"focus:font-bold focus:text-white focus:no-underline",
 						"focus:outline-2 focus:outline-offset-2 focus:outline-secondary",
 					)}

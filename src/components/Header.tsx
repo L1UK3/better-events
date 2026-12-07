@@ -75,7 +75,7 @@ export function Header() {
 									"hidden sm:inline-flex",
 									ACTION_BUTTON_CLASS,
 									isNavItemActive(path, ADMIN_NAV_ITEM.to) &&
-										"bg-primary! text-white! border-primary-hover!",
+										"bg-primary-solid! text-white! border-primary-hover!",
 								)}
 							>
 								{ADMIN_NAV_ITEM.label}
