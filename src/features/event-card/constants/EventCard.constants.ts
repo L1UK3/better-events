@@ -17,11 +17,12 @@ export const HOVER_CLASSES =
 // Formats / Event category tag styling
 export const TAG_BASE_CLASSES = cn(
 	"text-[9px] font-extrabold tracking-wider uppercase border",
-	"border-(--type-border)/30 text-(--type-border) bg-(--type-bg)",
+	"border-(--type-border)/30 text-(--type-text) bg-(--type-bg)",
 );
 
 // Common inline styles for event types
 export const TAG_STYLE_PROPERTIES = {
 	"--type-bg": "var(--type-bg, rgba(0, 0, 0, 0.05))",
 	"--type-border": "var(--type-border, var(--color-text-muted))",
+	"--type-text": "var(--type-text, var(--color-text-muted))",
 };

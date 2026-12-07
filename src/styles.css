@@ -271,50 +271,69 @@ html.dark {
 	}
 }
 
-/* Event type colour schemes, applied as `type-${eventType}` */
+/* Event type colour schemes, applied as `type-${eventType}`.
+   --type-text is the badge text colour: the type hue at a lightness that keeps
+   4.5:1 against the badge tint. --type-border is decorative. */
+:root {
+	--type-text-l: 0.48;
+}
+
+html.dark {
+	--type-text-l: 0.93;
+}
+
 .type-CASUAL {
 	--type-bg: oklch(0.78 0.25 150 / 0.15);
 	--type-border: oklch(0.78 0.25 150);
+	--type-text: oklch(var(--type-text-l) 0.14 150);
 }
 
 .type-STANDARD {
 	--type-bg: oklch(0.72 0.28 250 / 0.15);
 	--type-border: oklch(0.72 0.28 250);
+	--type-text: oklch(var(--type-text-l) 0.14 250);
 }
 
 .type-CHALLENGE {
 	--type-bg: oklch(0.75 0.25 45 / 0.15);
 	--type-border: oklch(0.75 0.25 45);
+	--type-text: oklch(var(--type-text-l) 0.14 45);
 }
 
 .type-CUP {
 	--type-bg: oklch(0.88 0.25 95 / 0.15);
 	--type-border: oklch(0.68 0.28 20);
+	--type-text: oklch(var(--type-text-l) 0.14 95);
 }
 
 .type-PRE-RELEASE {
 	--type-bg: oklch(0.7 0.3 300 / 0.15);
 	--type-border: oklch(0.7 0.3 300);
+	--type-text: oklch(var(--type-text-l) 0.14 300);
 }
 
 .type-SPECIAL {
 	--type-bg: oklch(0.72 0.3 340 / 0.15);
 	--type-border: oklch(0.72 0.3 340);
+	--type-text: oklch(var(--type-text-l) 0.14 340);
 }
 
 .type-REGIONAL {
 	--type-bg: oklch(0.7 0.25 35 / 0.15);
 	--type-border: oklch(0.7 0.25 35);
+	--type-text: oklch(var(--type-text-l) 0.14 35);
 }
 
 .type-INTERNATIONAL {
 	--type-bg: oklch(0.8 0.2 200 / 0.15);
 	--type-border: oklch(0.8 0.2 200);
+	--type-text: oklch(var(--type-text-l) 0.14 200);
 }
 
 .type-WORLDS {
 	--type-bg: oklch(0.88 0.25 95 / 0.15);
 	--type-border: oklch(0.88 0.25 95);
+	--type-text: oklch(var(--type-text-l) 0.14 95);
 }
 
 .type-LEGALITY,
@@ -322,6 +341,7 @@ html.dark {
 .type-REGULATION {
 	--type-bg: oklch(0.2 0.01 28 / 0.08);
 	--type-border: oklch(0.2 0.01 28);
+	--type-text: var(--type-border);
 }
 
 html.dark {
@@ -330,5 +350,6 @@ html.dark {
 	.type-REGULATION {
 		--type-bg: oklch(0.88 0.005 28 / 0.12);
 		--type-border: oklch(0.88 0.005 28);
-		}
+		--type-text: var(--type-border);
+	}
 }
