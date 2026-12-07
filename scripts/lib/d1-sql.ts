@@ -67,3 +67,34 @@ export function replaceAllSql(
 		statements,
 	};
 }
+
+/**
+ * Builds a script that only adds rows: `INSERT OR IGNORE`, no deletes, so a
+ * row that collides with a unique index (e.g. an event's pokedataGuid) is
+ * skipped and the script is safe to apply again.
+ *
+ * `rawColumns` maps a column name to a SQL expression (such as a subquery)
+ * that is used in place of that column's value.
+ */
+export function insertIgnoreSql(
+	header: string[],
+	table: string,
+	rows: Row[],
+	rawColumns: Record<string, string> = {},
+): { sql: string; statements: string[] } {
+	const statements = rows.map((row) => {
+		const columns = [
+			...new Set([...Object.keys(row), ...Object.keys(rawColumns)]),
+		];
+		const names = columns.map((c) => `\`${c}\``).join(", ");
+		const values = columns
+			.map((c) => (c in rawColumns ? rawColumns[c] : sqlValue(row[c])))
+			.join(", ");
+		return `INSERT OR IGNORE INTO \`${table}\` (${names}) VALUES (${values});`;
+	});
+	const comments = header.map((line) => `-- ${line}`);
+	return {
+		sql: `${[...comments, ...statements].join("\n")}\n`,
+		statements,
+	};
+}
