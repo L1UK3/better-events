@@ -4,6 +4,8 @@
 	/* Colors */
 	--color-primary: oklch(0.55 0.22 25);
 	--color-primary-hover: oklch(0.48 0.2 25);
+	/* Fill behind white text; --color-primary is for text on the page. */
+	--color-primary-solid: oklch(0.55 0.22 25);
 	--color-secondary: oklch(0.48 0.15 250);
 
 	/* Backgrounds */
@@ -15,7 +17,7 @@
 
 	/* Text */
 	--color-text-main: oklch(0.23 0.015 65);
-	--color-text-muted: oklch(0.5 0.015 65);
+	--color-text-muted: oklch(0.47 0.015 65);
 	--color-text-darker: oklch(0.15 0.015 65);
 
 	/* Borders */
@@ -123,7 +125,8 @@ html.dark {
 
 	--color-border-color: oklch(0.34 0.005 240);
 	--color-primary: oklch(0.62 0.2 25);
-	--color-primary-hover: oklch(0.55 0.2 25);
+	--color-primary-hover: oklch(0.46 0.18 25);
+	--color-primary-solid: oklch(0.52 0.2 25);
 	--color-secondary: oklch(0.55 0.15 250);
 
 	--color-event-more-bg: rgba(255, 255, 255, 0.1);
@@ -225,7 +228,7 @@ html.dark {
 	}
 
 	.btn-primary {
-		background-color: var(--color-primary);
+		background-color: var(--color-primary-solid);
 		color: white;
 	}
 
@@ -327,5 +330,5 @@ html.dark {
 	.type-REGULATION {
 		--type-bg: oklch(0.88 0.005 28 / 0.12);
 		--type-border: oklch(0.88 0.005 28);
-	}
+		}
 }
