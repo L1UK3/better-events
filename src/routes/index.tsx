@@ -18,7 +18,7 @@ import {
 } from "#/features/schedule/useScheduleNavigation";
 import { createLeagueMap } from "#/lib/events";
 import { currentMonthKey, formatMonth, todayDateKey } from "#/lib/month";
-import { pageMeta } from "#/lib/seo";
+import { PAGE_TITLES, pageMeta } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
 		today: todayDateKey(),
 	}),
 	head: () =>
-		pageMeta("Event Schedule", {
+		pageMeta(PAGE_TITLES.schedule, {
 			path: "/",
 			description:
 				"Upcoming TCG and VGC events, local tournaments and leagues across the UK.",

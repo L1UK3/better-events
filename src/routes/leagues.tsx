@@ -9,7 +9,7 @@ import MapSheet from "#/features/map/components/MapSheet";
 import useIsMobileMap from "#/features/map/hooks/useIsMobileMap";
 import { createLeagueMap } from "#/lib/events";
 import { optionalId } from "#/lib/search";
-import { pageMeta } from "#/lib/seo";
+import { PAGE_TITLES, pageMeta } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 /**
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/leagues")({
 	}),
 	loader: () => getLeagues(),
 	head: () =>
-		pageMeta("UK League Map & Stores", {
+		pageMeta(PAGE_TITLES.leagues, {
 			path: "/leagues",
 			description:
 				"Find local TCG, VGC and GO leagues and stores across the UK.",
@@ -101,6 +101,8 @@ function LeaguesPage() {
 				"lg:border-border-color",
 			)}
 		>
+			<h1 className="sr-only">{PAGE_TITLES.leagues}</h1>
+
 			<div
 				className={cn(
 					"hidden min-h-0 flex-col gap-3.5 overflow-y-auto p-4 delay-75",
@@ -108,6 +110,7 @@ function LeaguesPage() {
 					"lg:border-border-color",
 				)}
 			>
+				<h2 className="sr-only">Leagues</h2>
 				{/* Mobile shows this list in a sheet instead. Rendering both would
 				    duplicate the league-card ids. */}
 				{isMobile ? null : leagues.length === 0 ? (

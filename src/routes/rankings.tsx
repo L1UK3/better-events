@@ -4,7 +4,7 @@ import Leaderboard from "#/features/leaderboard/components/Leaderboard";
 import { getRankings } from "#/features/rankings/rankings.functions";
 import { currentSeason } from "#/features/rankings/season";
 import { optionalString } from "#/lib/search";
-import { pageMeta } from "#/lib/seo";
+import { PAGE_TITLES, pageMeta } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/rankings")({
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/rankings")({
 	loaderDeps: ({ search }) => ({ season: search.season ?? currentSeason() }),
 	loader: ({ deps }) => getRankings({ data: deps }),
 	head: () =>
-		pageMeta("UK Championship Rankings", {
+		pageMeta(PAGE_TITLES.rankings, {
 			path: "/rankings",
 			description:
 				"UK National Rankings by official Championship Points for TCG and VGC players.",

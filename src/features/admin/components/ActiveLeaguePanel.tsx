@@ -32,10 +32,10 @@ export default function ActiveLeaguePanel({
 				)}
 			>
 				<div>
-					<h3 className="text-base font-bold">
+					<h2 className="text-base font-bold">
 						{championship ? "Championship Events" : "Scheduled Events"} (
 						{league.name})
-					</h3>
+					</h2>
 					<p className="text-[12px] text-text-muted">
 						Edit the schedule or individual events for this league.
 					</p>
@@ -57,7 +57,7 @@ export default function ActiveLeaguePanel({
 				children
 			) : (
 				<div className="px-5 py-12 text-center text-text-muted">
-					<h4 className="mb-2 text-lg font-bold">No Events Scheduled</h4>
+					<h3 className="mb-2 text-lg font-bold">No Events Scheduled</h3>
 					<p className="text-[15px]">
 						There are no events this month. Select &ldquo;{addEventLabel}
 						&rdquo; to create one.

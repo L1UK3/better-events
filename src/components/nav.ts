@@ -10,6 +10,16 @@ export const NAV_ITEMS = [
 	{ to: "/rankings", label: "Rankings", icon: Trophy },
 ] as const;
 
+/**
+ * Accessible names of the navigation landmarks. The Header and the
+ * MobileNavBar are both main navigation, so each needs its own name for
+ * screen-reader users to tell them apart.
+ */
+export const NAV_LABELS = {
+	header: "Main",
+	mobile: "Mobile",
+} as const;
+
 /** The admin section, shown only to signed-in organisers. */
 export const ADMIN_NAV_ITEM = {
 	to: "/admin",
