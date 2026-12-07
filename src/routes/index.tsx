@@ -5,6 +5,7 @@ import Filters from "#/features/calendar/components/Filters";
 import ListView from "#/features/calendar/components/ListView";
 import NavBar from "#/features/calendar/components/NavBar";
 import SelectedDaySection from "#/features/calendar/components/SelectedDaySection";
+import { resultsMessage } from "#/features/schedule/resultsMessage";
 import { getSchedule } from "#/features/schedule/schedule.functions";
 import {
 	filtersFromSearch,
@@ -79,6 +80,11 @@ function SchedulePage() {
 		[events, filters, month, selectedDay],
 	);
 
+	const resultCount = Object.values(schedule.list).reduce(
+		(total, day) => total + day.length,
+		0,
+	);
+
 	return (
 		<div className="flex flex-col animate-swipe-up">
 			<h1 className="sr-only">Events Schedule UK</h1>
@@ -104,6 +110,9 @@ function SchedulePage() {
 					onFilterChange={changeFilter}
 					onClear={clearFilters}
 				/>
+				<p role="status" className="sr-only">
+					{resultsMessage(resultCount, `${monthName} ${year}`)}
+				</p>
 			</div>
 
 			<div
