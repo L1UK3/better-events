@@ -5,6 +5,7 @@
 	--color-primary: oklch(0.55 0.22 25);
 	--color-primary-hover: oklch(0.48 0.2 25);
 	--color-secondary: oklch(0.48 0.15 250);
+	--color-focus: oklch(0.48 0.15 250);
 
 	/* Backgrounds */
 	--color-bg-main: oklch(0.975 0.006 75);
@@ -125,6 +126,7 @@ html.dark {
 	--color-primary: oklch(0.62 0.2 25);
 	--color-primary-hover: oklch(0.55 0.2 25);
 	--color-secondary: oklch(0.55 0.15 250);
+	--color-focus: oklch(0.78 0.13 250);
 
 	--color-event-more-bg: rgba(255, 255, 255, 0.1);
 	--color-special-day-border: oklch(0.78 0.18 80);
@@ -133,6 +135,14 @@ html.dark {
 @layer base {
 	html {
 		scrollbar-gutter: stable both-edges;
+		/* Keep focused elements clear of the fixed mobile nav bar (WCAG 2.4.11) */
+		scroll-padding-bottom: 6rem;
+	}
+
+	/* One visible focus indicator (2px+, 3:1) for every focusable element */
+	:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
 	}
 
 	/*

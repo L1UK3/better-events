@@ -36,14 +36,13 @@ const LeagueInfo: React.FC<LeagueInfoProps> = ({ league }) => (
 
 		{/* External Website & Event Links */}
 		{(league.website ?? league.eventLink) && (
-			<div className="flex flex-wrap gap-2 mt-1">
+			<div className="relative flex flex-wrap gap-2 mt-1">
 				{league.website && (
 					<a
 						href={league.website}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="btn btn-secondary text-xs py-1.5 px-3"
-						onClick={(e) => e.stopPropagation()}
 					>
 						League Website
 					</a>
@@ -54,7 +53,6 @@ const LeagueInfo: React.FC<LeagueInfoProps> = ({ league }) => (
 						target="_blank"
 						rel="noopener noreferrer"
 						className="btn btn-secondary text-xs py-1.5 px-3"
-						onClick={(e) => e.stopPropagation()}
 					>
 						Event Page
 					</a>

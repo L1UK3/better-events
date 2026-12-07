@@ -18,7 +18,7 @@ const controlClass = cn(
 	"py-3 px-3.5 rounded-md border border-border-color text-sm",
 	"bg-bg-card text-text-main w-full",
 	"transition-[background-color,border-color] duration-150",
-	"ease-out focus:outline-none focus:border-secondary",
+	"ease-out focus:border-secondary",
 	"focus:shadow-[0_0_0_3px_rgba(49,104,177,0.15)]",
 );
 
