@@ -32,7 +32,7 @@ function RankingsPage() {
 			<section
 				className={cn(
 					"relative flex min-h-0 w-full flex-1 animate-swipe-up flex-col",
-					"border border-border-color bg-bg-card shadow-main",
+					"rounded-lg border border-border-color bg-bg-card shadow-main",
 					"lg:h-[min(800px,calc(100dvh-102px))] lg:flex-none",
 				)}
 			>

@@ -255,6 +255,7 @@ html.dark {
 	background-color: var(--color-bg-card);
 	border: 1.5px solid var(--card-color);
 	color: var(--color-text-main);
+	border-radius: var(--radius-sm);
 	transition:
 		background-color var(--dur-short) var(--ease-out),
 		border-color var(--dur-short) var(--ease-out),

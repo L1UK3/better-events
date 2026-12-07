@@ -90,7 +90,7 @@ function SchedulePage() {
 			<h1 className="sr-only">Events Schedule UK</h1>
 			<div
 				className={cn(
-					"z-10 mb-4 flex shrink-0 flex-col gap-3 border-2",
+					"z-10 mb-4 flex shrink-0 flex-col gap-3 rounded-lg border-2",
 					"border-border-color bg-bg-main p-3.5",
 				)}
 			>
