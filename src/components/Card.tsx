@@ -8,7 +8,7 @@ export default function Card({
 	return (
 		<section
 			className={cn(
-				"border-2 border-border-color bg-bg-card p-4 shadow-main",
+				"rounded-lg border-2 border-border-color bg-bg-card p-4 shadow-main",
 				"sm:p-5",
 				className,
 			)}
