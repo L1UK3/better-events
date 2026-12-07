@@ -5,7 +5,7 @@ import { useSettings } from "#/context/SettingsContext";
 import { cn } from "#/lib/utils";
 import {
 	ADMIN_NAV_ITEM,
-	CLERK_SIGN_IN_APPEARANCE,
+	getClerkSignInAppearance,
 	getSectionTitle,
 	isNavItemActive,
 	NAV_ITEMS,
@@ -83,7 +83,10 @@ export function Header() {
 						</>
 					)}
 					{isLoaded && !isSignedIn && (
-						<SignInButton mode="modal" appearance={CLERK_SIGN_IN_APPEARANCE}>
+						<SignInButton
+							mode="modal"
+							appearance={getClerkSignInAppearance(darkMode)}
+						>
 							<button
 								type="button"
 								className={cn("hidden sm:inline-flex", ACTION_BUTTON_CLASS)}

@@ -1,3 +1,4 @@
+import { dark } from "@clerk/themes";
 import { Calendar, MapPin, ShieldAlert, Trophy } from "lucide-react";
 
 /**
@@ -48,9 +49,15 @@ export function getSectionTitle(path: string): string {
 	return item?.label ?? NAV_ITEMS[0].label;
 }
 
-/** Clerk sign-in modal appearance: hides the "sign up" footer link. */
-export const CLERK_SIGN_IN_APPEARANCE = {
-	elements: {
-		footerAction: { display: "none" as const },
-	},
-};
+/**
+ * Clerk sign-in modal appearance: follows the site theme and hides the
+ * "sign up" footer link.
+ */
+export function getClerkSignInAppearance(darkMode: boolean) {
+	return {
+		baseTheme: darkMode ? dark : undefined,
+		elements: {
+			footerAction: { display: "none" as const },
+		},
+	};
+}
