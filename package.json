@@ -60,7 +60,7 @@
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "^2.6.9",
-		"@cloudflare/vite-plugin": "^1.72.0",
+		"@cloudflare/vite-plugin": "^2.0.0",
 		"@tanstack/devtools-vite": "^0.8.7",
 		"@tanstack/react-devtools": "0.10.15",
 		"@tanstack/react-router-devtools": "1.167.4",
@@ -75,7 +75,7 @@
 		"tsx": "^4.23.15",
 		"typescript": "^7.0.2",
 		"vite": "^8.3.8",
-		"wrangler": "^4.168.0"
+		"wrangler": "^4.172.0"
 	},
 	"allowScripts": {
 		"esbuild@0.25.12": true,
