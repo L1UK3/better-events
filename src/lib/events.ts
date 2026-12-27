@@ -6,11 +6,18 @@ import type {
 	ScheduleEvent,
 } from "#/types/domain";
 
+/**
+ * Selected values per filter. An event must match every filter, by matching
+ * any of that filter's values; an absent or empty filter matches everything.
+ */
 export interface EventFilters {
-	league?: number;
-	eventType?: string;
-	game?: string;
+	leagues?: number[];
+	eventTypes?: string[];
+	games?: string[];
 }
+
+const allows = <T>(selected: T[] | undefined, value: T) =>
+	!selected?.length || selected.includes(value);
 
 export function createLeagueMap(leagues: League[]): LeagueMap {
 	return Object.fromEntries(leagues.map((league) => [league.leagueId, league]));
@@ -20,16 +27,11 @@ export function matchesFilters(
 	event: ScheduleEvent,
 	filters: EventFilters,
 ): boolean {
-	if (filters.league !== undefined && event.leagueId !== filters.league) {
-		return false;
-	}
-	if (filters.eventType && event.eventType !== filters.eventType) {
-		return false;
-	}
-	if (filters.game && event.game !== filters.game && event.game !== "ALL") {
-		return false;
-	}
-	return true;
+	return (
+		allows(filters.leagues, event.leagueId) &&
+		allows(filters.eventTypes, event.eventType) &&
+		(event.game === "ALL" || allows(filters.games, event.game))
+	);
 }
 
 export function groupByDate(events: ScheduleEvent[]): EventsByDate {

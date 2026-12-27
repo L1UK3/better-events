@@ -15,10 +15,17 @@
 //   A11Y_CHROMIUM_PATH    use this Chromium binary instead of Playwright's own
 //   A11Y_SKIP_BUILD=1     reuse the existing dist/ build
 
-import { type ChildProcess, execFileSync, spawn } from "node:child_process";
-import { existsSync, writeFileSync } from "node:fs";
+import type { ChildProcess } from "node:child_process";
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
+import {
+	assertSeeded,
+	prepareLocalData,
+	runScript,
+	startVite,
+	stopServer,
+	waitForServer,
+} from "../lib/local-app.ts";
 import { allowlist, evaluateRoute, type RouteEvaluation } from "./allowlist.ts";
 
 // Public pages. /schedule and /events redirect to "/" today; they stay in the
@@ -31,67 +38,6 @@ type Theme = (typeof THEMES)[number];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const PORT = 4173;
-// Dummy Clerk keys. The publishable key decodes to "clerk.example.com$".
-// Public pages render without a Clerk session, so no real instance is needed.
-// The keys use the production format on purpose: a development-format key makes
-// Clerk redirect every new browser to its hosted handshake page, which a
-// hermetic test cannot follow.
-const DUMMY_PUBLISHABLE_KEY = "pk_live_Y2xlcmsuZXhhbXBsZS5jb20k";
-const DUMMY_SECRET_KEY = "sk_live_dummy";
-
-const run = (command: string, args: string[]) =>
-	execFileSync(command, args, {
-		stdio: ["ignore", "inherit", "inherit"],
-		env: {
-			...process.env,
-			VITE_CLERK_PUBLISHABLE_KEY:
-				process.env.VITE_CLERK_PUBLISHABLE_KEY || DUMMY_PUBLISHABLE_KEY,
-		},
-	});
-
-function prepareLocalApp(): void {
-	// The Worker reads its secrets from .dev.vars. Never overwrite a real one.
-	if (!existsSync(".dev.vars")) {
-		writeFileSync(
-			".dev.vars",
-			`CLERK_SECRET_KEY=${DUMMY_SECRET_KEY}\nVITE_CLERK_PUBLISHABLE_KEY=${DUMMY_PUBLISHABLE_KEY}\n`,
-		);
-	}
-	run("npm", ["run", "db:migrate:local"]);
-	run("npm", ["run", "db:seed:local"]);
-	if (process.env.A11Y_SKIP_BUILD !== "1") run("npm", ["run", "build"]);
-}
-
-async function waitForServer(baseUrl: string): Promise<void> {
-	const deadline = Date.now() + 60_000;
-	while (Date.now() < deadline) {
-		try {
-			const res = await fetch(`${baseUrl}/api/health`);
-			if (res.ok) return;
-		} catch {
-			// not listening yet
-		}
-		await new Promise((r) => setTimeout(r, 500));
-	}
-	throw new Error(`Server did not become ready at ${baseUrl}`);
-}
-
-function startPreview(): ChildProcess {
-	return spawn(
-		"npx",
-		["vite", "preview", "--port", String(PORT), "--strictPort"],
-		{
-			stdio: ["ignore", "ignore", "inherit"],
-			// Own process group, so `npx` and the server it starts stop together.
-			detached: true,
-			env: {
-				...process.env,
-				VITE_CLERK_PUBLISHABLE_KEY:
-					process.env.VITE_CLERK_PUBLISHABLE_KEY || DUMMY_PUBLISHABLE_KEY,
-			},
-		},
-	);
-}
 
 type PageResult = {
 	route: string;
@@ -186,16 +132,18 @@ async function main(): Promise<void> {
 	let server: ChildProcess | undefined;
 	let baseUrl = process.env.A11Y_BASE_URL;
 	if (!baseUrl) {
-		prepareLocalApp();
+		prepareLocalData();
+		if (process.env.A11Y_SKIP_BUILD !== "1") runScript("build");
 		baseUrl = `http://127.0.0.1:${PORT}`;
-		server = startPreview();
+		server = startVite("preview", PORT);
 	}
 	try {
 		await waitForServer(baseUrl);
+		if (server) await assertSeeded(baseUrl);
 		const ok = report(await scan(baseUrl));
 		process.exitCode = ok ? 0 : 1;
 	} finally {
-		if (server?.pid) process.kill(-server.pid);
+		stopServer(server);
 	}
 }
 

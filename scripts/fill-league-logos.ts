@@ -10,11 +10,10 @@
 //   npx tsx scripts/fill-league-logos.ts --local --force    # also replace existing logos
 //   npm run db:logos:local                                  # shortcut for --local
 
-import { execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
 import { parseArgs } from "node:util";
+import { d1Execute, d1Query } from "./lib/d1-cli.ts";
 import {
 	type FetchLike,
 	findLogo,
@@ -45,28 +44,6 @@ if (!Number.isInteger(timeoutMs) || timeoutMs <= 0) {
 }
 
 const target = args.remote ? "--remote" : "--local";
-// Resolved from this file so wrangler finds the app config from any directory.
-const wranglerConfig = relative(
-	process.cwd(),
-	fileURLToPath(new URL("../wrangler.jsonc", import.meta.url)),
-);
-
-function d1(...extra: string[]): string {
-	return execFileSync(
-		"npx",
-		[
-			"wrangler",
-			"d1",
-			"execute",
-			"better_events",
-			target,
-			"-c",
-			wranglerConfig,
-			...extra,
-		],
-		{ encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
-	);
-}
 
 interface LeagueRow {
 	id: number;
@@ -79,20 +56,15 @@ function readLeagues(): Map<
 	number,
 	{ name: string; logo: string | null; links: string[] }
 > {
-	const out = d1(
-		"--json",
-		"--command",
+	const rows = d1Query<LeagueRow>(
+		target,
 		"SELECT l.id, l.name, l.logo, e.ticketLink FROM leagues l LEFT JOIN events e ON e.leagueId = l.id AND e.ticketLink IS NOT NULL ORDER BY l.id",
 	);
-	// Skip any banner text wrangler prints before the JSON payload.
-	const parsed = JSON.parse(out.slice(out.indexOf("["))) as {
-		results: LeagueRow[];
-	}[];
 	const leagues = new Map<
 		number,
 		{ name: string; logo: string | null; links: string[] }
 	>();
-	for (const row of parsed[0]?.results ?? []) {
+	for (const row of rows) {
 		let league = leagues.get(row.id);
 		if (!league) {
 			league = { name: row.name, logo: row.logo, links: [] };
@@ -138,7 +110,7 @@ async function main() {
 	console.log(
 		`Applying ${args.out} to ${args.remote ? "remote" : "local"} D1...`,
 	);
-	d1(`--file=${args.out}`);
+	d1Execute(target, `--file=${args.out}`);
 	console.log("Done.");
 }
 

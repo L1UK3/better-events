@@ -10,12 +10,14 @@ import type { EventTypeMap, League, ScheduleEvent } from "#/types/domain";
  * @property events - A mapping of date keys (YYYY-MM-DD) to arrays of events for those dates.
  * @property leagueMap - A mapping of league IDs to league details for branding.
  * @property types - A mapping of event type keys to their display names or icons.
+ * @property latestFirst - Lists the latest date at the top instead of the earliest.
  */
 export interface ListViewProps {
 	month?: string;
 	events: Record<string, ScheduleEvent[]>;
 	leagueMap: Record<number, League>;
 	types: EventTypeMap;
+	latestFirst?: boolean;
 	onEdit?: (event: ScheduleEvent) => void;
 	onDelete?: (event: ScheduleEvent) => void;
 	onExclude?: (event: ScheduleEvent) => void;
@@ -33,6 +35,7 @@ const ListView: React.FC<ListViewProps> = ({
 	events,
 	leagueMap,
 	types,
+	latestFirst = false,
 	onEdit,
 	onDelete,
 	onExclude,
@@ -43,13 +46,11 @@ const ListView: React.FC<ListViewProps> = ({
 	>(null);
 
 	const sortedDates = useMemo(() => {
-		const dateKeys = Object.keys(events);
-		if (month) {
-			const prefix = `${month}-`;
-			return dateKeys.filter((dateKey) => dateKey.startsWith(prefix)).sort();
-		}
-		return dateKeys.sort();
-	}, [events, month]);
+		const dateKeys = Object.keys(events)
+			.filter((dateKey) => !month || dateKey.startsWith(`${month}-`))
+			.sort();
+		return latestFirst ? dateKeys.reverse() : dateKeys;
+	}, [events, month, latestFirst]);
 
 	const handleToggleEvent = useCallback((eventId: number | string) => {
 		setExpandedEventId((prev) => (prev === eventId ? null : eventId));

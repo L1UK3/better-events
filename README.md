@@ -33,6 +33,14 @@ npm run dev                     # http://localhost:3000
 
 `.env.local` needs `VITE_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from the [Clerk dashboard](https://dashboard.clerk.com).
 
+### Secrets in the dev container
+
+**GitHub Codespaces:** add your keys once as [Codespaces secrets](https://github.com/settings/codespaces) and give this repository access to them. GitHub stores them encrypted and passes them to every new or rebuilt codespace, where `scripts/write-env-local.ts` writes them to the git-ignored `.env.local`. The names are those in `.env.example`, and GitHub suggests them under **New with options**. After you change a secret, restart the codespace; if `.env.local` already exists it is kept, so delete it and run `npx tsx scripts/write-env-local.ts` to refresh it.
+
+**Local dev container:** fill in `.env.local` once. It lives in the project folder on your machine, not in the container, so a rebuild keeps it. If you chose **Clone Repository in Container Volume**, it lasts as long as that volume. The file is plain text, so keep it out of backups you share.
+
+Never commit a real key. Use a Clerk development instance, not the production one.
+
 ## Scripts
 
 | Script                      | What it does                                                                                             |
@@ -43,6 +51,7 @@ npm run dev                     # http://localhost:3000
 | `npm run check`             | Biome lint and format check                                                                              |
 | `npm run typecheck`         | TypeScript type-check                                                                                    |
 | `npm run a11y`              | Builds the app and runs axe accessibility checks on every public page (see below)                        |
+| `npm run e2e:location`      | Checks the localised schedule in a browser with spoofed locations                                        |
 | `npm run deploy`            | Builds and deploys to Cloudflare                                                                         |
 | `npm run db:generate`       | Generates a SQL migration from `src/db/schema.ts`                                                        |
 | `npm run db:migrate:local`  | Applies migrations to the local D1 database                                                              |
@@ -50,6 +59,7 @@ npm run dev                     # http://localhost:3000
 | `npm run db:seed:local`     | Seeds the local D1 database with sample leagues, recurring/one-off events relative to today, and players |
 | `npm run db:seed`           | Generates `.seed/seed.sql` with sample dates relative to today without applying                          |
 | `npm run db:logos:local`    | Fills missing league logos in local D1 from registration-site favicons                                   |
+| `npm run db:colours:local`  | Fills missing league colours in local D1 from the most prominent colour of each logo                     |
 | `npm run db:studio`         | Opens Drizzle Studio on the local database                                                               |
 | `npm run cf-typegen`        | Regenerates `worker-configuration.d.ts`                                                                  |
 
@@ -60,6 +70,12 @@ npm run dev                     # http://localhost:3000
 It needs no real secrets: it creates a git-ignored `.dev.vars` with dummy Clerk keys if you have none, and never overwrites an existing one. CI runs it on every pull request.
 
 The check fails on any violation that is not in `e2e/a11y/allowlist.ts`. Each entry there names a route and an axe rule, a reason and the issue that will fix it. Delete the entry when the fix lands; the check warns about entries that no longer match anything.
+
+## Location and the localised schedule
+
+With the visitor's agreement, the schedule hides events that are too far away. Their location is rounded to about 1 km and kept in `localStorage`, not in a cookie: browsers send cookies with every request, and the location must never reach the server. All distances are worked out in the browser. The answer to the prompt expires after 30 days, whether it was yes or no. If you change `src/features/location/locationStore.ts`, keep the wording in `LocationConsent.tsx` accurate.
+
+`npm run e2e:location` tests this against `vite dev` on a seeded local D1, with spoofed locations in Cardiff and Swansea. Like the accessibility checks, it needs a Chromium but no real secrets.
 
 ## Project layout
 

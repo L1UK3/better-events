@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	compareEventsLatestFirst,
 	EVENT_TYPE_LABELS,
 	isDateMarkerType,
 	isOfficialEvent,
@@ -100,6 +101,34 @@ describe("compareEventsForSchedule & sortEventsForSchedule", () => {
 
 		const single = [makeEvent()];
 		assert.equal(sortEventsForSchedule(single), single);
+	});
+});
+
+describe("compareEventsLatestFirst", () => {
+	const order = (events: ScheduleEvent[]) =>
+		[...events].sort(compareEventsLatestFirst).map((e) => e.id);
+
+	it("puts the latest date first", () => {
+		assert.deepEqual(
+			order([
+				makeEvent({ id: 1, date: "2026-11-24", eventType: "CUP" }),
+				makeEvent({ id: 2, date: "2026-11-25" }),
+			]),
+			[2, 1],
+		);
+	});
+
+	it("keeps the type hierarchy within a day, latest start first", () => {
+		assert.deepEqual(
+			order([
+				makeEvent({ id: 1, startTime: "20:00" }),
+				makeEvent({ id: 2, eventType: "CUP", startTime: "10:00" }),
+				makeEvent({ id: 3, eventType: "CUP", startTime: "13:00" }),
+				makeEvent({ id: 4, eventType: "CUP", startTime: undefined }),
+				makeEvent({ id: 5, eventType: "REGIONAL", startTime: "09:00" }),
+			]),
+			[5, 3, 2, 4, 1],
+		);
 	});
 });
 

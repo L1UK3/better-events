@@ -9,9 +9,10 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
-import { type ReactNode, Suspense } from "react";
+import { type ReactNode, Suspense, useEffect } from "react";
 import { Header } from "#/components/Header";
 import { MobileNavBar } from "#/components/MobileNavBar";
+import { schedulePreload } from "#/components/markerScenePreload";
 import { SuspenseLoader } from "#/components/SuspenseLoader";
 import { SettingsProvider } from "#/context/SettingsContext";
 import { SITE_NAME, websiteJsonLd } from "#/lib/seo";
@@ -84,6 +85,8 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function RootLayout() {
+	// Ready the 3D page loader for later navigations.
+	useEffect(schedulePreload, []);
 	return (
 		<SettingsProvider initialDarkMode={isDarkModeCookie(readCookieHeader())}>
 			<div className="appRoot">

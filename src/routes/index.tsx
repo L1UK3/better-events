@@ -5,6 +5,9 @@ import Filters from "#/features/calendar/components/Filters";
 import ListView from "#/features/calendar/components/ListView";
 import NavBar from "#/features/calendar/components/NavBar";
 import SelectedDaySection from "#/features/calendar/components/SelectedDaySection";
+import { DistanceButton } from "#/features/location/components/DistanceButton";
+import { LocationPrompt } from "#/features/location/components/LocationPrompt";
+import { useReach } from "#/features/location/locationStore";
 import { resultsMessage } from "#/features/schedule/resultsMessage";
 import { getSchedule } from "#/features/schedule/schedule.functions";
 import {
@@ -75,9 +78,10 @@ function SchedulePage() {
 		[league, type, game],
 	);
 	const leagueMap = useMemo(() => createLeagueMap(leagues), [leagues]);
+	const isInReach = useReach(leagueMap);
 	const schedule = useMemo(
-		() => selectSchedule(events, filters, month, selectedDay),
-		[events, filters, month, selectedDay],
+		() => selectSchedule(events, filters, month, selectedDay, isInReach),
+		[events, filters, month, selectedDay, isInReach],
 	);
 
 	const resultCount = Object.values(schedule.list).reduce(
@@ -88,6 +92,7 @@ function SchedulePage() {
 	return (
 		<div className="flex flex-col animate-swipe-up">
 			<h1 className="sr-only">Events Schedule UK</h1>
+			<LocationPrompt />
 			<div
 				className={cn(
 					"z-10 mb-4 flex shrink-0 flex-col gap-3 rounded-lg border-2",
@@ -109,7 +114,15 @@ function SchedulePage() {
 					filters={filters}
 					onFilterChange={changeFilter}
 					onClear={clearFilters}
-				/>
+				>
+					<DistanceButton />
+				</Filters>
+				{isInReach && (
+					<p className="text-xs text-text-muted">
+						Showing events near you. {schedule.outOfReach} more this month{" "}
+						{schedule.outOfReach === 1 ? "is" : "are"} outside your distances.
+					</p>
+				)}
 				<p role="status" className="sr-only">
 					{resultsMessage(resultCount, `${monthName} ${year}`)}
 				</p>
@@ -151,6 +164,7 @@ function SchedulePage() {
 						events={schedule.list}
 						leagueMap={leagueMap}
 						types={types}
+						latestFirst
 					/>
 				)}
 			</div>

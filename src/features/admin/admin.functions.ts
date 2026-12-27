@@ -15,6 +15,7 @@ import { authMiddleware } from "#/features/auth/auth.middleware";
 import { normalizeEventType } from "#/lib/event-types";
 import { isMonthKey, isValidCalendarDate } from "#/lib/month";
 import type { League, ScheduleEvent } from "#/types/domain";
+import { checkCoordinates } from "./coordinates";
 
 /** A one-off event id, or `"<seriesId>:<YYYY-MM-DD>"` for a series occurrence. */
 type EventId = ScheduleEvent["id"];
@@ -122,6 +123,7 @@ export const handleEventSubmit = createServerFn({ method: "POST" })
 		if (!Number.isInteger(input.leagueId) || input.leagueId <= 0) {
 			throw new Error("A valid league is required");
 		}
+		checkCoordinates(input.latitude, input.longitude);
 		if (input.id !== undefined) parseEventId(input.id);
 		return input;
 	})
@@ -138,6 +140,9 @@ export const handleEventSubmit = createServerFn({ method: "POST" })
 				"description",
 				"prizes",
 				"entryFee",
+				"venue",
+				"latitude",
+				"longitude",
 			]),
 		};
 

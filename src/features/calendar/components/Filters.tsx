@@ -1,8 +1,8 @@
 import type React from "react";
 
 import type { EventFilters } from "#/lib/events";
-import { cn } from "#/lib/utils";
 import type { EventTypeMap, League } from "#/types/domain";
+import { FilterListbox } from "./FilterListbox";
 
 /**
  * Properties for the Filters component, enabling users to refine the list of displayed events.
@@ -10,68 +10,23 @@ import type { EventTypeMap, League } from "#/types/domain";
  * @property leagues - Array of available leagues to filter by.
  * @property types - Mapping of event types to their associated games for selection.
  * @property filters - The current state of active filter selections.
- * @property onFilterChange - Callback function triggered when a filter value is updated.
+ * @property onFilterChange - Callback given the filter that changed and its new selection.
  * @property onClear - Callback function to reset all active filters to their default state.
+ * @property children - Extra controls shown beside the clear button.
  */
 export interface FiltersProps {
 	leagues: League[];
 	types: EventTypeMap;
 	filters: EventFilters;
-	onFilterChange: (name: keyof EventFilters, value: string) => void;
+	onFilterChange: (changed: EventFilters) => void;
 	onClear: () => void;
+	children?: React.ReactNode;
 }
 
 const GAMES = ["TCG", "VGC", "GO"];
 
-interface FilterSelectProps {
-	id: string;
-	label: string;
-	allLabel: string;
-	value: string | number | undefined;
-	options: { value: string | number; label: string }[];
-	onChange: (value: string) => void;
-	className: string;
-}
-
-function FilterSelect({
-	id,
-	label,
-	allLabel,
-	value,
-	options,
-	onChange,
-	className,
-}: FilterSelectProps) {
-	return (
-		<div className={cn("w-full sm:flex-1 flex flex-col", className)}>
-			<label htmlFor={id} className="sr-only">
-				{label}
-			</label>
-			<select
-				id={id}
-				className={cn(
-					"py-1.5 px-2.5 rounded-md border border-control-border text-xs",
-					"sm:text-sm bg-bg-card text-text-main",
-					"transition-[background-color,border-color] duration-150 ease-out",
-					"focus:outline-none focus:border-secondary focus:ring-3",
-					"focus:ring-secondary/15 w-full cursor-pointer",
-				)}
-				value={value ?? ""}
-				onChange={(e) => onChange(e.target.value)}
-			>
-				<option value="">{allLabel}</option>
-				{options.map((option) => (
-					<option key={option.value} value={option.value}>
-						{option.label}
-					</option>
-				))}
-			</select>
-		</div>
-	);
-}
-
 /**
- * Filters component provides dropdown menus to filter events by league, event type, and game category.
+ * Filters component provides dropdown menus to filter events by any number of leagues, event types and games.
  * @param props - The properties passed to the component including leagues, types, current filters, and change handlers.
  * @returns JSX.Element
  */
@@ -81,45 +36,48 @@ const Filters: React.FC<FiltersProps> = ({
 	filters,
 	onFilterChange,
 	onClear,
+	children,
 }) => {
 	return (
 		<div
 			className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 w-full"
 			id="view-filters"
 		>
-			<FilterSelect
+			<FilterListbox
 				id="league-filter"
 				label="Filter by League"
-				allLabel="All Leagues"
-				className="sm:min-w-37.5"
-				value={filters.league}
+				noun="Leagues"
+				className="col-span-2 sm:min-w-37.5"
+				selected={filters.leagues ?? []}
 				options={leagues.map((l) => ({ value: l.leagueId, label: l.name }))}
-				onChange={(value) => onFilterChange("league", value)}
+				onChange={(leagues) => onFilterChange({ leagues })}
 			/>
-			<FilterSelect
+			<FilterListbox
 				id="type-filter"
 				label="Filter by Event Type"
-				allLabel="All Event Types"
+				noun="Event Types"
+				listClassName="min-w-52"
 				className="sm:min-w-37.5"
-				value={filters.eventType}
+				selected={filters.eventTypes ?? []}
 				options={Object.keys(types).map((eventType) => ({
 					value: eventType,
 					label: types[eventType]
 						? `[${types[eventType]}] ${eventType}`
 						: eventType,
 				}))}
-				onChange={(value) => onFilterChange("eventType", value)}
+				onChange={(eventTypes) => onFilterChange({ eventTypes })}
 			/>
-			<FilterSelect
+			<FilterListbox
 				id="game-filter"
 				label="Filter by Game"
-				allLabel="All Games"
+				noun="Games"
 				className="sm:min-w-27.5"
-				value={filters.game}
+				selected={filters.games ?? []}
 				options={GAMES.map((game) => ({ value: game, label: game }))}
-				onChange={(value) => onFilterChange("game", value)}
+				onChange={(games) => onFilterChange({ games })}
 			/>
 
+			{children}
 			<button
 				type="button"
 				className="btn btn-primary py-1.5 w-full sm:w-auto sm:shrink-0 sm:min-w-20"

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	filterPatch,
+	filtersFromSearch,
 	selectDayPatch,
 	selectedDayKey,
 	validateScheduleSearch,
@@ -61,10 +62,35 @@ describe("validateScheduleSearch", () => {
 	});
 });
 
+describe("multi-value filters", () => {
+	const filters = (search: Record<string, unknown>) =>
+		filtersFromSearch(validateScheduleSearch(search));
+
+	it("reads single-value links as before", () => {
+		assert.deepEqual(filters({ league: 7, type: "CUP", game: "TCG" }), {
+			leagues: [7],
+			eventTypes: ["CUP"],
+			games: ["TCG"],
+		});
+	});
+
+	it("reads comma-separated and repeated params, without duplicates", () => {
+		assert.deepEqual(
+			filters({ league: "1,2,x,2", type: ["CUP", "CHALLENGE"], game: "" }),
+			{ leagues: [1, 2], eventTypes: ["CUP", "CHALLENGE"], games: [] },
+		);
+	});
+
+	it("drops a filter with no valid value", () => {
+		assert.equal(validateScheduleSearch({ league: "x,-1" }).league, undefined);
+	});
+});
+
 describe("filterPatch", () => {
-	it("maps filter controls to search keys, clearing on empty", () => {
-		assert.deepEqual(filterPatch("league", "3"), { league: 3 });
-		assert.deepEqual(filterPatch("eventType", ""), { type: undefined });
-		assert.deepEqual(filterPatch("game", "VGC"), { game: "VGC" });
+	it("patches only the changed filter, clearing on empty", () => {
+		assert.deepEqual(filterPatch({ leagues: [3] }), { league: 3 });
+		assert.deepEqual(filterPatch({ leagues: [3, 4] }), { league: "3,4" });
+		assert.deepEqual(filterPatch({ eventTypes: [] }), { type: undefined });
+		assert.deepEqual(filterPatch({ games: ["VGC", "GO"] }), { game: "VGC,GO" });
 	});
 });

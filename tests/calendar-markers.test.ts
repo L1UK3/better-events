@@ -40,7 +40,7 @@ describe("Calendar date markers (TCG sets & VGC regulations)", () => {
 		// Filter for league 1, which excludes normalEvent
 		const selection = selectSchedule(
 			[releaseEvent, regEvent, normalEvent],
-			{ league: 1 },
+			{ leagues: [1] },
 			"2026-11",
 			undefined,
 		);

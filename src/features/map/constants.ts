@@ -13,6 +13,12 @@ export const DEFAULT_CENTER = {
 export const DEFAULT_ZOOM = 6.4;
 
 /**
+ * Below this zoom level league markers collapse to dots. At this level the
+ * map shows about one region, such as South Wales, so the icons have room.
+ */
+export const DOT_ZOOM_THRESHOLD = 9;
+
+/**
  * The geographical bounds of mainland UK and Northern Ireland, used to
  * restrict the map's panning and zooming.
  */

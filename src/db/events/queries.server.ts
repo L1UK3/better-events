@@ -1,10 +1,10 @@
-import { and, eq, gte, lt, sql } from "drizzle-orm";
+import { and, eq, getTableColumns, gte, isNotNull, lt, sql } from "drizzle-orm";
 import { EVENT_TYPE_LABELS, sortEventsForSchedule } from "#/lib/event-types";
 import { eventDateKey, shiftMonth } from "#/lib/month";
 import type { ScheduleData, ScheduleEvent } from "#/types/domain";
 import { getDb } from "../client.server";
 import { queryLeagues } from "../leagues/queries.server";
-import type { LeagueValues } from "../leagues/schema";
+import { type LeagueValues, leagues } from "../leagues/schema";
 import { queryRegs } from "../regs/queries.server";
 import { querySets } from "../sets/queries.server";
 import { withoutNulls } from "../utils";
@@ -34,6 +34,25 @@ async function queryMonthsEvents(
 async function queryGridEvents(month: string): Promise<ScheduleEvent[]> {
 	const months = [shiftMonth(month, -1), month, shiftMonth(month, 1)];
 	return sortEventsForSchedule(await queryMonthsEvents(months));
+}
+
+/** Championship Series events dated `from` or later that have coordinates. */
+export async function queryLocatedSeriesEvents(
+	from: string,
+): Promise<ScheduleEvent[]> {
+	const rows = await getDb()
+		.select(getTableColumns(events))
+		.from(events)
+		.innerJoin(leagues, eq(events.leagueId, leagues.id))
+		.where(
+			and(
+				eq(leagues.isChampionshipSeries, true),
+				gte(events.date, from),
+				isNotNull(events.latitude),
+				isNotNull(events.longitude),
+			),
+		);
+	return sortEventsForSchedule(rows.map(withoutNulls));
 }
 
 /** Events dated in `period` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`). */

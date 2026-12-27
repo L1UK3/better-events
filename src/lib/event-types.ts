@@ -69,6 +69,22 @@ export function sortEventsForSchedule(
 }
 
 /**
+ * Order of the schedule page's event lists: latest date first and, within a
+ * day, the same type hierarchy as `compareEventsForSchedule` with the latest
+ * start time first inside each type.
+ */
+export function compareEventsLatestFirst(
+	a: ScheduleEvent,
+	b: ScheduleEvent,
+): number {
+	return (
+		eventDateKey(b).localeCompare(eventDateKey(a)) ||
+		rankOf(a.eventType) - rankOf(b.eventType) ||
+		(b.startTime ?? "").localeCompare(a.startTime ?? "")
+	);
+}
+
+/**
  * Date markers are calendar entries for set legality, set release and
  * regulation changes. They belong to no league and are not played.
  */

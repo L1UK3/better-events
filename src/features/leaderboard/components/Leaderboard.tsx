@@ -1,6 +1,7 @@
 import React from "react";
 import { cn } from "#/lib/utils";
 import type { LeaderboardPosition } from "#/types/domain";
+import { RANKINGS_COLUMNS } from "./grid";
 import { LeaderboardPodium } from "./leaderboard-podium";
 import { podiumTier } from "./podium-tiers";
 import { RankBadge } from "./RankBadge";
@@ -16,13 +17,17 @@ interface LeaderboardProps {
 }
 
 const LeaderboardHeader = () => (
-	<th className="py-2 px-3 text-right pr-4">Championship Points</th>
+	<th className="py-2 px-3 text-right pr-4 min-[993px]:pr-8">
+		Championship Points
+	</th>
 );
 
 const LeaderboardMetrics: React.FC<{ player: LeaderboardPosition }> = ({
 	player,
 }) => (
-	<td className="py-1.5 px-3 text-right pr-4 text-sm font-bold">{player.cp}</td>
+	<td className="py-1.5 px-3 text-right pr-4 text-sm font-bold min-[993px]:pr-8">
+		{player.cp}
+	</td>
 );
 
 const Leaderboard: React.FC<LeaderboardProps> = ({
@@ -35,11 +40,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
 			className={cn(
 				"grid min-h-0 w-full flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]",
 				"animate-swipe-up",
-				showPodium &&
-					cn(
-						"min-[993px]:grid-cols-[minmax(240px,0.75fr)_minmax(0,1.75fr)]",
-						"min-[993px]:grid-rows-1",
-					),
+				showPodium && cn(RANKINGS_COLUMNS, "min-[993px]:grid-rows-1"),
 			)}
 		>
 			{showPodium ? (
@@ -47,8 +48,8 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
 					players={sortedPlayers}
 					className={cn(
 						"min-h-full shrink-0 border-border-color pb-4 pt-6",
-						"min-[993px]:flex min-[993px]:items-center",
-						"min-[993px]:justify-center min-[993px]:pb-0 min-[993px]:pt-0",
+						"min-[993px]:rounded-bl-lg min-[993px]:border-r",
+						"min-[993px]:bg-bg-main/40 min-[993px]:px-8 min-[993px]:pb-0",
 					)}
 				/>
 			) : null}
@@ -58,7 +59,10 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
 					"min-h-0 min-w-0 overflow-auto border-border-color bg-bg-card",
 					"shadow-xs",
 					showPodium
-						? "rounded-b-lg border-t min-[993px]:rounded-bl-none"
+						? cn(
+								"rounded-b-lg border-t min-[993px]:rounded-bl-none",
+								"min-[993px]:border-t-0",
+							)
 						: "rounded-b-lg",
 				)}
 			>
