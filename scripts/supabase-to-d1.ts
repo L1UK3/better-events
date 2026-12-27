@@ -201,7 +201,7 @@ function convert(data: Export): {
 			warn(`events ${e.id}: skipped, league ${e.leagueId} does not exist`);
 			continue;
 		}
-		rows.events.push(toEventRow("events", e, false, warn));
+		rows.events.push(toEventRow(e, warn));
 	}
 	// D1 does not store recurrence, so importing a weekly series would publish
 	// it as a single event.

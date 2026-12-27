@@ -11,7 +11,6 @@ export type Warn = (message: string) => void;
 
 // Supabase used the pokedata GUID as events.id. D1 assigns new integer ids and
 // keeps the GUID here so the pokedata sync can still spot events it has seen.
-// weekly_events ids were plain sequence numbers, so they are not kept.
 export const EVENT_GUID_COLUMN = "pokedataGuid";
 
 const DEFAULT_EVENT_TYPE = "NON-PREMIER"; // EventFormModal default
@@ -57,18 +56,10 @@ function requiredText(
 	return fallback;
 }
 
-/**
- * Converts one Supabase event (from `events` or `weekly_events`) into a D1
- * events row. Only `events` rows keep their GUID.
- */
-export function toEventRow(
-	table: string,
-	e: SourceRow,
-	isRecurring: boolean,
-	warn: Warn,
-): Row {
-	const context = `${table} ${e.id}`;
-	const row: Row = {
+/** Converts one row of the Supabase `events` table into a D1 events row. */
+export function toEventRow(e: SourceRow, warn: Warn): Row {
+	const context = `events ${e.id}`;
+	return {
 		leagueId: e.leagueId,
 		name: e.name,
 		date: e.date,
@@ -86,11 +77,7 @@ export function toEventRow(
 		description: e.description,
 		prizes: e.prizes,
 		entryFee: e.entryFee,
-		isRecurring,
 		excludedDates: toDateList(e.excludedDates, context, warn),
+		[EVENT_GUID_COLUMN]: String(e.id),
 	};
-	if (EVENT_GUID_COLUMN && table === "events") {
-		row[EVENT_GUID_COLUMN] = String(e.id);
-	}
-	return row;
 }
