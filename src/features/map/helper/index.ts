@@ -1,8 +1,17 @@
 import type { MarkerData } from "#/features/map/types/markerData";
 import type { League } from "#/types/domain";
+import { DOT_ZOOM_THRESHOLD } from "../constants";
 
 /** Brand colour for a league that has not set one. */
 export const DEFAULT_BRAND_COLOR = "#e31d23";
+
+/** Marker colour for a league without a brand colour. It follows the theme. */
+export const FALLBACK_MARKER_COLOR = "var(--color-primary)";
+
+/** Whether league markers show as dots at a zoom level. */
+export function showsDots(zoom: number): boolean {
+	return zoom < DOT_ZOOM_THRESHOLD;
+}
 
 /**
  * A league's venue as a map position, or null when the league has no
@@ -24,7 +33,7 @@ export function mapLeaguesToMarkers(leagues: League[]): MarkerData[] {
 				id: league.leagueId,
 				position,
 				name: league.name,
-				brandColor: league.brandColor ?? DEFAULT_BRAND_COLOR,
+				brandColor: league.brandColor || FALLBACK_MARKER_COLOR,
 				logo: league.logo,
 			},
 		];

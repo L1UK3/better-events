@@ -6,12 +6,12 @@ import {
 	Map as GoogleMap,
 } from "@vis.gl/react-google-maps";
 import type React from "react";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useSettings } from "#/context/SettingsContext";
 import { cn } from "#/lib/utils";
 import type { League } from "#/types/domain";
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from "../constants";
-import { getSelectedLeague, mapLeaguesToMarkers } from "../helper";
+import { getSelectedLeague, mapLeaguesToMarkers, showsDots } from "../helper";
 import MapHandler, { type CameraSnapshot } from "../helper/MapHandler";
 import InfoBox from "./InfoBox";
 import LeagueMarker from "./LeagueMarker";
@@ -63,6 +63,9 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 	// the camera across that rebuild, so the view stays put.
 	const cameraRef = useRef<CameraSnapshot | null>(null);
 
+	// Only the crossing matters, so other zoom changes do not render again.
+	const [isDotView, setIsDotView] = useState(() => showsDots(DEFAULT_ZOOM));
+
 	const markers = useMemo(() => mapLeaguesToMarkers(leagues), [leagues]);
 	const selectedLeague = useMemo(
 		() => getSelectedLeague(leagues, selectedLeagueId),
@@ -104,6 +107,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 					mapId={mapId}
 					colorScheme={colorScheme}
 					onClick={clearSelection}
+					onZoomChanged={(e) => setIsDotView(showsDots(e.detail.zoom))}
 					streetViewControl={false}
 					mapTypeControl={false}
 					fullscreenControl={false}
@@ -117,6 +121,9 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 								position={marker.position}
 								title={marker.name}
 								zIndex={isSelected ? 1000 : undefined}
+								// A pin's tail points at the venue; a dot sits on it.
+								anchorLeft="-50%"
+								anchorTop={isDotView ? "-50%" : "-100%"}
 								collisionBehavior={
 									CollisionBehavior.REQUIRED_AND_HIDES_OPTIONAL
 								}
@@ -125,7 +132,11 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 									onLeagueSelect(marker.id);
 								}}
 							>
-								<LeagueMarker marker={marker} isSelected={isSelected} />
+								<LeagueMarker
+									marker={marker}
+									isSelected={isSelected}
+									isDot={isDotView}
+								/>
 							</AdvancedMarker>
 						);
 					})}
@@ -133,6 +144,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 					{showInfoWindow && selectedLeague && (
 						<InfoBox
 							selectedLeague={selectedLeague}
+							isDot={isDotView}
 							onCloseClick={clearSelection}
 						/>
 					)}

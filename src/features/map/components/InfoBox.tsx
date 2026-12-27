@@ -3,10 +3,16 @@ import type React from "react";
 import { cn } from "#/lib/utils";
 import type { League } from "#/types/domain";
 import { DEFAULT_BRAND_COLOR, getLeaguePosition } from "../helper";
-import { SELECTED_MARKER_HEIGHT } from "./LeagueMarker";
+import { SELECTED_DOT_OFFSET, SELECTED_MARKER_HEIGHT } from "./LeagueMarker";
+
+// Constants, because a new array makes the info window open again.
+const ABOVE_MARKER: [number, number] = [0, -SELECTED_MARKER_HEIGHT];
+const ABOVE_DOT: [number, number] = [0, -SELECTED_DOT_OFFSET];
 
 interface InfoBoxProps {
 	selectedLeague: League;
+	/** Whether the marker below shows as a dot. */
+	isDot: boolean;
 	onCloseClick: () => void;
 }
 
@@ -14,16 +20,20 @@ interface InfoBoxProps {
  * InfoBox renders the Google Map InfoWindow popup card detailing a selected league,
  * styling links and actions with the league's brand color.
  */
-const InfoBox: React.FC<InfoBoxProps> = ({ selectedLeague, onCloseClick }) => {
+const InfoBox: React.FC<InfoBoxProps> = ({
+	selectedLeague,
+	isDot,
+	onCloseClick,
+}) => {
 	const position = getLeaguePosition(selectedLeague);
 	if (!position) return null;
 
-	const brandColor = selectedLeague.brandColor ?? DEFAULT_BRAND_COLOR;
+	const brandColor = selectedLeague.brandColor || DEFAULT_BRAND_COLOR;
 
 	return (
 		<InfoWindow
 			position={position}
-			pixelOffset={[0, -SELECTED_MARKER_HEIGHT]}
+			pixelOffset={isDot ? ABOVE_DOT : ABOVE_MARKER}
 			onCloseClick={onCloseClick}
 		>
 			<div
