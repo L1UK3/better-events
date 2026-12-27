@@ -9,7 +9,7 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
 	REGIONAL: "📍 Regional",
 	INTERNATIONAL: "🌍 International",
 	WORLDS: "🌍 Worlds",
-	"NON-PREMIER": "🎴 Non-Premier",
+	"NON-PREMIER": "Non-Premier",
 	LEGALITY: "✅ New TCG set legal",
 	RELEASE: "📦 TCG set release day",
 	REGULATION: "📜 New VGC regulation legal",
