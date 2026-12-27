@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { MapPin, X } from "lucide-react";
 import { useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useModalFocus } from "#/lib/focus-trap";
@@ -28,41 +28,38 @@ function DistanceSettings({
 	choice: LocationChoice;
 	limits: DistanceLimits;
 }) {
+	const locationId = useId();
+	const limitsId = useId();
 	const { isPending, error, request } = useLocationRequest();
 
 	return (
-		<div className="flex flex-col gap-5">
-			<p className="text-sm text-text-muted">
-				Only events within these distances are shown, measured in a straight
-				line. Events at venues we can't place are always shown.
-			</p>
-			<div className="flex flex-col gap-2">
-				{DISTANCE_GROUPS.map(({ id, label }) => (
-					<DistanceSlider
-						key={id}
-						label={label}
-						limit={limits[id]}
-						onChange={(limit) => setLimits({ ...limits, [id]: limit })}
-					/>
-				))}
-			</div>
-			<button
-				type="button"
-				className="btn btn-secondary min-h-11"
-				onClick={resetLimits}
+		<div className="flex flex-col gap-4">
+			<section
+				aria-labelledby={locationId}
+				className={cn(
+					"flex flex-col gap-3 rounded-lg border border-border-color",
+					"bg-bg-main p-3.5",
+				)}
 			>
-				Reset to defaults
-			</button>
-			<div className="flex flex-col gap-3 border-t border-border-color pt-4">
-				<h3 className="text-sm font-bold text-text-darker">Your location</h3>
-				<p className="text-sm text-text-muted">
-					Saved only on this device, rounded to about 1 km, and used until{" "}
-					{formatExpiry(choice)}. Clearing it also deletes your distances.
-				</p>
-				<div className="grid grid-cols-2 gap-2.5">
+				<div className="flex items-start gap-2.5">
+					<MapPin
+						aria-hidden="true"
+						className="mt-0.5 size-4 shrink-0 text-secondary"
+					/>
+					<div className="flex flex-col gap-0.5">
+						<h3 id={locationId} className="text-sm font-bold text-text-darker">
+							Using your location
+						</h3>
+						<p className="text-xs text-text-muted">
+							Saved only on this device, to about 1 km, until{" "}
+							{formatExpiry(choice)}. Clearing it also resets your distances.
+						</p>
+					</div>
+				</div>
+				<div className="grid grid-cols-2 gap-2">
 					<button
 						type="button"
-						className="btn btn-secondary min-h-11"
+						className="btn btn-secondary min-h-10"
 						disabled={isPending}
 						onClick={request}
 					>
@@ -70,7 +67,7 @@ function DistanceSettings({
 					</button>
 					<button
 						type="button"
-						className="btn btn-secondary min-h-11"
+						className="btn btn-secondary min-h-10"
 						onClick={declineLocation}
 					>
 						Clear location
@@ -82,7 +79,38 @@ function DistanceSettings({
 				>
 					{error}
 				</p>
-			</div>
+			</section>
+			<section aria-labelledby={limitsId}>
+				<div className="flex items-center justify-between gap-3">
+					<h3 id={limitsId} className="text-sm font-bold text-text-darker">
+						How far would you travel?
+					</h3>
+					<button
+						type="button"
+						className={cn(
+							"min-h-6 cursor-pointer text-xs font-bold text-secondary",
+							"underline-offset-2 hover:underline",
+						)}
+						onClick={resetLimits}
+					>
+						Reset to defaults
+					</button>
+				</div>
+				<div className="mt-1 divide-y divide-border-color">
+					{DISTANCE_GROUPS.map(({ id, label }) => (
+						<DistanceSlider
+							key={id}
+							label={label}
+							limit={limits[id]}
+							onChange={(limit) => setLimits({ ...limits, [id]: limit })}
+						/>
+					))}
+				</div>
+				<p className="mt-1 text-xs text-text-muted">
+					Measured in a straight line. Events at venues we can't place are
+					always shown.
+				</p>
+			</section>
 		</div>
 	);
 }
@@ -95,6 +123,8 @@ export function DistanceDialog({ onClose }: { onClose: () => void }) {
 	const titleId = useId();
 	const dialogRef = useRef<HTMLDivElement>(null);
 	const location = useLocationState();
+	const choice = location?.choice;
+	const isGranted = choice?.status === "granted";
 	useModalFocus(dialogRef, onClose);
 
 	return createPortal(
@@ -146,15 +176,23 @@ export function DistanceDialog({ onClose }: { onClose: () => void }) {
 					</button>
 				</header>
 				<div className="min-h-0 overflow-y-auto overscroll-contain p-4">
-					{location?.choice?.status === "granted" ? (
-						<DistanceSettings
-							choice={location.choice}
-							limits={location.limits}
-						/>
+					{location && choice?.status === "granted" ? (
+						<DistanceSettings choice={choice} limits={location.limits} />
 					) : (
 						<LocationConsent onDecline={onClose} />
 					)}
 				</div>
+				{isGranted && (
+					<footer className="border-t border-border-color p-4">
+						<button
+							type="button"
+							className="btn btn-primary min-h-11 w-full"
+							onClick={onClose}
+						>
+							Done
+						</button>
+					</footer>
+				)}
 			</div>
 		</div>,
 		document.body,
