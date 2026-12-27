@@ -1,6 +1,5 @@
-import { Pause } from "lucide-react";
 import type React from "react";
-import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useMemo, useRef } from "react";
 import Cell from "#/features/calendar/components/Cell";
 import { isSpecialDay } from "#/features/schedule/select";
 import { localDateKey, monthGrid } from "#/lib/month";
@@ -46,7 +45,6 @@ const CalendarView: React.FC<CalendarViewProps> = ({
 }) => {
 	const today = useMemo(() => new Date(), []);
 	const todayKey = localDateKey(today);
-	const [isMarkerPaused, setIsMarkerPaused] = useState(false);
 	const wrapperRef = useRef<HTMLDivElement>(null);
 
 	const cells = useMemo(() => monthGrid(monthKey), [monthKey]);
@@ -103,25 +101,8 @@ const CalendarView: React.FC<CalendarViewProps> = ({
 					containerRef={wrapperRef}
 					selectedDateKey={selectedDateKey}
 					todayKey={todayKey}
-					isPaused={isMarkerPaused}
 				/>
 			</Suspense>
-			{/* The marker moves for as long as the page is open, so it needs a way
-			    to stop it (WCAG 2.2.2). Reduced motion already keeps it still. */}
-			<button
-				type="button"
-				aria-pressed={isMarkerPaused}
-				onClick={() => setIsMarkerPaused((paused) => !paused)}
-				className={cn(
-					"flex min-h-6 w-full shrink-0 cursor-pointer items-center justify-center",
-					"gap-1.5 py-1 text-xs font-semibold text-text-muted",
-					"transition-colors duration-150 hover:text-text-main",
-					"focus-visible:-outline-offset-2 motion-reduce:hidden",
-				)}
-			>
-				<Pause aria-hidden="true" className="size-3" />
-				Pause marker animation
-			</button>
 		</div>
 	);
 };

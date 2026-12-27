@@ -19,13 +19,11 @@ import { useReducedMotion } from "#/lib/useReducedMotion";
  * @property containerRef - Ref to the calendar grid element the ActiveMarker hovers over.
  * @property selectedDateKey - The dateKey of the currently selected day (YYYY-MM-DD), or undefined.
  * @property todayKey - The dateKey for today, used as the resting spot when nothing is selected.
- * @property isPaused - Whether the visitor has paused the marker's motion.
  */
 export interface ActiveMarkerOverlayProps {
 	containerRef: React.RefObject<HTMLDivElement | null>;
 	selectedDateKey: string | undefined;
 	todayKey: string;
-	isPaused: boolean;
 }
 
 const ROTATION_SPEED = 1.4;
@@ -33,7 +31,7 @@ const ROTATION_SPEED = 1.4;
 /**
  * ActiveMarkerOverlay renders a small 3D ActiveMarker that hovers above the calendar grid,
  * spinning gently and hopping in an arc to sit above whichever day is selected.
- * It stays still when paused or when the visitor prefers reduced motion.
+ * It stays still when the visitor prefers reduced motion.
  * Motion lives in `createMarkerMotion`; this component only adapts it to
  * three.js, the DOM and requestAnimationFrame.
  */
@@ -41,17 +39,16 @@ const ActiveMarkerOverlay: React.FC<ActiveMarkerOverlayProps> = ({
 	containerRef,
 	selectedDateKey,
 	todayKey,
-	isPaused,
 }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const activeKeyRef = useRef<string>(selectedDateKey ?? todayKey);
 
 	const reducedMotion = useReducedMotion();
-	const isStillRef = useRef(isPaused || reducedMotion);
+	const isStillRef = useRef(reducedMotion);
 
 	useEffect(() => {
-		isStillRef.current = isPaused || reducedMotion;
-	}, [isPaused, reducedMotion]);
+		isStillRef.current = reducedMotion;
+	}, [reducedMotion]);
 
 	useEffect(() => {
 		activeKeyRef.current = selectedDateKey ?? todayKey;
