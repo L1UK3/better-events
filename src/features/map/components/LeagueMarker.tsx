@@ -96,6 +96,7 @@ const LeagueMarker: React.FC<LeagueMarkerProps> = ({
 					/>
 				) : (
 					<span
+						aria-hidden="true"
 						className={cn(
 							"text-[11px] font-extrabold tracking-tight",
 							"text-[color-mix(in_oklch,var(--brand-color)_70%,black)]",

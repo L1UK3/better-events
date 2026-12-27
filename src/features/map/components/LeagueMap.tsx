@@ -6,7 +6,7 @@ import {
 	Map as GoogleMap,
 } from "@vis.gl/react-google-maps";
 import type React from "react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { useSettings } from "#/context/SettingsContext";
 import { cn } from "#/lib/utils";
 import type { League } from "#/types/domain";
@@ -57,6 +57,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 	const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 	// An empty value must fall back too, so this uses || rather than ??.
 	const mapId = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || FALLBACK_MAP_ID;
+	const descriptionId = useId();
 	const { darkMode } = useSettings();
 	const colorScheme = darkMode ? ColorScheme.DARK : ColorScheme.LIGHT;
 
@@ -66,6 +67,10 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 
 	// Only the crossing matters, so other zoom changes do not render again.
 	const [isDotView, setIsDotView] = useState(() => showsDots(DEFAULT_ZOOM));
+
+	// The league last opened from its marker. Opening it from the list leaves
+	// keyboard focus in the list instead of moving it to the info window.
+	const [openedOnMapId, setOpenedOnMapId] = useState<number | null>(null);
 
 	const markers = useMemo(() => mapLeaguesToMarkers(leagues), [leagues]);
 	const selectedLeague = useMemo(
@@ -100,7 +105,14 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 
 	return (
 		<APIProvider apiKey={apiKey}>
-			<div className="relative w-full h-full overflow-hidden">
+			<section
+				aria-label="Map of leagues"
+				aria-describedby={descriptionId}
+				className="relative w-full h-full overflow-hidden"
+			>
+				<p id={descriptionId} className="sr-only">
+					The leagues list on this page has the same leagues as text.
+				</p>
 				<GoogleMap
 					defaultCenter={DEFAULT_CENTER}
 					defaultZoom={DEFAULT_ZOOM}
@@ -132,6 +144,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 								}
 								onClick={(e) => {
 									e.domEvent?.stopPropagation();
+									setOpenedOnMapId(marker.id);
 									onLeagueSelect(marker.id);
 								}}
 							>
@@ -148,6 +161,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 						<InfoBox
 							selectedLeague={selectedLeague}
 							isDot={isDotView}
+							shouldFocus={openedOnMapId === selectedLeagueId}
 							onCloseClick={clearSelection}
 						/>
 					)}
@@ -161,7 +175,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 					/>
 				</GoogleMap>
 				<MapControls />
-			</div>
+			</section>
 		</APIProvider>
 	);
 };

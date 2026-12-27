@@ -13,6 +13,8 @@ interface InfoBoxProps {
 	selectedLeague: League;
 	/** Whether the marker below shows as a dot. */
 	isDot: boolean;
+	/** Move focus into the info box, for a selection made on the map. */
+	shouldFocus: boolean;
 	onCloseClick: () => void;
 }
 
@@ -23,6 +25,7 @@ interface InfoBoxProps {
 const InfoBox: React.FC<InfoBoxProps> = ({
 	selectedLeague,
 	isDot,
+	shouldFocus,
 	onCloseClick,
 }) => {
 	const position = getLeaguePosition(selectedLeague);
@@ -34,6 +37,8 @@ const InfoBox: React.FC<InfoBoxProps> = ({
 		<InfoWindow
 			position={position}
 			pixelOffset={isDot ? ABOVE_DOT : ABOVE_MARKER}
+			ariaLabel={selectedLeague.name}
+			shouldFocus={shouldFocus}
 			onCloseClick={onCloseClick}
 		>
 			<div
@@ -44,7 +49,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({
 					{selectedLeague.logo && (
 						<img
 							src={selectedLeague.logo}
-							alt={selectedLeague.name}
+							alt=""
 							width="28"
 							height="28"
 							loading="lazy"
@@ -65,7 +70,8 @@ const InfoBox: React.FC<InfoBoxProps> = ({
 				</div>
 				{selectedLeague.location && (
 					<p className="m-0 mb-2.5 text-[13px] text-[#475569]">
-						📍 {selectedLeague.location}
+						<span className="sr-only">Location: </span>
+						{selectedLeague.location}
 					</p>
 				)}
 				<div className="flex gap-3 border-t border-[#e2e8f0] pt-2 mt-2">
