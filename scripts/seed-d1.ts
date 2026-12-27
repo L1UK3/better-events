@@ -230,7 +230,7 @@ async function main() {
 			name: "Prerelease: Next Generation Expansion",
 			date: formatDate(addDays(today, 14)),
 			startTime: "13:00",
-			eventType: "PRERELEASE",
+			eventType: "PRE-RELEASE",
 			game: "TCG",
 			ticketLink: "https://firestormgames.co.uk/events/prerelease",
 			description:
