@@ -23,7 +23,7 @@ export function DistanceSlider({
 	const stop = DISTANCE_STOPS.indexOf(limit);
 
 	return (
-		<div className="py-2.5">
+		<div className="pt-2">
 			<div className="flex items-center justify-between gap-3 text-sm">
 				<label htmlFor={id} className="font-semibold text-text-darker">
 					{label}
