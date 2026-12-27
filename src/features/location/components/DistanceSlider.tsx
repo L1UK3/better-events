@@ -1,4 +1,6 @@
+import type React from "react";
 import { useId } from "react";
+import { cn } from "#/lib/utils";
 import { DISTANCE_STOPS, type DistanceLimit, formatLimit } from "../distances";
 
 interface DistanceSliderProps {
@@ -17,14 +19,22 @@ export function DistanceSlider({
 	onChange,
 }: DistanceSliderProps) {
 	const id = useId();
+	const lastStop = DISTANCE_STOPS.length - 1;
+	const stop = DISTANCE_STOPS.indexOf(limit);
 
 	return (
-		<div>
-			<div className="flex items-baseline justify-between gap-3 text-sm">
+		<div className="py-2.5">
+			<div className="flex items-center justify-between gap-3 text-sm">
 				<label htmlFor={id} className="font-semibold text-text-darker">
 					{label}
 				</label>
-				<span aria-hidden="true" className="shrink-0 text-text-muted">
+				<span
+					aria-hidden="true"
+					className={cn(
+						"shrink-0 rounded-full bg-bg-card-hover px-2.5 py-0.5 text-xs",
+						"font-bold tabular-nums text-text-darker",
+					)}
+				>
 					{formatLimit(limit)}
 				</span>
 			</div>
@@ -32,12 +42,15 @@ export function DistanceSlider({
 				id={id}
 				type="range"
 				min={0}
-				max={DISTANCE_STOPS.length - 1}
+				max={lastStop}
 				step={1}
-				value={DISTANCE_STOPS.indexOf(limit)}
+				value={stop}
 				aria-valuetext={formatLimit(limit)}
 				onChange={(e) => onChange(DISTANCE_STOPS[e.target.valueAsNumber])}
-				className="h-9 w-full cursor-pointer accent-primary-solid"
+				className="range"
+				style={
+					{ "--fill": `${(stop / lastStop) * 100}%` } as React.CSSProperties
+				}
 			/>
 		</div>
 	);
