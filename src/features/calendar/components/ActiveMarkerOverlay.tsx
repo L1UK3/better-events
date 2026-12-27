@@ -11,6 +11,7 @@ import {
 	markerMetrics,
 	type Point,
 } from "#/features/calendar/utils/markerMotion";
+import { useReducedMotion } from "#/lib/useReducedMotion";
 // import { playMarkerPop } from '#/features/calendar/utils/playMarkerPop';
 
 /**
@@ -18,11 +19,13 @@ import {
  * @property containerRef - Ref to the calendar grid element the ActiveMarker hovers over.
  * @property selectedDateKey - The dateKey of the currently selected day (YYYY-MM-DD), or undefined.
  * @property todayKey - The dateKey for today, used as the resting spot when nothing is selected.
+ * @property isPaused - Whether the visitor has paused the marker's motion.
  */
 export interface ActiveMarkerOverlayProps {
 	containerRef: React.RefObject<HTMLDivElement | null>;
 	selectedDateKey: string | undefined;
 	todayKey: string;
+	isPaused: boolean;
 }
 
 const ROTATION_SPEED = 1.4;
@@ -30,6 +33,7 @@ const ROTATION_SPEED = 1.4;
 /**
  * ActiveMarkerOverlay renders a small 3D ActiveMarker that hovers above the calendar grid,
  * spinning gently and hopping in an arc to sit above whichever day is selected.
+ * It stays still when paused or when the visitor prefers reduced motion.
  * Motion lives in `createMarkerMotion`; this component only adapts it to
  * three.js, the DOM and requestAnimationFrame.
  */
@@ -37,9 +41,17 @@ const ActiveMarkerOverlay: React.FC<ActiveMarkerOverlayProps> = ({
 	containerRef,
 	selectedDateKey,
 	todayKey,
+	isPaused,
 }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const activeKeyRef = useRef<string>(selectedDateKey ?? todayKey);
+
+	const reducedMotion = useReducedMotion();
+	const isStillRef = useRef(isPaused || reducedMotion);
+
+	useEffect(() => {
+		isStillRef.current = isPaused || reducedMotion;
+	}, [isPaused, reducedMotion]);
 
 	useEffect(() => {
 		activeKeyRef.current = selectedDateKey ?? todayKey;
@@ -68,7 +80,10 @@ const ActiveMarkerOverlay: React.FC<ActiveMarkerOverlayProps> = ({
 		const ball = new THREE.Group();
 		scene.add(ball);
 
-		const motion = createMarkerMotion(/* { onHop: playMarkerPop } */);
+		const motion = createMarkerMotion({
+			// onHop: playMarkerPop,
+			isStill: () => isStillRef.current,
+		});
 		let viewHeight = 1;
 
 		// The resting spot for the active day in camera space (y-up): the
@@ -136,8 +151,10 @@ const ActiveMarkerOverlay: React.FC<ActiveMarkerOverlayProps> = ({
 			frameId = requestAnimationFrame(animate);
 			if (!modelReady) return;
 
-			ball.rotation.y += 0.016 * ROTATION_SPEED;
-			ball.rotation.x = Math.sin(now * 0.0012) * 0.12;
+			if (!isStillRef.current) {
+				ball.rotation.y += 0.016 * ROTATION_SPEED;
+				ball.rotation.x = Math.sin(now * 0.0012) * 0.12;
+			}
 
 			// Only re-evaluate the resting spot when the selected day actually
 			// changes (or the very first time) -- recomputing it every frame
