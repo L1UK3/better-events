@@ -50,6 +50,7 @@ npm run dev                     # http://localhost:3000
 | `npm run db:seed:local`     | Seeds the local D1 database with sample leagues, recurring/one-off events relative to today, and players |
 | `npm run db:seed`           | Generates `.seed/seed.sql` with sample dates relative to today without applying                          |
 | `npm run db:logos:local`    | Fills missing league logos in local D1 from registration-site favicons                                   |
+| `npm run db:colours:local`  | Fills missing league colours in local D1 from the most prominent colour of each logo                     |
 | `npm run db:studio`         | Opens Drizzle Studio on the local database                                                               |
 | `npm run cf-typegen`        | Regenerates `worker-configuration.d.ts`                                                                  |
 

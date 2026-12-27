@@ -1,5 +1,7 @@
 // Picks a league's brand colour from the pixels of its logo.
 
+import { sqlValue } from "./d1-sql.ts";
+
 /** Pixels more transparent than this do not count. */
 const MIN_ALPHA = 128;
 /** Every channel at or above this reads as white. */
@@ -74,4 +76,19 @@ export function prominentColour(rgba: Uint8Array): string | null {
 			.toString(16)
 			.padStart(2, "0");
 	return `#${hex(shade.r)}${hex(shade.g)}${hex(shade.b)}`;
+}
+
+/**
+ * One `UPDATE` per league. Each repeats the "still empty" check, so a colour an
+ * admin sets while the script runs is not overwritten.
+ */
+export function updateBrandColoursSql(
+	updates: { id: number; brandColor: string }[],
+): string {
+	return updates
+		.map(
+			({ id, brandColor }) =>
+				`UPDATE \`leagues\` SET \`brandColor\` = ${sqlValue(brandColor)} WHERE \`id\` = ${sqlValue(id)} AND trim(coalesce(\`brandColor\`, '')) = '';\n`,
+		)
+		.join("");
 }

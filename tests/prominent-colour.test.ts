@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { prominentColour } from "../scripts/lib/prominent-colour.ts";
+import {
+	prominentColour,
+	updateBrandColoursSql,
+} from "../scripts/lib/prominent-colour.ts";
 
 type Rgba = [number, number, number, number];
 
@@ -55,5 +58,15 @@ describe("prominentColour", () => {
 	it("returns null when no usable colour remains", () => {
 		assert.equal(prominentColour(image([WHITE, 9], [BLACK, 9])), null);
 		assert.equal(prominentColour(new Uint8Array()), null);
+	});
+});
+
+describe("updateBrandColoursSql", () => {
+	it("only fills a colour that is still empty", () => {
+		assert.equal(
+			updateBrandColoursSql([{ id: 3, brandColor: "#e31d23" }]),
+			"UPDATE `leagues` SET `brandColor` = '#e31d23' WHERE `id` = 3 AND trim(coalesce(`brandColor`, '')) = '';\n",
+		);
+		assert.equal(updateBrandColoursSql([]), "");
 	});
 });
