@@ -62,8 +62,8 @@ describe("buildDailyDigest", () => {
 			[
 				"## 📅 Tomorrow's events\n-# Thu 29 Oct\n",
 				"**🏅 Challenge** · TCG · Cardiff Dragon Guild",
-				"**🎴 Non-Premier** · TCG · Mana Haven Cardiff",
-				"**🎴 Non-Premier** · VGC · Mana Haven Cardiff",
+				"**Non-Premier** · TCG · Mana Haven Cardiff",
+				"**Non-Premier** · VGC · Mana Haven Cardiff",
 				FOOTER,
 			].join("\n"),
 		);
@@ -102,8 +102,8 @@ describe("buildDailyDigest", () => {
 				"",
 				"**🏅 Challenge** · TCG · Cardiff Dragon Guild",
 				"**🏆 Cup** · TCG · Cardiff Dragon Guild",
-				"**🎴 Non-Premier** · VGC · Mana Haven Cardiff",
-				"**🎴 Non-Premier** · TCG · Mana Haven Cardiff",
+				"**Non-Premier** · VGC · Mana Haven Cardiff",
+				"**Non-Premier** · TCG · Mana Haven Cardiff",
 				FOOTER,
 			].join("\n"),
 		);
