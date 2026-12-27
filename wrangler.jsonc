@@ -1,3 +1,5 @@
+// Only for wrangler commands (type generation and D1). The app is built and
+// deployed from cloudflare.config.ts. See docs/deployments.md.
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "better-events",

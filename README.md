@@ -107,4 +107,6 @@ npm run db:migrate:remote
 npm run deploy
 ```
 
-Set production secrets once with `npx wrangler secret put CLERK_SECRET_KEY`. After changing `wrangler.jsonc` or the environment variables, run `npm run cf-typegen`.
+Set production secrets once with `npx wrangler secret put CLERK_SECRET_KEY`. Worker settings live in `cloudflare.config.ts`. When you change its bindings, change them in `wrangler.jsonc` too and run `npm run cf-typegen`.
+
+Pushes to `main` and `preview/**` can deploy from GitHub Actions. See [docs/deployments.md](docs/deployments.md).

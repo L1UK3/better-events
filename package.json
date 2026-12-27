@@ -33,7 +33,7 @@
 		"check": "biome check --write",
 		"typecheck": "npm run cf-typegen && tsc --noEmit",
 		"test": "tsx --test \"tests/**/*.test.ts\" \"src/**/*.test.ts\" \"tests/**/*.test.tsx\"",
-		"deploy": "npm run build && wrangler deploy",
+		"deploy": "cf deploy --mode production",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate:local": "wrangler d1 migrations apply better_events --local -c wrangler.local.jsonc --persist-to .cloudflare/state",
 		"db:migrate:remote": "wrangler d1 migrations apply better_events --remote",

@@ -6,6 +6,16 @@ A branch that targets `main` directly uses a type prefix and a kebab-case
 name: `feat/discord`, `fix/db`, `chore/deps`. The prefixes match the
 conventional-commit types used in commit messages.
 
+## Preview branches
+
+`preview/<branch-name>` deploys to the preview Worker when pushed. No other
+branch except `main` deploys anywhere. Keep the full name of the branch you are
+previewing, slashes included: `feat/discord` becomes `preview/feat/discord`.
+
+Preview branches are for deploying only: open the pull request from the
+original branch, and delete the preview branch when you are done. See
+`docs/deployments.md`.
+
 ## Feature trees
 
 A feature that is split across several branches gets its own namespace. The
