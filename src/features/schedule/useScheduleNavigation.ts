@@ -2,6 +2,11 @@ import { useState } from "react";
 import type { EventFilters } from "#/lib/events";
 import { currentMonthKey, shiftMonth, todayDateKey } from "#/lib/month";
 import {
+	rememberFilters,
+	useRememberedFilters,
+	visitStorage,
+} from "./rememberedFilters";
+import {
 	CLEARED_FILTERS,
 	filterPatch,
 	type ScheduleSearch,
@@ -52,6 +57,13 @@ export function useScheduleNavigation(
 	// the month that is about to be replaced.
 	const arrived = swipe?.month === month && swipe.view === view;
 
+	useRememberedFilters(search, updateSearch);
+	const setFilters = (patch: ScheduleSearch) => {
+		const storage = visitStorage();
+		if (storage) rememberFilters(storage, { ...search, ...patch });
+		updateSearch(patch);
+	};
+
 	return {
 		view,
 		swipeClass: swipe && arrived ? SWIPE_CLASS[swipe.direction] : "",
@@ -82,7 +94,7 @@ export function useScheduleNavigation(
 		},
 		selectDay: (dateKey: string) =>
 			updateSearch(selectDayPatch(search.day, month, dateKey)),
-		changeFilter: (changed: EventFilters) => updateSearch(filterPatch(changed)),
-		clearFilters: () => updateSearch(CLEARED_FILTERS),
+		changeFilter: (changed: EventFilters) => setFilters(filterPatch(changed)),
+		clearFilters: () => setFilters(CLEARED_FILTERS),
 	};
 }
