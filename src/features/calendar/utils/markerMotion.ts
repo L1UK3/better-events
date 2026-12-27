@@ -43,13 +43,20 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
  * (replacing any earlier queued one) instead of redirecting mid-air.
  * Pure: time is passed in, so it can be driven by tests as well as rAF.
  */
-export function createMarkerMotion(options: { onHop?: () => void } = {}) {
+export function createMarkerMotion(
+	options: {
+		onHop?: () => void;
+		/** While true the marker does not bob, and moves without a hop. */
+		isStill?: () => boolean;
+	} = {},
+) {
 	let base: Point | null = null;
 	let last: Point = { x: 0, y: 0 };
 	let jumpFrom: Point = { x: 0, y: 0 };
 	let jumpStart = 0;
 	let jumping = false;
 	let queued: Point | null = null;
+	const isStill = options.isStill ?? (() => false);
 
 	const startHop = (from: Point, to: Point, now: number) => {
 		jumpFrom = from;
@@ -72,7 +79,8 @@ export function createMarkerMotion(options: { onHop?: () => void } = {}) {
 
 		/** Hop to `target`, or queue it if a hop is already in flight. */
 		hopTo(target: Point, now: number) {
-			if (jumping) queued = target;
+			if (isStill()) this.snap(target);
+			else if (jumping) queued = target;
 			else startHop(last, target, now);
 		},
 
@@ -83,6 +91,8 @@ export function createMarkerMotion(options: { onHop?: () => void } = {}) {
 			viewHeight: number,
 		): MarkerFrame | null {
 			if (!base) return null;
+			// Motion was turned off mid-hop: land at the final destination.
+			if (jumping && isStill()) this.snap(queued ?? base);
 
 			let x = base.x;
 			let y = base.y;
@@ -105,7 +115,7 @@ export function createMarkerMotion(options: { onHop?: () => void } = {}) {
 						startHop(base, next, now);
 					}
 				}
-			} else {
+			} else if (!isStill()) {
 				y += Math.sin(now * IDLE_SPEED) * metrics.idleAmplitude;
 			}
 
