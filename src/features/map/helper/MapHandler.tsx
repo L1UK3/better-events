@@ -28,6 +28,8 @@ interface MapHandlerProps {
 	defaultZoom: number;
 	/** Holds the last camera position. The parent owns it, so it outlives this component. */
 	cameraRef: React.RefObject<CameraSnapshot | null>;
+	/** Called with every new zoom level. Keep it stable between renders. */
+	onZoomChange: (zoom: number) => void;
 	/** Pixels to show the selection above the map's centre, for example above a bottom sheet. */
 	focusOffsetY?: number;
 }
@@ -44,10 +46,25 @@ const MapHandler: React.FC<MapHandlerProps> = ({
 	defaultCenter,
 	defaultZoom,
 	cameraRef,
+	onZoomChange,
 	focusOffsetY = 0,
 }) => {
 	const map = useMap();
 	const targetKey = target?.key ?? null;
+
+	// This listens before the effect below moves the camera. The map's own
+	// onZoomChanged prop attaches later, so it would miss that change.
+	useEffect(() => {
+		if (!map) return;
+
+		const report = () => {
+			const zoom = map.getZoom();
+			if (zoom !== undefined) onZoomChange(zoom);
+		};
+		report();
+		const listener = map.addListener("zoom_changed", report);
+		return () => listener.remove();
+	}, [map, onZoomChange]);
 
 	useEffect(() => {
 		if (!map) return;

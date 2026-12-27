@@ -90,6 +90,10 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 
 	// Only the crossing matters, so other zoom changes do not render again.
 	const [isDotView, setIsDotView] = useState(() => showsDots(DEFAULT_ZOOM));
+	const handleZoomChange = useCallback(
+		(zoom: number) => setIsDotView(showsDots(zoom)),
+		[],
+	);
 
 	// The selection last made on a marker. Selecting from the list leaves
 	// keyboard focus in the list instead of moving it to the info window.
@@ -157,7 +161,6 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 					mapId={mapId}
 					colorScheme={colorScheme}
 					onClick={clearSelection}
-					onZoomChanged={(e) => setIsDotView(showsDots(e.detail.zoom))}
 					streetViewControl={false}
 					mapTypeControl={false}
 					fullscreenControl={false}
@@ -241,6 +244,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 						defaultCenter={DEFAULT_CENTER}
 						defaultZoom={DEFAULT_ZOOM}
 						cameraRef={cameraRef}
+						onZoomChange={handleZoomChange}
 						focusOffsetY={focusOffsetY}
 					/>
 				</GoogleMap>
