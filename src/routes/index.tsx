@@ -151,6 +151,7 @@ function SchedulePage() {
 						events={schedule.list}
 						leagueMap={leagueMap}
 						types={types}
+						latestFirst
 					/>
 				)}
 			</div>
