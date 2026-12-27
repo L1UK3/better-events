@@ -7,13 +7,12 @@ import {
 	getNationalRankings,
 	getRankings,
 } from "#/features/rankings/rankings.functions";
-import { currentSeason } from "#/features/rankings/season";
+import { currentSeason, parseSeason } from "#/features/rankings/season";
 import {
 	nationalSeasons,
 	parseRankingsView,
 	type RankingsView,
 } from "#/features/rankings/view";
-import { optionalString } from "#/lib/search";
 import { PAGE_TITLES, pageMeta } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
@@ -36,7 +35,7 @@ const TABS: (Tab & { id: RankingsView })[] = [
 
 export const Route = createFileRoute("/rankings")({
 	validateSearch: (search): { season?: string; view?: "national" } => ({
-		season: optionalString(search.season),
+		season: parseSeason(search.season),
 		view: parseRankingsView(search.view),
 	}),
 	loaderDeps: ({ search }) => ({
