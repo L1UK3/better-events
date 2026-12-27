@@ -33,6 +33,14 @@ npm run dev                     # http://localhost:3000
 
 `.env.local` needs `VITE_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from the [Clerk dashboard](https://dashboard.clerk.com).
 
+### Secrets in the dev container
+
+**GitHub Codespaces:** add your keys once as [Codespaces secrets](https://github.com/settings/codespaces) and give this repository access to them. GitHub stores them encrypted and passes them to every new or rebuilt codespace, where `scripts/write-env-local.ts` writes them to the git-ignored `.env.local`. The names are those in `.env.example`, and GitHub suggests them under **New with options**. After you change a secret, restart the codespace; if `.env.local` already exists it is kept, so delete it and run `npx tsx scripts/write-env-local.ts` to refresh it.
+
+**Local dev container:** fill in `.env.local` once. It lives in the project folder on your machine, not in the container, so a rebuild keeps it. If you chose **Clone Repository in Container Volume**, it lasts as long as that volume. The file is plain text, so keep it out of backups you share.
+
+Never commit a real key. Use a Clerk development instance, not the production one.
+
 ## Scripts
 
 | Script                      | What it does                                                                                             |

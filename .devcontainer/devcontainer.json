@@ -7,7 +7,37 @@
 	"mounts": [
 		"source=better-events-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
 	],
-	"postCreateCommand": "npm ci && npm run cf-typegen && ([ -f .env.local ] || cp .env.example .env.local) && npm run db:generate && npm run db:migrate:local",
+	"postCreateCommand": "npm ci && npm run cf-typegen && npx tsx scripts/write-env-local.ts && npm run db:generate && npm run db:migrate:local",
+	"secrets": {
+		"VITE_CLERK_PUBLISHABLE_KEY": {
+			"description": "Clerk publishable key. Use a development instance.",
+			"documentationUrl": "https://dashboard.clerk.com"
+		},
+		"CLERK_SECRET_KEY": {
+			"description": "Clerk secret key of the same development instance.",
+			"documentationUrl": "https://dashboard.clerk.com"
+		},
+		"VITE_GOOGLE_MAPS_API_KEY": {
+			"description": "Google Maps key for the league map.",
+			"documentationUrl": "https://developers.google.com/maps/documentation/javascript/get-api-key"
+		},
+		"DISCORD_BOT_TOKEN": {
+			"description": "Optional: Discord bot for the event digests."
+		},
+		"DISCORD_CHANNEL_ID": {
+			"description": "Optional: Discord channel for the event digests."
+		},
+		"POKEDATA_KEY": {
+			"description": "Optional: Pokedata key for the rankings sync."
+		},
+		"CLOUDFLARE_API_TOKEN": {
+			"description": "Optional: only for commands that reach Cloudflare.",
+			"documentationUrl": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/"
+		},
+		"CLOUDFLARE_ACCOUNT_ID": {
+			"description": "Optional: only for commands that reach Cloudflare."
+		}
+	},
 	"forwardPorts": [3000, 8976, 4983],
 	"portsAttributes": {
 		"3000": { "label": "Vite dev", "onAutoForward": "openBrowser" },
