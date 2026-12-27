@@ -6,14 +6,6 @@ import {
 import { useEffect } from "react";
 import Card from "./Card";
 
-export function RoutePending() {
-	return (
-		<output className="block py-12 text-center text-sm text-text-muted">
-			Loading…
-		</output>
-	);
-}
-
 export function RouteError({ error }: ErrorComponentProps) {
 	const router = useRouter();
 

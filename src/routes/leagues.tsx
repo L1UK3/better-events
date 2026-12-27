@@ -1,6 +1,7 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { List } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SectionLoader } from "#/components/SectionLoader";
 import LeagueSelector from "#/features/league-selector/components/LeagueSelector";
 import { getLeagues } from "#/features/leagues/leagues.functions";
 import LeagueMap from "#/features/map/components/LeagueMap";
@@ -180,7 +181,7 @@ function LeaguesPage() {
 				{/* Absolute so the map fills the area: the flex layout above gives
 				    no definite height for an h-full child to resolve against. */}
 				<div className="absolute inset-0">
-					<ClientOnly>
+					<ClientOnly fallback={<SectionLoader label="Loading map…" />}>
 						<LeagueMap
 							leagues={leagues}
 							selectedLeagueId={selectedLeagueId ?? null}
