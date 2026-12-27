@@ -2,7 +2,8 @@ import { eventDateKey } from "#/lib/month";
 import type { EventTypeMap, ScheduleEvent } from "#/types/domain";
 
 export const EVENT_TYPE_LABELS: EventTypeMap = {
-	"NON-PREMIER": "🎴",
+	// No emoji: only the bigger events get one.
+	"NON-PREMIER": "",
 	CHALLENGE: "🏅",
 	CUP: "🏆",
 	"PRE-RELEASE": "PR",

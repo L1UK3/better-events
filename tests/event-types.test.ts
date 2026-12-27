@@ -172,8 +172,8 @@ describe("normalizeEventType", () => {
 		assert.equal(normalizeEventType("Something New"), "Something New");
 	});
 
-	it("gives NON-PREMIER a card icon", () => {
-		assert.equal(EVENT_TYPE_LABELS["NON-PREMIER"], "🎴");
+	it("gives NON-PREMIER no emoji", () => {
+		assert.equal(EVENT_TYPE_LABELS["NON-PREMIER"], "");
 		assert.equal(EVENT_TYPE_LABELS.STANDARD, undefined);
 		assert.equal(EVENT_TYPE_LABELS.CASUAL, undefined);
 	});
