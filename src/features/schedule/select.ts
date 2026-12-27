@@ -16,8 +16,6 @@ interface ScheduleSelection {
 	calendar: EventsByDate;
 	list: EventsByDate;
 	sidebar: ScheduleEvent[];
-	/** How many of the month's events `isInReach` left out. */
-	outOfReach: number;
 }
 
 /**
@@ -39,15 +37,14 @@ export function selectSchedule(
 	const visible = isInReach
 		? matching.filter((event) => isDateMarker(event) || isInReach(event))
 		: matching;
-	const isInMonth = (event: ScheduleEvent) => event.date.startsWith(month);
-	const inMonth = visible.filter(isInMonth).sort(compareEventsLatestFirst);
+	const inMonth = visible
+		.filter((event) => event.date.startsWith(month))
+		.sort(compareEventsLatestFirst);
 	const calendar = groupByDate(visible);
 	const list = groupByDate(inMonth.filter((event) => !isDateMarker(event)));
 	const sidebar = day
 		? [...(calendar[day] ?? [])].sort(compareEventsLatestFirst)
 		: inMonth;
 
-	const outOfReach = matching.filter(isInMonth).length - inMonth.length;
-
-	return { calendar, list, sidebar, outOfReach };
+	return { calendar, list, sidebar };
 }

@@ -117,12 +117,6 @@ function SchedulePage() {
 				>
 					<DistanceButton />
 				</Filters>
-				{isInReach && (
-					<p className="text-xs text-text-muted">
-						Showing events near you. {schedule.outOfReach} more this month{" "}
-						{schedule.outOfReach === 1 ? "is" : "are"} outside your distances.
-					</p>
-				)}
 				<p role="status" className="sr-only">
 					{resultsMessage(resultCount, `${monthName} ${year}`)}
 				</p>
