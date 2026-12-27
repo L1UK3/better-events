@@ -63,15 +63,17 @@ const CalendarCard: React.FC<CalendarCardProps> = React.memo(
 				>
 					{displayName}
 				</span>
-				<span
-					className={cn(
-						"shrink-0 text-[8.5px] max-sm:text-[7.5px] rounded-full px-1 py-0",
-						`text-right type-${event.eventType} bg-white text-black`,
-						"dark:bg-white dark:text-black",
-					)}
-				>
-					{types[event.eventType] ?? event.eventType}
-				</span>
+				{types[event.eventType] !== "" && (
+					<span
+						className={cn(
+							"shrink-0 text-[8.5px] max-sm:text-[7.5px] rounded-full px-1 py-0",
+							`text-right type-${event.eventType} bg-white text-black`,
+							"dark:bg-white dark:text-black",
+						)}
+					>
+						{types[event.eventType] ?? event.eventType}
+					</span>
+				)}
 			</div>
 		);
 	},

@@ -198,12 +198,14 @@ const ListCard: React.FC<ListCardProps> = React.memo(
 									Official
 								</span>
 							)}
-							<EventTypeTag
-								eventType={event.eventType}
-								className="px-2 py-0.5 rounded text-[11px] sm:text-xs shrink-0 whitespace-nowrap"
-							>
-								{types[event.eventType] ? `${types[event.eventType]} ` : ""}
-							</EventTypeTag>
+							{types[event.eventType] && (
+								<EventTypeTag
+									eventType={event.eventType}
+									className="px-2 py-0.5 rounded text-[11px] sm:text-xs shrink-0 whitespace-nowrap"
+								>
+									{types[event.eventType]}
+								</EventTypeTag>
+							)}
 							<span
 								className={cn(
 									"text-[9px] text-text-muted/70 transition-transform",
