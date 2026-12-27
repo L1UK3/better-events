@@ -2,26 +2,11 @@ import { useMap } from "@vis.gl/react-google-maps";
 import type React from "react";
 import { useEffect } from "react";
 import type { League } from "#/types/domain";
+import { focusMap, offsetPosition } from "./camera";
 import { getLeaguePosition } from "./index";
 
 /** Zoom level the camera uses when it focuses on a selected league. */
 const SELECTED_ZOOM = 13;
-
-/**
- * Moves a latitude south by a number of screen pixels at a zoom level, using
- * Web Mercator maths. Centring the camera there shows the point that many
- * pixels above the middle of the map.
- */
-function offsetLatitude(lat: number, offsetPx: number, zoom: number): number {
-	if (offsetPx === 0) return lat;
-
-	const worldSize = 256 * 2 ** zoom;
-	const sinLat = Math.sin((lat * Math.PI) / 180);
-	const y =
-		(0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * worldSize;
-	const n = Math.PI - (2 * Math.PI * (y + offsetPx)) / worldSize;
-	return (180 / Math.PI) * Math.atan(Math.sinh(n));
-}
 
 /**
  * A saved camera position. The parent keeps it so it survives a map rebuild.
@@ -71,14 +56,13 @@ const MapHandler: React.FC<MapHandlerProps> = ({
 
 		const position = selectedLeague ? getLeaguePosition(selectedLeague) : null;
 		if (position) {
-			map.panTo({
-				lat: offsetLatitude(position.lat, focusOffsetY, SELECTED_ZOOM),
-				lng: position.lng,
-			});
-			map.setZoom(SELECTED_ZOOM);
+			focusMap(
+				map,
+				offsetPosition(position, 0, focusOffsetY, SELECTED_ZOOM),
+				SELECTED_ZOOM,
+			);
 		} else {
-			map.panTo(defaultCenter);
-			map.setZoom(defaultZoom);
+			focusMap(map, defaultCenter, defaultZoom);
 		}
 	}, [
 		map,
