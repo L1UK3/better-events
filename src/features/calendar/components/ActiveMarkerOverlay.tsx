@@ -1,8 +1,11 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import activeMarkerUrl from "#/assets/activeMarker.glb?url";
+import {
+	addMarkerLights,
+	disposeScene,
+	loadMarkerModel,
+} from "#/features/calendar/utils/markerModel";
 import {
 	createMarkerMotion,
 	markerMetrics,
@@ -23,34 +26,6 @@ export interface ActiveMarkerOverlayProps {
 }
 
 const ROTATION_SPEED = 1.4;
-
-/** Loads the marker model, normalised to unit size and centred on the origin. */
-function loadMarkerModel(onLoad: (model: THREE.Object3D) => void) {
-	new GLTFLoader().load(activeMarkerUrl, (gltf) => {
-		const model = gltf.scene;
-		const box = new THREE.Box3().setFromObject(model);
-		const size = new THREE.Vector3();
-		const center = new THREE.Vector3();
-		box.getSize(size);
-		box.getCenter(center);
-
-		const scale = 1 / (Math.max(size.x, size.y, size.z) || 1);
-		model.scale.setScalar(scale);
-		model.position.sub(center.multiplyScalar(scale));
-		onLoad(model);
-	});
-}
-
-function disposeScene(scene: THREE.Scene) {
-	scene.traverse((obj) => {
-		if (!(obj instanceof THREE.Mesh)) return;
-		obj.geometry.dispose();
-		const materials = Array.isArray(obj.material)
-			? obj.material
-			: [obj.material];
-		for (const material of materials) material.dispose();
-	});
-}
 
 /**
  * ActiveMarkerOverlay renders a small 3D ActiveMarker that hovers above the calendar grid,
@@ -88,10 +63,7 @@ const ActiveMarkerOverlay: React.FC<ActiveMarkerOverlayProps> = ({
 		});
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-		scene.add(new THREE.AmbientLight(0xffffff, 1.0));
-		const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
-		dirLight.position.set(40, 80, 120);
-		scene.add(dirLight);
+		addMarkerLights(scene);
 
 		const ball = new THREE.Group();
 		scene.add(ball);
@@ -146,11 +118,14 @@ const ActiveMarkerOverlay: React.FC<ActiveMarkerOverlayProps> = ({
 
 		let modelReady = false;
 		let cancelled = false;
-		loadMarkerModel((model) => {
-			if (cancelled) return;
-			ball.add(model);
-			modelReady = true;
-		});
+		loadMarkerModel()
+			.then((model) => {
+				if (cancelled) return;
+				ball.add(model);
+				modelReady = true;
+			})
+			// The marker is decoration, so the calendar works without it.
+			.catch((error) => console.warn("Marker model failed to load", error));
 
 		resize();
 
