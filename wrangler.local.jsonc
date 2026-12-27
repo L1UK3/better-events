@@ -1,0 +1,20 @@
+// Points wrangler at the local D1 database that `vite dev` and `vite preview`
+// use, for the db:*:local scripts. Never deploy with this file.
+//
+// The Cloudflare Vite plugin keeps its state in .cloudflare/state and, because
+// cloudflare.config.ts gives the database no id, names it
+// "<binding>-<worker>". The scripts pass `--persist-to .cloudflare/state`.
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "better-events",
+	"compatibility_date": "2026-11-01",
+	"d1_databases": [
+		{
+			"binding": "better_events",
+			"database_name": "better_events",
+			"database_id": "better_events-better-events",
+			"migrations_dir": "migrations",
+			"migrations_pattern": "migrations/*/migration.sql"
+		}
+	]
+}

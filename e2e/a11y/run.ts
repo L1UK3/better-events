@@ -76,6 +76,17 @@ async function waitForServer(baseUrl: string): Promise<void> {
 	throw new Error(`Server did not become ready at ${baseUrl}`);
 }
 
+/** Without data the pages only show errors, which would pass unnoticed. */
+async function assertSeeded(baseUrl: string): Promise<void> {
+	for (const path of ["/api/leagues", "/api/events"]) {
+		const res = await fetch(`${baseUrl}${path}`);
+		const body = await res.text();
+		if (!res.ok || !body.includes('"leagueId"')) {
+			throw new Error(`No seeded data at ${path} (${res.status}): ${body}`);
+		}
+	}
+}
+
 function startPreview(): ChildProcess {
 	return spawn(
 		"npx",
@@ -192,6 +203,7 @@ async function main(): Promise<void> {
 	}
 	try {
 		await waitForServer(baseUrl);
+		if (server) await assertSeeded(baseUrl);
 		const ok = report(await scan(baseUrl));
 		process.exitCode = ok ? 0 : 1;
 	} finally {

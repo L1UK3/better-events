@@ -7,11 +7,23 @@ import { fileURLToPath } from "node:url";
 
 export type D1Target = "--local" | "--remote";
 
-// Resolved from this file so wrangler finds the app config from any directory.
-const wranglerConfig = relative(
-	process.cwd(),
-	fileURLToPath(new URL("../../wrangler.jsonc", import.meta.url)),
-);
+// Resolved from this file so wrangler finds them from any directory.
+const fromRoot = (path: string) =>
+	relative(
+		process.cwd(),
+		fileURLToPath(new URL(`../../${path}`, import.meta.url)),
+	);
+
+const targetArgs = (target: D1Target) =>
+	target === "--remote"
+		? [target, "-c", fromRoot("wrangler.jsonc")]
+		: [
+				target,
+				"-c",
+				fromRoot("wrangler.local.jsonc"),
+				"--persist-to",
+				fromRoot(".cloudflare/state"),
+			];
 
 export function d1Execute(target: D1Target, ...extra: string[]): string {
 	return execFileSync(
@@ -21,9 +33,7 @@ export function d1Execute(target: D1Target, ...extra: string[]): string {
 			"d1",
 			"execute",
 			"better_events",
-			target,
-			"-c",
-			wranglerConfig,
+			...targetArgs(target),
 			...extra,
 		],
 		{ encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
