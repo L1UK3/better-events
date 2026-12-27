@@ -149,7 +149,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 			<section
 				aria-label="Map of leagues and events"
 				aria-describedby={descriptionId}
-				className="relative w-full h-full overflow-hidden"
+				className="relative isolate w-full h-full overflow-hidden"
 			>
 				<p id={descriptionId} className="sr-only">
 					The lists on this page have the same leagues and events as text.
