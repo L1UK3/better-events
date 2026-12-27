@@ -1,4 +1,4 @@
-import { isDateMarkerType } from "#/lib/event-types";
+import { compareEventsLatestFirst, isDateMarkerType } from "#/lib/event-types";
 import { type EventFilters, groupByDate, matchesFilters } from "#/lib/events";
 import type { EventsByDate, ScheduleEvent } from "#/types/domain";
 
@@ -19,9 +19,9 @@ interface ScheduleSelection {
 }
 
 /**
- * Splits a month's schedule into what each view shows. `events` arrive in
- * schedule order from `querySchedule`; every selection preserves that order,
- * so views render them as-is without re-sorting.
+ * Splits a month's schedule into what each view shows. The calendar keeps the
+ * schedule order `events` arrive in from `querySchedule`; the event lists
+ * (list view and selected day) run latest first.
  */
 export function selectSchedule(
 	events: ScheduleEvent[],
@@ -32,10 +32,14 @@ export function selectSchedule(
 	const visible = events.filter(
 		(event) => isDateMarker(event) || matchesFilters(event, filters),
 	);
-	const inMonth = visible.filter((event) => event.date.startsWith(month));
+	const inMonth = visible
+		.filter((event) => event.date.startsWith(month))
+		.sort(compareEventsLatestFirst);
 	const calendar = groupByDate(visible);
 	const list = groupByDate(inMonth.filter((event) => !isDateMarker(event)));
-	const sidebar = day ? (calendar[day] ?? []) : inMonth;
+	const sidebar = day
+		? [...(calendar[day] ?? [])].sort(compareEventsLatestFirst)
+		: inMonth;
 
 	return { calendar, list, sidebar };
 }

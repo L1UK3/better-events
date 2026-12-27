@@ -2,14 +2,52 @@ import type { EventFilters } from "#/lib/events";
 import { isMonthKey } from "#/lib/month";
 import { optionalId, optionalString } from "#/lib/search";
 
-/** URL state of the public schedule page. Absent keys mean "default". */
+/**
+ * URL state of the public schedule page. Absent keys mean "default".
+ *
+ * Filters hold one value or several joined by commas (`type=CUP,CHALLENGE`),
+ * so a link with a single value reads the same as it always has. A single
+ * league stays a number because the router quotes numeric strings in the URL.
+ */
 export interface ScheduleSearch {
 	month?: string;
 	view?: "list";
 	day?: string;
-	league?: number;
+	league?: number | string;
 	type?: string;
 	game?: string;
+}
+
+/** Distinct values of a comma-separated or repeated search param. */
+function listValues(param: unknown): string[] {
+	const values = (Array.isArray(param) ? param : [param])
+		.filter((value) => typeof value === "string" || typeof value === "number")
+		.flatMap((value) => String(value).split(","))
+		.map((value) => value.trim())
+		.filter((value) => value !== "");
+	return [...new Set(values)];
+}
+
+const leagueIds = (param: unknown): number[] =>
+	listValues(param)
+		.map(optionalId)
+		.filter((id) => id !== undefined);
+
+const listParam = (values: (string | number)[]) =>
+	values.length > 0 ? values.join(",") : undefined;
+
+const leagueParam = (ids: number[]) =>
+	ids.length === 1 ? ids[0] : listParam(ids);
+
+/** The valid filter params in `search`, dropping everything else. */
+export function pickFilters(
+	search: Record<string, unknown>,
+): Pick<ScheduleSearch, "league" | "type" | "game"> {
+	return {
+		league: leagueParam(leagueIds(search.league)),
+		type: listParam(listValues(search.type)),
+		game: listParam(listValues(search.game)),
+	};
 }
 
 export function validateScheduleSearch(
@@ -19,9 +57,7 @@ export function validateScheduleSearch(
 		month: isMonthKey(search.month) ? search.month : undefined,
 		view: search.view === "list" ? "list" : undefined,
 		day: optionalString(search.day),
-		league: optionalId(search.league),
-		type: optionalString(search.type),
-		game: optionalString(search.game),
+		...pickFilters(search),
 	};
 }
 
@@ -51,22 +87,20 @@ export function selectDayPatch(
 
 /** The event filters encoded in the schedule search. */
 export function filtersFromSearch(search: ScheduleSearch): EventFilters {
-	return { league: search.league, eventType: search.type, game: search.game };
+	return {
+		leagues: leagueIds(search.league),
+		eventTypes: listValues(search.type),
+		games: listValues(search.game),
+	};
 }
 
-/** The search patch for a raw filter control value ("" clears it). */
-export function filterPatch(
-	name: keyof EventFilters,
-	value: string,
-): ScheduleSearch {
-	switch (name) {
-		case "league":
-			return { league: optionalId(value) };
-		case "eventType":
-			return { type: optionalString(value) };
-		case "game":
-			return { game: optionalString(value) };
-	}
+/** The search patch for a changed filter selection; an empty one clears it. */
+export function filterPatch(filters: EventFilters): ScheduleSearch {
+	const patch: ScheduleSearch = {};
+	if (filters.leagues) patch.league = leagueParam(filters.leagues);
+	if (filters.eventTypes) patch.type = listParam(filters.eventTypes);
+	if (filters.games) patch.game = listParam(filters.games);
+	return patch;
 }
 
 export const CLEARED_FILTERS: ScheduleSearch = {
