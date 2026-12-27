@@ -43,6 +43,7 @@ npm run dev                     # http://localhost:3000
 | `npm run check`             | Biome lint and format check                                                                              |
 | `npm run typecheck`         | TypeScript type-check                                                                                    |
 | `npm run a11y`              | Builds the app and runs axe accessibility checks on every public page (see below)                        |
+| `npm run e2e:location`      | Checks the localised schedule in a browser with spoofed locations                                        |
 | `npm run deploy`            | Builds and deploys to Cloudflare                                                                         |
 | `npm run db:generate`       | Generates a SQL migration from `src/db/schema.ts`                                                        |
 | `npm run db:migrate:local`  | Applies migrations to the local D1 database                                                              |
@@ -60,6 +61,12 @@ npm run dev                     # http://localhost:3000
 It needs no real secrets: it creates a git-ignored `.dev.vars` with dummy Clerk keys if you have none, and never overwrites an existing one. CI runs it on every pull request.
 
 The check fails on any violation that is not in `e2e/a11y/allowlist.ts`. Each entry there names a route and an axe rule, a reason and the issue that will fix it. Delete the entry when the fix lands; the check warns about entries that no longer match anything.
+
+## Location and the localised schedule
+
+With the visitor's agreement, the schedule hides events that are too far away. Their location is rounded to about 1 km and kept in `localStorage`, not in a cookie: browsers send cookies with every request, and the location must never reach the server. All distances are worked out in the browser. The answer to the prompt expires after 30 days, whether it was yes or no. If you change `src/features/location/locationStore.ts`, keep the wording in `LocationConsent.tsx` accurate.
+
+`npm run e2e:location` tests this against `vite dev` on a seeded local D1, with spoofed locations in Cardiff and Swansea. Like the accessibility checks, it needs a Chromium but no real secrets.
 
 ## Project layout
 

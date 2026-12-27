@@ -12,6 +12,7 @@ import { FilterListbox } from "./FilterListbox";
  * @property filters - The current state of active filter selections.
  * @property onFilterChange - Callback given the filter that changed and its new selection.
  * @property onClear - Callback function to reset all active filters to their default state.
+ * @property children - Extra controls shown beside the clear button.
  */
 export interface FiltersProps {
 	leagues: League[];
@@ -19,6 +20,7 @@ export interface FiltersProps {
 	filters: EventFilters;
 	onFilterChange: (changed: EventFilters) => void;
 	onClear: () => void;
+	children?: React.ReactNode;
 }
 
 const GAMES = ["TCG", "VGC", "GO"];
@@ -34,6 +36,7 @@ const Filters: React.FC<FiltersProps> = ({
 	filters,
 	onFilterChange,
 	onClear,
+	children,
 }) => {
 	return (
 		<div
@@ -74,9 +77,10 @@ const Filters: React.FC<FiltersProps> = ({
 				onChange={(games) => onFilterChange({ games })}
 			/>
 
+			{children}
 			<button
 				type="button"
-				className="btn btn-primary col-span-2 py-1.5 w-full sm:w-auto sm:shrink-0 sm:min-w-20"
+				className="btn btn-primary py-1.5 w-full sm:w-auto sm:shrink-0 sm:min-w-20"
 				onClick={onClear}
 			>
 				Clear

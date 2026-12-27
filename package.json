@@ -41,7 +41,8 @@
 		"db:seed:local": "tsx scripts/seed-d1.ts --local",
 		"db:logos:local": "tsx scripts/fill-league-logos.ts --local",
 		"cf-typegen": "wrangler types",
-		"a11y": "tsx e2e/a11y/run.ts"
+		"a11y": "tsx e2e/a11y/run.ts",
+		"e2e:location": "tsx e2e/location/run.ts"
 	},
 	"dependencies": {
 		"@clerk/tanstack-react-start": "1.7.29",
