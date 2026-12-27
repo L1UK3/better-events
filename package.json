@@ -32,7 +32,7 @@
 		"lint": "biome lint --write",
 		"check": "biome check --write",
 		"typecheck": "npm run cf-typegen && tsc --noEmit",
-		"test": "tsx --test \"tests/**/*.test.ts\" \"src/**/*.test.ts\"",
+		"test": "tsx --test \"tests/**/*.test.ts\" \"src/**/*.test.ts\" \"tests/**/*.test.tsx\"",
 		"deploy": "npm run build && wrangler deploy",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate:local": "wrangler d1 migrations apply better_events --local",
