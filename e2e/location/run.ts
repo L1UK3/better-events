@@ -80,7 +80,7 @@ const prompt = (page: Page) =>
 	page.getByRole("region", { name: "See events near you?" });
 
 const distanceButton = (page: Page) =>
-	page.getByRole("button", { name: "Distance", exact: true });
+	page.getByRole("button", { name: /^Distance/ });
 
 /** Opens a month in the list view and waits until the page is interactive. */
 async function openList(page: Page, month: string): Promise<void> {
