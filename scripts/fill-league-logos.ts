@@ -44,26 +44,26 @@ if (!Number.isInteger(timeoutMs) || timeoutMs <= 0) {
 	process.exit(1);
 }
 
-const target = args.remote ? "--remote" : "--local";
-// Resolved from this file so wrangler finds the app config from any directory.
-const wranglerConfig = relative(
-	process.cwd(),
-	fileURLToPath(new URL("../wrangler.jsonc", import.meta.url)),
-);
+// Resolved from this file so wrangler finds them from any directory.
+const fromRoot = (path: string) =>
+	relative(
+		process.cwd(),
+		fileURLToPath(new URL(`../${path}`, import.meta.url)),
+	);
+const targetArgs = args.remote
+	? ["--remote", "-c", fromRoot("wrangler.jsonc")]
+	: [
+			"--local",
+			"-c",
+			fromRoot("wrangler.local.jsonc"),
+			"--persist-to",
+			fromRoot(".cloudflare/state"),
+		];
 
 function d1(...extra: string[]): string {
 	return execFileSync(
 		"npx",
-		[
-			"wrangler",
-			"d1",
-			"execute",
-			"better_events",
-			target,
-			"-c",
-			wranglerConfig,
-			...extra,
-		],
+		["wrangler", "d1", "execute", "better_events", ...targetArgs, ...extra],
 		{ encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
 	);
 }

@@ -28,11 +28,13 @@ const { values: args } = parseArgs({
 
 const season = parseSeason(args.season);
 
-// Resolved from this file so wrangler finds the app config from any directory.
-const wranglerConfig = relative(
-	process.cwd(),
-	fileURLToPath(new URL("../wrangler.jsonc", import.meta.url)),
-);
+// Resolved from this file so wrangler finds them from any directory.
+const fromRoot = (path: string) =>
+	relative(
+		process.cwd(),
+		fileURLToPath(new URL(`../${path}`, import.meta.url)),
+	);
+const localArgs = `--local -c "${fromRoot("wrangler.local.jsonc")}" --persist-to "${fromRoot(".cloudflare/state")}"`;
 
 function formatDate(date: Date): string {
 	const y = date.getUTCFullYear();
@@ -285,7 +287,7 @@ async function main() {
 	if (args.local) {
 		console.log("\nApplying seed to local D1 via wrangler...");
 		execSync(
-			`npx wrangler d1 execute better_events --local -c "${wranglerConfig}" --file="${args.out}"`,
+			`npx wrangler d1 execute better_events ${localArgs} --file="${args.out}"`,
 			{
 				stdio: "inherit",
 			},
@@ -294,7 +296,7 @@ async function main() {
 	} else if (args.remote) {
 		console.log("\nApplying seed to remote D1 via wrangler...");
 		execSync(
-			`npx wrangler d1 execute better_events --remote -c "${wranglerConfig}" --file="${args.out}"`,
+			`npx wrangler d1 execute better_events --remote -c "${fromRoot("wrangler.jsonc")}" --file="${args.out}"`,
 			{
 				stdio: "inherit",
 			},
@@ -303,7 +305,7 @@ async function main() {
 	} else {
 		console.log("\nTo apply this seed to your local D1:");
 		console.log(
-			`  npx wrangler d1 execute better_events --local -c "${wranglerConfig}" --file="${args.out}"`,
+			`  npx wrangler d1 execute better_events ${localArgs} --file="${args.out}"`,
 		);
 		console.log("Or run:");
 		console.log("  npm run db:seed:local");
