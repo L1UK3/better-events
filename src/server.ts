@@ -5,7 +5,7 @@ import {
 } from "#/integrations/digest.server";
 import { syncPokedata } from "#/web/sync.server";
 
-/** Cron expressions, matching `triggers.crons` in wrangler.jsonc. */
+/** Cron expressions, matching the triggers in cloudflare.config.ts. */
 const CRON_JOBS: Record<string, () => Promise<void>> = {
 	"0 * * * *": syncPokedata,
 	"0 19 * * *": postDailyDigest,
@@ -14,8 +14,8 @@ const CRON_JOBS: Record<string, () => Promise<void>> = {
 
 /**
  * Worker entry: TanStack Start serves requests, and the cron triggers in
- * wrangler.jsonc sync Pokedata hourly and post the Discord digests at 19:00
- * UTC, daily and on Sundays.
+ * cloudflare.config.ts sync Pokedata hourly and post the Discord digests at
+ * 19:00 UTC, daily and on Sundays.
  */
 export default {
 	fetch: (request) => handler.fetch(request),
