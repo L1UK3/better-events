@@ -35,7 +35,7 @@ export function mountMarkerScene(
 	renderer.setSize(SIZE, SIZE);
 	const canvas = renderer.domElement;
 	canvas.addEventListener("webglcontextlost", onLost);
-	container.append(canvas);
+	container.appendChild(canvas);
 
 	const scene = new THREE.Scene();
 	const camera = new THREE.OrthographicCamera(0, SIZE, SIZE, 0, 0.1, 1000);
