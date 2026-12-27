@@ -8,6 +8,7 @@ import LeagueSheet from "#/features/map/components/LeagueSheet";
 import MapSheet from "#/features/map/components/MapSheet";
 import useIsMobileMap from "#/features/map/hooks/useIsMobileMap";
 import { createLeagueMap } from "#/lib/events";
+import { prefersReducedMotion } from "#/lib/reduced-motion";
 import { optionalId } from "#/lib/search";
 import { PAGE_TITLES, pageMeta } from "#/lib/seo";
 import { cn } from "#/lib/utils";
@@ -72,9 +73,10 @@ function LeaguesPage() {
 			replace: true,
 		});
 		if (id !== null) {
-			document
-				.getElementById(`league-card-${id}`)
-				?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+			document.getElementById(`league-card-${id}`)?.scrollIntoView({
+				behavior: prefersReducedMotion() ? "auto" : "smooth",
+				block: "nearest",
+			});
 		}
 	};
 
