@@ -27,7 +27,7 @@ export const LeaderboardPodium = ({
 	return (
 		<ul
 			className={cn(
-				"flex items-end justify-center gap-4 min-[993px]:gap-10",
+				"flex items-end justify-center gap-4 min-[993px]:gap-6",
 				className,
 			)}
 			aria-label="Top 3 rankings"
@@ -41,6 +41,7 @@ export const LeaderboardPodium = ({
 						aria-label={`Rank ${player.position}: ${player.name}, ${points}`}
 						className={cn(
 							"flex flex-col items-center min-[993px]:h-full",
+							"min-[993px]:min-w-0 min-[993px]:max-w-40 min-[993px]:flex-1",
 							"min-[993px]:justify-end",
 						)}
 					>
@@ -58,7 +59,7 @@ export const LeaderboardPodium = ({
 						</div>
 
 						<span
-							className="max-w-28 truncate text-center font-medium text-base"
+							className="max-w-28 truncate text-center font-medium text-base min-[993px]:max-w-full"
 							title={player.name}
 						>
 							{player.name}
@@ -76,7 +77,7 @@ export const LeaderboardPodium = ({
 						<div
 							aria-hidden="true"
 							className={cn(
-								"mt-3 w-20 rounded-t-lg min-[993px]:w-28",
+								"mt-3 w-20 rounded-t-lg min-[993px]:w-full",
 								tier.height,
 								tier.bg,
 								"rounded-t-xl",
