@@ -15,6 +15,7 @@ import { getSelectedLeague, mapLeaguesToMarkers, showsDots } from "../helper";
 import MapHandler, { type CameraSnapshot } from "../helper/MapHandler";
 import InfoBox from "./InfoBox";
 import LeagueMarker from "./LeagueMarker";
+import MapControls from "./MapControls";
 
 /**
  * Google's demo Map ID, which shows Google's default map style. Set
@@ -99,7 +100,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 
 	return (
 		<APIProvider apiKey={apiKey}>
-			<div className="w-full h-full overflow-hidden">
+			<div className="relative w-full h-full overflow-hidden">
 				<GoogleMap
 					defaultCenter={DEFAULT_CENTER}
 					defaultZoom={DEFAULT_ZOOM}
@@ -111,6 +112,8 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 					streetViewControl={false}
 					mapTypeControl={false}
 					fullscreenControl={false}
+					zoomControl={false}
+					cameraControl={false}
 				>
 					{markers.map((marker) => {
 						const isSelected = marker.id === selectedLeagueId;
@@ -157,6 +160,7 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 						focusOffsetY={focusOffsetY}
 					/>
 				</GoogleMap>
+				<MapControls />
 			</div>
 		</APIProvider>
 	);
