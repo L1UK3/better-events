@@ -35,7 +35,7 @@
 		"test": "tsx --test \"tests/**/*.test.ts\" \"src/**/*.test.ts\"",
 		"deploy": "npm run build && wrangler deploy",
 		"db:generate": "drizzle-kit generate",
-		"db:migrate:local": "wrangler d1 migrations apply better_events --local",
+		"db:migrate:local": "wrangler d1 migrations apply better_events --local -c wrangler.local.jsonc --persist-to .cloudflare/state",
 		"db:migrate:remote": "wrangler d1 migrations apply better_events --remote",
 		"db:studio": "drizzle-kit studio",
 		"db:seed:local": "tsx scripts/seed-d1.ts --local",
