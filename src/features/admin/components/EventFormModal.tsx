@@ -1,7 +1,9 @@
 import type React from "react";
+import { EVENT_TYPE_NAMES } from "#/lib/event-type-names";
 import { cn } from "#/lib/utils";
 import type { ScheduleEvent } from "#/types/domain";
 import type { EventSubmitInput } from "../admin.functions";
+import { parseCoordinate } from "../coordinates";
 import { FormDialog } from "./AdminDialog";
 import { Field, Select, TextArea, TextInput, useFormDraft } from "./FormField";
 
@@ -24,10 +26,10 @@ const LEAGUE_FORMATS: Option[] = [
 ];
 
 const CHAMPIONSHIP_FORMATS: Option[] = [
-	["REGIONAL", "Regional Championship"],
-	["WORLDS", "World Championship"],
-	["SPECIAL", "Special Event"],
-	["INTERNATIONAL", "International Championship"],
+	["REGIONAL", EVENT_TYPE_NAMES.REGIONAL],
+	["WORLDS", EVENT_TYPE_NAMES.WORLDS],
+	["SPECIAL", EVENT_TYPE_NAMES.SPECIAL],
+	["INTERNATIONAL", EVENT_TYPE_NAMES.INTERNATIONAL],
 ];
 
 const LEAGUE_GAMES: Option[] = [
@@ -110,6 +112,9 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 		ticketLink: initialData?.ticketLink ?? "",
 		description: initialData?.description ?? "",
 		prizes: initialData?.prizes ?? "",
+		venue: initialData?.venue ?? "",
+		latitude: String(initialData?.latitude ?? ""),
+		longitude: String(initialData?.longitude ?? ""),
 		isRecurring: initialData?.isRecurring ?? false,
 	}));
 
@@ -117,6 +122,9 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 		if (!validate(RULES, FIELD_IDS)) return;
 		return onSubmit({
 			...draft,
+			venue: draft.venue.trim() || undefined,
+			latitude: parseCoordinate(draft.latitude),
+			longitude: parseCoordinate(draft.longitude),
 			leagueId: initialData ? initialData.leagueId : leagueId,
 		});
 	};
@@ -187,6 +195,39 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 					{...bind("ticketLink")}
 				/>
 			</Field>
+
+			{/* League events are at their league's venue, so only the
+			    Championship Series asks for one. */}
+			{isChampionshipLeague && (
+				<>
+					<Field id="eventVenue" wide label="Venue">
+						<TextInput
+							type="text"
+							id="eventVenue"
+							placeholder="e.g. Example Arena, London"
+							{...bind("venue")}
+						/>
+					</Field>
+					<Field id="eventLatitude" label="Latitude (shows it on the map)">
+						<TextInput
+							type="number"
+							step="any"
+							id="eventLatitude"
+							placeholder="e.g. 51.4816"
+							{...bind("latitude")}
+						/>
+					</Field>
+					<Field id="eventLongitude" label="Longitude">
+						<TextInput
+							type="number"
+							step="any"
+							id="eventLongitude"
+							placeholder="e.g. -3.1791"
+							{...bind("longitude")}
+						/>
+					</Field>
+				</>
+			)}
 
 			{/* Recurring Event Options — hidden for championship series */}
 			{!isChampionshipLeague && (

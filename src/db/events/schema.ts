@@ -1,5 +1,11 @@
 import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import {
+	index,
+	integer,
+	real,
+	sqliteTable,
+	text,
+} from "drizzle-orm/sqlite-core";
 import { leagues } from "../leagues/schema";
 
 export const events = sqliteTable(
@@ -19,6 +25,11 @@ export const events = sqliteTable(
 		description: text(),
 		prizes: text(),
 		entryFee: text(),
+		// Where a Championship Series event is held. Other events are at their
+		// league's venue, so they leave these empty.
+		venue: text(),
+		latitude: real(),
+		longitude: real(),
 		excludedDates: text({ mode: "json" })
 			.$type<string[]>()
 			.notNull()

@@ -3,10 +3,14 @@ import type React from "react";
 import { cn } from "#/lib/utils";
 import type { League } from "#/types/domain";
 import { DEFAULT_BRAND_COLOR, getLeaguePosition } from "../helper";
-import { SELECTED_MARKER_HEIGHT } from "./LeagueMarker";
+import { ABOVE_DOT, ABOVE_PIN } from "./LeagueMarker";
 
 interface InfoBoxProps {
 	selectedLeague: League;
+	/** Whether the marker below shows as a dot. */
+	isDot: boolean;
+	/** Move focus into the info box, for a selection made on the map. */
+	shouldFocus: boolean;
 	onCloseClick: () => void;
 }
 
@@ -14,16 +18,23 @@ interface InfoBoxProps {
  * InfoBox renders the Google Map InfoWindow popup card detailing a selected league,
  * styling links and actions with the league's brand color.
  */
-const InfoBox: React.FC<InfoBoxProps> = ({ selectedLeague, onCloseClick }) => {
+const InfoBox: React.FC<InfoBoxProps> = ({
+	selectedLeague,
+	isDot,
+	shouldFocus,
+	onCloseClick,
+}) => {
 	const position = getLeaguePosition(selectedLeague);
 	if (!position) return null;
 
-	const brandColor = selectedLeague.brandColor ?? DEFAULT_BRAND_COLOR;
+	const brandColor = selectedLeague.brandColor || DEFAULT_BRAND_COLOR;
 
 	return (
 		<InfoWindow
 			position={position}
-			pixelOffset={[0, -SELECTED_MARKER_HEIGHT]}
+			pixelOffset={isDot ? ABOVE_DOT : ABOVE_PIN}
+			ariaLabel={selectedLeague.name}
+			shouldFocus={shouldFocus}
 			onCloseClick={onCloseClick}
 		>
 			<div
@@ -34,7 +45,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({ selectedLeague, onCloseClick }) => {
 					{selectedLeague.logo && (
 						<img
 							src={selectedLeague.logo}
-							alt={selectedLeague.name}
+							alt=""
 							width="28"
 							height="28"
 							loading="lazy"
@@ -55,7 +66,8 @@ const InfoBox: React.FC<InfoBoxProps> = ({ selectedLeague, onCloseClick }) => {
 				</div>
 				{selectedLeague.location && (
 					<p className="m-0 mb-2.5 text-[13px] text-[#475569]">
-						📍 {selectedLeague.location}
+						<span className="sr-only">Location: </span>
+						{selectedLeague.location}
 					</p>
 				)}
 				<div className="flex gap-3 border-t border-[#e2e8f0] pt-2 mt-2">

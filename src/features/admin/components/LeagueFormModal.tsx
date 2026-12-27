@@ -1,4 +1,5 @@
 ﻿import type React from "react";
+import { DEFAULT_BRAND_COLOR } from "#/features/map/helper";
 import { cn } from "#/lib/utils";
 import type { League } from "#/types/domain";
 import type { LeagueSubmitInput } from "../admin.functions";
@@ -19,7 +20,7 @@ function toDraft(league?: League | null) {
 		location: league?.location ?? "",
 		latitude: league?.latitude ? String(league.latitude) : "",
 		longitude: league?.longitude ? String(league.longitude) : "",
-		brandColor: league?.brandColor ?? "#ff0000",
+		brandColor: league?.brandColor ?? "",
 		logo: league?.logo ?? "",
 		website: league?.website ?? "",
 		eventLink: league?.eventLink ?? "",
@@ -63,6 +64,8 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 		return onSubmit({
 			...draft,
 			leagueId,
+			// Left empty, the app's fallback colours apply.
+			brandColor: draft.brandColor.trim() || undefined,
 			latitude: draft.latitude ? parseFloat(draft.latitude) : undefined,
 			longitude: draft.longitude ? parseFloat(draft.longitude) : undefined,
 			directions: draft.directions || undefined,
@@ -167,6 +170,8 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 						type="color"
 						id="leagueBrandColor"
 						{...bind("brandColor")}
+						// The picker cannot be empty, so it shows the fallback colour.
+						value={draft.brandColor || DEFAULT_BRAND_COLOR}
 						className={cn(
 							"p-0.5 w-11 h-11 rounded-md border border-border-color",
 							"cursor-pointer bg-transparent",
@@ -177,7 +182,7 @@ const LeagueFormModal: React.FC<LeagueFormModalProps> = ({
 					<TextInput
 						type="text"
 						aria-label="Brand colour hex code"
-						placeholder="#FF0000"
+						placeholder="Not set"
 						maxLength={7}
 						{...bind("brandColor")}
 						style={{ flex: 1 }}

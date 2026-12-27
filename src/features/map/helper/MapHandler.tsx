@@ -1,27 +1,10 @@
 import { useMap } from "@vis.gl/react-google-maps";
 import type React from "react";
 import { useEffect } from "react";
-import type { League } from "#/types/domain";
-import { getLeaguePosition } from "./index";
+import { focusMap, offsetPosition, type Position } from "./camera";
 
-/** Zoom level the camera uses when it focuses on a selected league. */
+/** Zoom level the camera uses when it focuses on a selection. */
 const SELECTED_ZOOM = 13;
-
-/**
- * Moves a latitude south by a number of screen pixels at a zoom level, using
- * Web Mercator maths. Centring the camera there shows the point that many
- * pixels above the middle of the map.
- */
-function offsetLatitude(lat: number, offsetPx: number, zoom: number): number {
-	if (offsetPx === 0) return lat;
-
-	const worldSize = 256 * 2 ** zoom;
-	const sinLat = Math.sin((lat * Math.PI) / 180);
-	const y =
-		(0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * worldSize;
-	const n = Math.PI - (2 * Math.PI * (y + offsetPx)) / worldSize;
-	return (180 / Math.PI) * Math.atan(Math.sinh(n));
-}
 
 /**
  * A saved camera position. The parent keeps it so it survives a map rebuild.
@@ -29,61 +12,84 @@ function offsetLatitude(lat: number, offsetPx: number, zoom: number): number {
 export interface CameraSnapshot {
 	center: { lat: number; lng: number };
 	zoom: number;
-	selectedLeagueId: number | null;
+	/** Key of the selection the camera was showing. */
+	targetKey: string | null;
+}
+
+/** The selected marker: a league or a Championship Series venue. */
+export interface MapTarget {
+	key: string;
+	position: Position | null;
 }
 
 interface MapHandlerProps {
-	selectedLeague: League | null;
+	target: MapTarget | null;
 	defaultCenter: { lat: number; lng: number };
 	defaultZoom: number;
 	/** Holds the last camera position. The parent owns it, so it outlives this component. */
 	cameraRef: React.RefObject<CameraSnapshot | null>;
-	/** Pixels to show a selected league above the map's centre, for example above a bottom sheet. */
+	/** Called with every new zoom level. Keep it stable between renders. */
+	onZoomChange: (zoom: number) => void;
+	/** Pixels to show the selection above the map's centre, for example above a bottom sheet. */
 	focusOffsetY?: number;
 }
 
 /**
  * MapHandler is a controller component that adjusts the Google Map camera view (pan/zoom)
- * when the selected league changes.
+ * when the selection changes.
  *
  * The map rebuilds when the colour scheme changes, which remounts this component.
  * It then restores the saved camera, so a theme switch keeps the current view.
  */
 const MapHandler: React.FC<MapHandlerProps> = ({
-	selectedLeague,
+	target,
 	defaultCenter,
 	defaultZoom,
 	cameraRef,
+	onZoomChange,
 	focusOffsetY = 0,
 }) => {
 	const map = useMap();
-	const selectedLeagueId = selectedLeague?.leagueId ?? null;
+	const targetKey = target?.key ?? null;
+
+	// This listens before the effect below moves the camera. The map's own
+	// onZoomChanged prop attaches later, so it would miss that change.
+	useEffect(() => {
+		if (!map) return;
+
+		const report = () => {
+			const zoom = map.getZoom();
+			if (zoom !== undefined) onZoomChange(zoom);
+		};
+		report();
+		const listener = map.addListener("zoom_changed", report);
+		return () => listener.remove();
+	}, [map, onZoomChange]);
 
 	useEffect(() => {
 		if (!map) return;
 
 		// Same selection as the saved camera: the map was rebuilt, so restore the view.
 		const snapshot = cameraRef.current;
-		if (snapshot?.selectedLeagueId === selectedLeagueId) {
+		if (snapshot?.targetKey === targetKey) {
 			map.moveCamera({ center: snapshot.center, zoom: snapshot.zoom });
 			return;
 		}
 
-		const position = selectedLeague ? getLeaguePosition(selectedLeague) : null;
+		const position = target?.position;
 		if (position) {
-			map.panTo({
-				lat: offsetLatitude(position.lat, focusOffsetY, SELECTED_ZOOM),
-				lng: position.lng,
-			});
-			map.setZoom(SELECTED_ZOOM);
+			focusMap(
+				map,
+				offsetPosition(position, 0, focusOffsetY, SELECTED_ZOOM),
+				SELECTED_ZOOM,
+			);
 		} else {
-			map.panTo(defaultCenter);
-			map.setZoom(defaultZoom);
+			focusMap(map, defaultCenter, defaultZoom);
 		}
 	}, [
 		map,
-		selectedLeague,
-		selectedLeagueId,
+		target,
+		targetKey,
 		defaultCenter,
 		defaultZoom,
 		cameraRef,
@@ -102,12 +108,12 @@ const MapHandler: React.FC<MapHandlerProps> = ({
 			cameraRef.current = {
 				center: center.toJSON(),
 				zoom,
-				selectedLeagueId,
+				targetKey,
 			};
 		});
 
 		return () => listener.remove();
-	}, [map, cameraRef, selectedLeagueId]);
+	}, [map, cameraRef, targetKey]);
 
 	return null;
 };

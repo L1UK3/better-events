@@ -6,21 +6,37 @@ import {
 	Map as GoogleMap,
 } from "@vis.gl/react-google-maps";
 import type React from "react";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { useSettings } from "#/context/SettingsContext";
 import { cn } from "#/lib/utils";
 import type { League } from "#/types/domain";
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from "../constants";
-import { getSelectedLeague, mapLeaguesToMarkers } from "../helper";
-import MapHandler, { type CameraSnapshot } from "../helper/MapHandler";
+import {
+	getLeaguePosition,
+	getSelectedLeague,
+	mapLeaguesToMarkers,
+	showsDots,
+} from "../helper";
+import MapHandler, {
+	type CameraSnapshot,
+	type MapTarget,
+} from "../helper/MapHandler";
+import { type EventVenue, venueLabel } from "../helper/venues";
 import InfoBox from "./InfoBox";
 import LeagueMarker from "./LeagueMarker";
+import MapControls from "./MapControls";
+import VenueInfoBox from "./VenueInfoBox";
+import VenueMarker from "./VenueMarker";
 
 /**
  * Google's demo Map ID, which shows Google's default map style. Set
  * VITE_GOOGLE_MAPS_MAP_ID to use the templates in ../styles instead.
  */
 const FALLBACK_MAP_ID = "DEMO_MAP_ID";
+
+/** Keys that tell a selected league from a selected venue. */
+const leagueKey = (id: number) => `league-${id}`;
+const venueKey = (id: string) => `venue-${id}`;
 
 /**
  * Properties for the LeagueMap component, displaying leagues on an interactive map.
@@ -33,7 +49,12 @@ const FALLBACK_MAP_ID = "DEMO_MAP_ID";
 interface LeagueMapProps {
 	leagues: League[];
 	selectedLeagueId: number | null;
+	/** Places to mark for the Championship Series. */
+	venues: EventVenue[];
+	selectedVenue: EventVenue | null;
+	/** Called with null to clear the selection, whatever it is. */
 	onLeagueSelect: (id: number | null) => void;
+	onVenueSelect: (venue: EventVenue) => void;
 	/** Show Google's info window for the selected league. Mobile turns it off and uses a sheet. */
 	showInfoWindow?: boolean;
 	/** Pixels to show a selected league above the map's centre. */
@@ -49,13 +70,17 @@ interface LeagueMapProps {
 const LeagueMap: React.FC<LeagueMapProps> = ({
 	leagues,
 	selectedLeagueId,
+	venues,
+	selectedVenue,
 	onLeagueSelect,
+	onVenueSelect,
 	showInfoWindow = true,
 	focusOffsetY = 0,
 }) => {
 	const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 	// An empty value must fall back too, so this uses || rather than ??.
 	const mapId = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || FALLBACK_MAP_ID;
+	const descriptionId = useId();
 	const { darkMode } = useSettings();
 	const colorScheme = darkMode ? ColorScheme.DARK : ColorScheme.LIGHT;
 
@@ -63,16 +88,41 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 	// the camera across that rebuild, so the view stays put.
 	const cameraRef = useRef<CameraSnapshot | null>(null);
 
+	// Only the crossing matters, so other zoom changes do not render again.
+	const [isDotView, setIsDotView] = useState(() => showsDots(DEFAULT_ZOOM));
+	const handleZoomChange = useCallback(
+		(zoom: number) => setIsDotView(showsDots(zoom)),
+		[],
+	);
+
+	// The selection last made on a marker. Selecting from the list leaves
+	// keyboard focus in the list instead of moving it to the info window.
+	const [openedOnMapKey, setOpenedOnMapKey] = useState<string | null>(null);
+
 	const markers = useMemo(() => mapLeaguesToMarkers(leagues), [leagues]);
 	const selectedLeague = useMemo(
 		() => getSelectedLeague(leagues, selectedLeagueId),
 		[leagues, selectedLeagueId],
 	);
+	const target = useMemo<MapTarget | null>(() => {
+		if (selectedVenue) {
+			return {
+				key: venueKey(selectedVenue.id),
+				position: selectedVenue.position,
+			};
+		}
+		return (
+			selectedLeague && {
+				key: leagueKey(selectedLeague.leagueId),
+				position: getLeaguePosition(selectedLeague),
+			}
+		);
+	}, [selectedLeague, selectedVenue]);
 	// Clicking the map or closing the info window both clear the selection.
-	const clearSelection = useCallback(
-		() => onLeagueSelect(null),
-		[onLeagueSelect],
-	);
+	const clearSelection = useCallback(() => {
+		setOpenedOnMapKey(null);
+		onLeagueSelect(null);
+	}, [onLeagueSelect]);
 
 	if (!apiKey) {
 		return (
@@ -96,7 +146,14 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 
 	return (
 		<APIProvider apiKey={apiKey}>
-			<div className="w-full h-full overflow-hidden">
+			<section
+				aria-label="Map of leagues and events"
+				aria-describedby={descriptionId}
+				className="relative isolate w-full h-full overflow-hidden"
+			>
+				<p id={descriptionId} className="sr-only">
+					The lists on this page have the same leagues and events as text.
+				</p>
 				<GoogleMap
 					defaultCenter={DEFAULT_CENTER}
 					defaultZoom={DEFAULT_ZOOM}
@@ -107,6 +164,8 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 					streetViewControl={false}
 					mapTypeControl={false}
 					fullscreenControl={false}
+					zoomControl={false}
+					cameraControl={false}
 				>
 					{markers.map((marker) => {
 						const isSelected = marker.id === selectedLeagueId;
@@ -117,35 +176,80 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 								position={marker.position}
 								title={marker.name}
 								zIndex={isSelected ? 1000 : undefined}
+								// A pin's tail points at the venue; a dot sits on it.
+								anchorLeft="-50%"
+								anchorTop={isDotView ? "-50%" : "-100%"}
 								collisionBehavior={
 									CollisionBehavior.REQUIRED_AND_HIDES_OPTIONAL
 								}
 								onClick={(e) => {
 									e.domEvent?.stopPropagation();
+									setOpenedOnMapKey(leagueKey(marker.id));
 									onLeagueSelect(marker.id);
 								}}
 							>
-								<LeagueMarker marker={marker} isSelected={isSelected} />
+								<LeagueMarker
+									marker={marker}
+									isSelected={isSelected}
+									isDot={isDotView}
+								/>
 							</AdvancedMarker>
 						);
 					})}
 
+					{venues.map((venue) => {
+						const isSelected = venue.id === selectedVenue?.id;
+
+						return (
+							<AdvancedMarker
+								key={venue.id}
+								position={venue.position}
+								title={venueLabel(venue)}
+								// Above the leagues, which are far more numerous.
+								zIndex={isSelected ? 1000 : 500}
+								collisionBehavior={
+									CollisionBehavior.REQUIRED_AND_HIDES_OPTIONAL
+								}
+								onClick={(e) => {
+									e.domEvent?.stopPropagation();
+									setOpenedOnMapKey(venueKey(venue.id));
+									onVenueSelect(venue);
+								}}
+							>
+								<VenueMarker venue={venue} isSelected={isSelected} />
+							</AdvancedMarker>
+						);
+					})}
+
+					{showInfoWindow && selectedVenue && (
+						<VenueInfoBox
+							key={selectedVenue.id}
+							venue={selectedVenue}
+							shouldFocus={openedOnMapKey === target?.key}
+							onCloseClick={clearSelection}
+						/>
+					)}
+
 					{showInfoWindow && selectedLeague && (
 						<InfoBox
 							selectedLeague={selectedLeague}
+							isDot={isDotView}
+							shouldFocus={openedOnMapKey === target?.key}
 							onCloseClick={clearSelection}
 						/>
 					)}
 
 					<MapHandler
-						selectedLeague={selectedLeague}
+						target={target}
 						defaultCenter={DEFAULT_CENTER}
 						defaultZoom={DEFAULT_ZOOM}
 						cameraRef={cameraRef}
+						onZoomChange={handleZoomChange}
 						focusOffsetY={focusOffsetY}
 					/>
 				</GoogleMap>
-			</div>
+				<MapControls />
+			</section>
 		</APIProvider>
 	);
 };
