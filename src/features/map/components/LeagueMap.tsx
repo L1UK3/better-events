@@ -78,10 +78,10 @@ const LeagueMap: React.FC<LeagueMapProps> = ({
 		[leagues, selectedLeagueId],
 	);
 	// Clicking the map or closing the info window both clear the selection.
-	const clearSelection = useCallback(
-		() => onLeagueSelect(null),
-		[onLeagueSelect],
-	);
+	const clearSelection = useCallback(() => {
+		setOpenedOnMapId(null);
+		onLeagueSelect(null);
+	}, [onLeagueSelect]);
 
 	if (!apiKey) {
 		return (
