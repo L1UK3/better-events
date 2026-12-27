@@ -32,7 +32,8 @@
 //   wrangler d1 execute playsouthwales --remote -c app/wrangler.jsonc --file=.supabase-export/import.sql
 //
 // import.sql starts by deleting every row in the three D1 tables (leagues,
-// events, players), so it is a full replace and is safe to run again.
+// events, players), so it is a full replace and is safe to run again. D1 does
+// not store weekly series, so weekly_events rows are skipped with a warning.
 //
 // import-championship-series.sql has no DELETE statements. It inserts each
 // event under the D1 league flagged isChampionshipSeries (looked up, not an
@@ -195,19 +196,19 @@ function convert(data: Export): {
 		}
 	}
 
-	const eventSources: [string, SourceRow[], boolean][] = [
-		["events", data.events, false],
-		["weekly_events", data.weekly_events, true],
-	];
-	for (const [table, sourceRows, isRecurring] of eventSources) {
-		for (const e of sourceRows) {
-			if (!leagueIds.has(e.leagueId)) {
-				warn(`${table} ${e.id}: skipped, league ${e.leagueId} does not exist`);
-				continue;
-			}
-			const row = toEventRow(table, e, isRecurring, warn);
-			rows.events.push(row);
+	for (const e of data.events) {
+		if (!leagueIds.has(e.leagueId)) {
+			warn(`events ${e.id}: skipped, league ${e.leagueId} does not exist`);
+			continue;
 		}
+		rows.events.push(toEventRow(e, warn));
+	}
+	// D1 does not store recurrence, so importing a weekly series would publish
+	// it as a single event.
+	if (data.weekly_events.length > 0) {
+		warn(
+			`weekly_events: skipped ${data.weekly_events.length} row(s), D1 does not store weekly series`,
+		);
 	}
 
 	// players.name is no longer unique, so same-name players import as separate
@@ -280,7 +281,7 @@ if (args["championship-series-only"]) {
 
 	const source: Record<string, number> = {
 		leagues: data.leagues.length,
-		events: data.events.length + data.weekly_events.length,
+		events: data.events.length,
 		players: data.welsh_players.length,
 	};
 	console.log(
