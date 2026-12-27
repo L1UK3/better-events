@@ -1,3 +1,4 @@
+import { MapPin } from "lucide-react";
 import { useId } from "react";
 import { cn } from "#/lib/utils";
 import { useLocationState } from "../locationStore";
@@ -16,14 +17,20 @@ export function LocationPrompt() {
 		<section
 			aria-labelledby={titleId}
 			className={cn(
-				"mb-4 flex flex-col gap-2 rounded-lg border-2 border-border-color",
+				"mb-4 flex items-start gap-3 rounded-lg border-2 border-border-color",
 				"bg-bg-card p-3.5",
 			)}
 		>
-			<h2 id={titleId} className="text-base font-bold text-text-darker">
-				See events near you?
-			</h2>
-			<LocationConsent />
+			<MapPin
+				aria-hidden="true"
+				className="mt-0.5 size-5 shrink-0 text-secondary"
+			/>
+			<div className="flex min-w-0 flex-1 flex-col gap-1">
+				<h2 id={titleId} className="text-base font-bold text-text-darker">
+					See events near you?
+				</h2>
+				<LocationConsent />
+			</div>
 		</section>
 	);
 }

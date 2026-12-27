@@ -22,20 +22,25 @@ export function LocationConsent({
 
 	return (
 		<div className={cn("flex flex-col gap-3", className)}>
-			<div className="flex max-w-prose flex-col gap-2 text-sm text-text-main">
+			<div className="flex max-w-prose flex-col gap-1.5 text-sm text-text-muted">
 				<p>
-					We can hide events that are too far away. If you allow it, your
-					browser will ask to share your location. We round it to about 1 km and
-					save it on this device, along with any distances you choose.
+					Hide events that are too far away. We round your location to about 1
+					km, save it only on this device and never send it to our server.
 				</p>
-				<p>
-					It is kept in your browser's local storage, which is similar to a
-					cookie but is not sent to our server. Your browser works out the
-					distances itself. We stop using your location after{" "}
-					{CHOICE_LIFETIME_DAYS} days, and you can clear it at any time under
-					Distance. If you say no, we save only that answer, so that we don't
-					ask again for {CHOICE_LIFETIME_DAYS} days.
-				</p>
+				<details>
+					<summary className="min-h-6 cursor-pointer text-xs font-bold text-secondary">
+						How we store it
+					</summary>
+					<p className="mt-1 text-xs">
+						If you allow it, your browser will ask to share your location. We
+						keep it, and any distances you choose, in your browser's local
+						storage, which is similar to a cookie. Your browser works out the
+						distances itself. We stop using your location after{" "}
+						{CHOICE_LIFETIME_DAYS} days, and you can clear it at any time under
+						Distance. If you say no, we save only that answer, so that we don't
+						ask again for {CHOICE_LIFETIME_DAYS} days.
+					</p>
+				</details>
 			</div>
 			<div className="grid grid-cols-2 gap-2.5 sm:flex">
 				<button
