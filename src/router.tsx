@@ -1,5 +1,6 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
-import { NotFound, RouteError, RoutePending } from "./components/RouteStatus";
+import { NotFound, RouteError } from "./components/RouteStatus";
+import { SuspenseLoader } from "./components/SuspenseLoader";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
@@ -9,7 +10,9 @@ export function getRouter() {
 		defaultPreload: "intent",
 		defaultErrorComponent: RouteError,
 		defaultNotFoundComponent: NotFound,
-		defaultPendingComponent: RoutePending,
+		defaultPendingComponent: SuspenseLoader,
+		// Show the page as soon as it is ready, however briefly the loader showed.
+		defaultPendingMinMs: 0,
 	});
 }
 
