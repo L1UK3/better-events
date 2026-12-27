@@ -3,11 +3,7 @@ import type React from "react";
 import { cn } from "#/lib/utils";
 import type { League } from "#/types/domain";
 import { DEFAULT_BRAND_COLOR, getLeaguePosition } from "../helper";
-import { SELECTED_DOT_OFFSET, SELECTED_MARKER_HEIGHT } from "./LeagueMarker";
-
-// Constants, because a new array makes the info window open again.
-const ABOVE_MARKER: [number, number] = [0, -SELECTED_MARKER_HEIGHT];
-const ABOVE_DOT: [number, number] = [0, -SELECTED_DOT_OFFSET];
+import { ABOVE_DOT, ABOVE_PIN } from "./LeagueMarker";
 
 interface InfoBoxProps {
 	selectedLeague: League;
@@ -36,7 +32,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({
 	return (
 		<InfoWindow
 			position={position}
-			pixelOffset={isDot ? ABOVE_DOT : ABOVE_MARKER}
+			pixelOffset={isDot ? ABOVE_DOT : ABOVE_PIN}
 			ariaLabel={selectedLeague.name}
 			shouldFocus={shouldFocus}
 			onCloseClick={onCloseClick}

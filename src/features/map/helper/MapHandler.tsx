@@ -1,11 +1,9 @@
 import { useMap } from "@vis.gl/react-google-maps";
 import type React from "react";
 import { useEffect } from "react";
-import type { League } from "#/types/domain";
-import { focusMap, offsetPosition } from "./camera";
-import { getLeaguePosition } from "./index";
+import { focusMap, offsetPosition, type Position } from "./camera";
 
-/** Zoom level the camera uses when it focuses on a selected league. */
+/** Zoom level the camera uses when it focuses on a selection. */
 const SELECTED_ZOOM = 13;
 
 /**
@@ -14,47 +12,54 @@ const SELECTED_ZOOM = 13;
 export interface CameraSnapshot {
 	center: { lat: number; lng: number };
 	zoom: number;
-	selectedLeagueId: number | null;
+	/** Key of the selection the camera was showing. */
+	targetKey: string | null;
+}
+
+/** The selected marker: a league or a Championship Series venue. */
+export interface MapTarget {
+	key: string;
+	position: Position | null;
 }
 
 interface MapHandlerProps {
-	selectedLeague: League | null;
+	target: MapTarget | null;
 	defaultCenter: { lat: number; lng: number };
 	defaultZoom: number;
 	/** Holds the last camera position. The parent owns it, so it outlives this component. */
 	cameraRef: React.RefObject<CameraSnapshot | null>;
-	/** Pixels to show a selected league above the map's centre, for example above a bottom sheet. */
+	/** Pixels to show the selection above the map's centre, for example above a bottom sheet. */
 	focusOffsetY?: number;
 }
 
 /**
  * MapHandler is a controller component that adjusts the Google Map camera view (pan/zoom)
- * when the selected league changes.
+ * when the selection changes.
  *
  * The map rebuilds when the colour scheme changes, which remounts this component.
  * It then restores the saved camera, so a theme switch keeps the current view.
  */
 const MapHandler: React.FC<MapHandlerProps> = ({
-	selectedLeague,
+	target,
 	defaultCenter,
 	defaultZoom,
 	cameraRef,
 	focusOffsetY = 0,
 }) => {
 	const map = useMap();
-	const selectedLeagueId = selectedLeague?.leagueId ?? null;
+	const targetKey = target?.key ?? null;
 
 	useEffect(() => {
 		if (!map) return;
 
 		// Same selection as the saved camera: the map was rebuilt, so restore the view.
 		const snapshot = cameraRef.current;
-		if (snapshot?.selectedLeagueId === selectedLeagueId) {
+		if (snapshot?.targetKey === targetKey) {
 			map.moveCamera({ center: snapshot.center, zoom: snapshot.zoom });
 			return;
 		}
 
-		const position = selectedLeague ? getLeaguePosition(selectedLeague) : null;
+		const position = target?.position;
 		if (position) {
 			focusMap(
 				map,
@@ -66,8 +71,8 @@ const MapHandler: React.FC<MapHandlerProps> = ({
 		}
 	}, [
 		map,
-		selectedLeague,
-		selectedLeagueId,
+		target,
+		targetKey,
 		defaultCenter,
 		defaultZoom,
 		cameraRef,
@@ -86,12 +91,12 @@ const MapHandler: React.FC<MapHandlerProps> = ({
 			cameraRef.current = {
 				center: center.toJSON(),
 				zoom,
-				selectedLeagueId,
+				targetKey,
 			};
 		});
 
 		return () => listener.remove();
-	}, [map, cameraRef, selectedLeagueId]);
+	}, [map, cameraRef, targetKey]);
 
 	return null;
 };

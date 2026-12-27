@@ -8,10 +8,16 @@ import { cn } from "#/lib/utils";
  * 1.25x, with a small gap. The info window uses it to sit above the marker.
  * Keep it in sync with the size-9, border-t-8, and scale-125 classes below.
  */
-export const SELECTED_MARKER_HEIGHT = 58;
+const SELECTED_MARKER_HEIGHT = 58;
+
+/** Info window offset above a selected pin. Constant, because a new array
+ * makes the info window open again. */
+export const ABOVE_PIN: [number, number] = [0, -SELECTED_MARKER_HEIGHT];
 
 /** Pixels from the centre of a selected dot to its edge, with a small gap. */
-export const SELECTED_DOT_OFFSET = 14;
+const SELECTED_DOT_OFFSET = 14;
+
+export const ABOVE_DOT: [number, number] = [0, -SELECTED_DOT_OFFSET];
 
 interface LeagueMarkerProps {
 	marker: MarkerData;
