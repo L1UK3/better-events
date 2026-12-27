@@ -2,6 +2,7 @@
 
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { SectionLoader } from "#/components/SectionLoader";
 import { EventCard } from "#/features/event-card";
 import LeagueInfo from "#/features/league-selector/components/LeagueInfo";
 import { cn } from "#/lib/utils";
@@ -64,7 +65,7 @@ const LeagueSheet: React.FC<LeagueSheetProps> = ({
 				</h3>
 
 				{isLoading ? (
-					<p className="m-0 text-xs text-text-muted">Loading events…</p>
+					<SectionLoader label="Loading events…" />
 				) : isError ? (
 					<p className="m-0 text-xs text-text-muted">
 						Events could not be loaded. Try the full schedule.
