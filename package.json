@@ -54,7 +54,7 @@
 		"@tanstack/react-start": "1.170.1",
 		"@vis.gl/react-google-maps": "^1.10.2",
 		"drizzle-orm": "^1.0.0-rc.6",
-		"lucide-react": "^1.89.0",
+		"lucide-react": "^1.96.0",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0",
 		"tailwindcss": "^4.1.18",
